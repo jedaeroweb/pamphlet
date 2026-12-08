@@ -1,31 +1,46 @@
 <% breadcrumb :locations %>
-<style>
-gmp-map {
-	display: block;
-	width: 100%;
-	height: 500px;  /* 명시적인 높이 설정 */
-}
-</style>
+<%
+  places = [
+    { icon: 'storefront', label: '모델하우스', address: '경기도 수원시 영통구 매영로 345번길 40' },
+    { icon: 'apartment',  label: '현장',       address: '경기도 수원시 영통구 반달로 95' }
+  ]
+%>
+<% content_for :json_ld do %>
+	<script type="application/ld+json">
+		<%= raw(JSON.pretty_generate(json_ld_for_places(places))) %>
+	</script>
+<% end %>
+<section id="sl_location_index" class="location-index">
+	<h2 class="visually-hidden"><%= t(:location, scope: [:activerecord, :models]) %></h2>
 
-<section id="sl_location_index">
-	<article>
-		<script async
-						src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCvoDwJX6RR4TEqpvM7FXp_S7spO1Kco3w&libraries=maps,marker&v=beta">
-</script>
+	<article class="location-map-card">
+		<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCvoDwJX6RR4TEqpvM7FXp_S7spO1Kco3w&libraries=maps,marker&v=beta"></script>
+		<gmp-map center="37.2435,127.0707" zoom="15" map-id="YOUR_MAP_ID">
+			<gmp-advanced-marker position="37.2435,127.0707" title="IPark 영통역 오피스텔"></gmp-advanced-marker>
+		</gmp-map>
+	</article>
 
-<gmp-map center="37.2435,127.0707" zoom="15" map-id="YOUR_MAP_ID">
-	<gmp-advanced-marker position="37.2435,127.0707" title="IPark 영통역 오피스텔"></gmp-advanced-marker>
-</gmp-map>
-</article>
+	<div class="location-places">
+		<% places.each do |place| %>
+			<article class="location-card">
+				<div class="location-card-icon"><span class="material-icons"><%= place[:icon] %></span></div>
+				<div class="location-card-body">
+					<h3><%= place[:label] %></h3>
+					<address><%= place[:address] %></address>
+					<div class="location-links">
+						<%= link_to "https://map.naver.com/p/search/#{ERB::Util.url_encode(place[:address])}", target: '_blank', rel: 'noopener' do %><span class="material-icons">map</span>네이버 지도<% end %>
+						<%= link_to "https://map.kakao.com/link/search/#{ERB::Util.url_encode(place[:address])}", target: '_blank', rel: 'noopener' do %><span class="material-icons">near_me</span>카카오맵<% end %>
+					</div>
+				</div>
+			</article>
+		<% end %>
+	</div>
 
-<article class="media rounded-3 p-3 p-lg-4 p-xl-5 mt-3 mt-lg-4 mt-xl-5">
-	<h3>IPark 영통역 오피스텔 주소</h3>
-	<dl>
-		<dt>모델하우스</dt>
-		<dd>경기도 수원시 영통구 매영로 345번길 40</dd>
-		<dt>현장</dt>
-		<dd>경기도 수원시 영통구 반달로 95</dd>
-	</dl>
-</article>
-<h3 class="media rounded-3 p-3 p-lg-4 p-xl-5 mt-2 mt-lg-3 mt-xl-4 lh-lg">방문에 어려움이 있을 때, 방문 했을 때 <br /> 6팀 <%= t(:name) %> 과장(<a href="tel://<%=t(:tel) %>"><%=t(:tel) %></a>) 연락주시면 친절 안내 해 드립니다.</h3>
+	<article class="location-contact">
+		<div class="location-contact-text">
+			<span class="material-icons">support_agent</span>
+			<p>방문이 어렵거나 현장에 도착하셨을 때<br /><strong>6팀 <%= t(:name) %> 과장</strong>에게 연락주시면 친절히 안내해 드립니다.</p>
+		</div>
+		<a class="btn btn-primary location-call" href="tel:<%= t(:tel).to_s.delete('^0-9+') %>"><span class="material-icons">call</span><%= t(:tel) %></a>
+	</article>
 </section>

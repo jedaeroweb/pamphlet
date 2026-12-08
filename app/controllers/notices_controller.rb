@@ -45,6 +45,9 @@ class NoticesController < ApplicationController
   # GET /notices/1
   # GET /notices/1.json
   def show
+    @title = @notice.title
+    @meta_description = @notice.content
+    @og_type = 'article'
     @prev_notice = Notice.where(enable: true).where('id < ?', @notice.id).order(id: :desc).first
     @next_notice = Notice.where(enable: true).where('id > ?', @notice.id).order(id: :asc).first
   end

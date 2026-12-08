@@ -113,7 +113,7 @@ footer {clear:both;border-top:1px solid var(--bs-border-color);color:var(--muted
 #mom {clear:both;float:left;width:100%;padding:0}
 .sub_main {padding-bottom:2rem;margin-bottom:2.5rem}
 .page-header {float:left;width:100%;margin:0 0 2%;padding-bottom:7px;border-bottom:1px solid var(--bs-border-color)}
-.page-header h2 {float:left;margin-top:10px;margin-bottom:0;font-weight:bold;color:var(--bs-body-color)}
+.page-header h1 {float:left;margin-top:10px;margin-bottom:0;font-weight:bold;color:var(--bs-body-color)}
 .page-header .breadcrumb  {float:right;margin:0;padding:0.5rem 1rem;background-color:var(--surface);border:1px solid var(--bs-border-color);border-radius:0.5rem}
 .alert-success {clear:both}
 #sl_ad {clear:both;margin-bottom:1.5rem}
@@ -149,10 +149,10 @@ footer {clear:both;border-top:1px solid var(--bs-border-color);color:var(--muted
 #site-header a:active {color:red}
 
 /* 로고 */
-#site-header h1.logo {margin:0 auto 0 0;padding:0;font-size:1.8rem;line-height:1;white-space:nowrap}
-#site-header h1.logo a {display:block;font-family:"Serif"}
-#site-header h1.logo .red {margin-right:5px;color:var(--accent)}
-#site-header h1.logo .small {font-size:0.8em}
+#site-header .logo {margin:0 auto 0 0;padding:0;font-size:1.8rem;line-height:1;white-space:nowrap}
+#site-header .logo a {display:block;font-family:"Serif"}
+#site-header .logo .red {margin-right:5px;color:var(--accent)}
+#site-header .logo .small {font-size:0.8em}
 
 /* 작은 화면 메뉴 버튼 */
 #site-header .menu-toggler {display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;padding:0;border:1px solid var(--bs-border-color);border-radius:0.5rem;background:none;color:inherit}
@@ -200,7 +200,7 @@ footer {clear:both;border-top:1px solid var(--bs-border-color);color:var(--muted
     grid-template-columns:max(0px, calc((100% - var(--container-width)) / 2)) minmax(0,var(--container-width)) minmax(max-content,1fr);
   }
   #site-header .header-main {grid-column:2;min-width:0}
-  #site-header h1.logo {font-size:2.2rem}
+  #site-header .logo {font-size:2.2rem}
   #site-header .main-nav {display:flex;align-items:center}
   #site-header .main-nav > li > a {padding:0.5rem 1rem;font-size:1.25rem}
   #site-header .dropdown-menu {top:100%;margin-top:0.5rem}
@@ -297,9 +297,34 @@ footer {clear:both;border-top:1px solid var(--bs-border-color);color:var(--muted
 #sl_intro_index .article2 table td {padding:7px;border:1px solid #ccc}
 #sl_intro_index .article2 table thead th {background:red;color:#fff;text-align:center;font-weight:bold}
 #sl_intro_index .article2 table tbody th {background:#ccc;color:#333;text-align:center;font-weight:bold}
-#sl_location_index dl {margin:10px 0 0;padding:0}
-#sl_location_index dl dt {margin:0;padding:0}
-#sl_location_index dl dd {margin:0 0 10px 10px;padding:0}
+/* 찾아오시는 길 */
+.location-index {display:flex;flex-direction:column;gap:1.25rem;margin-bottom:2rem}
+.location-map-card {overflow:hidden;background:var(--bs-secondary-bg);border:1px solid var(--bs-border-color);border-radius:0.75rem;box-shadow:var(--shadow-sm)}
+.location-map-card gmp-map {display:block;width:100%;height:500px}
+.location-places {display:grid;grid-template-columns:1fr;gap:1.25rem}
+@media (min-width: 768px) {.location-places {grid-template-columns:repeat(2,minmax(0,1fr))}}
+.location-card {display:flex;align-items:flex-start;gap:1rem;padding:1.4rem 1.5rem;background:var(--surface);border:1px solid var(--bs-border-color);border-radius:0.75rem;box-shadow:var(--shadow-sm)}
+.location-card-icon {display:flex;align-items:center;justify-content:center;flex:none;width:3rem;height:3rem;border-radius:0.75rem;background:rgba(var(--bs-link-color-rgb),0.12);color:var(--bs-link-color)}
+.location-card-icon .material-icons {font-size:1.6rem}
+.location-card-body {flex:1;min-width:0}
+.location-card h3 {margin:0 0 0.3rem;font-size:1.1rem;font-weight:bold}
+.location-card address {margin:0 0 0.9rem;color:var(--muted-color);line-height:1.6;word-break:keep-all}
+.location-links {display:flex;flex-wrap:wrap;gap:0.4rem}
+.location-links a {display:inline-flex;align-items:center;gap:0.25rem;padding:0.3rem 0.75rem;border:1px solid var(--bs-border-color);border-radius:2rem;color:var(--bs-body-color);font-size:0.85rem;transition:border-color .15s,color .15s,background-color .15s}
+.location-links a .material-icons {font-size:1rem;color:var(--muted-color)}
+.location-links a:hover {border-color:var(--bs-link-color);background:var(--bs-tertiary-bg);color:var(--bs-link-color)}
+.location-links a:hover .material-icons {color:inherit}
+.location-contact {display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem;padding:1.4rem 1.5rem;border:1px solid rgba(var(--bs-link-color-rgb),0.25);border-radius:0.75rem;background:linear-gradient(135deg,rgba(var(--bs-link-color-rgb),0.10),rgba(var(--bs-link-color-rgb),0.03)),var(--surface);box-shadow:var(--shadow-sm)}
+.location-contact-text {display:flex;align-items:center;gap:0.9rem}
+.location-contact-text > .material-icons {flex:none;font-size:2.2rem;color:var(--bs-link-color)}
+.location-contact-text p {margin:0;line-height:1.7;word-break:keep-all}
+.location-call {display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;flex:none;padding:0.65rem 1.25rem;border-radius:2rem;font-size:1.1rem;font-weight:bold;font-variant-numeric:tabular-nums}
+@media (max-width: 575.98px) {
+  .location-map-card gmp-map {height:320px}
+  .location-card,.location-contact {padding:1.1rem}
+  .location-contact {flex-direction:column;align-items:stretch}
+  .location-contact-text > .material-icons {display:none}
+}
 
 /* contact */
 /* 기본 버튼을 테마 강조색으로 */
@@ -483,6 +508,51 @@ a.post-kicker:hover {background:rgba(var(--bs-link-color-rgb),0.18);color:var(--
   .post-tags {padding:0 1.25rem 1.5rem}
   .post-nav-item {gap:0.6rem;padding:0.8rem 1rem}
   .post-nav-date {display:none}
+}
+
+/* 약력 (타임라인) */
+.history-index {margin-bottom:2rem}
+.history-empty {display:flex;flex-direction:column;align-items:center;gap:0.5rem;margin:0;padding:3rem 1rem;background:var(--surface);border:1px solid var(--bs-border-color);border-radius:0.75rem;box-shadow:var(--shadow-sm);color:var(--muted-color);text-align:center}
+.history-empty .material-icons {font-size:2.5rem;color:rgba(var(--bs-link-color-rgb),0.45)}
+.history-timeline,.history-items {margin:0;padding:0;list-style:none}
+.history-timeline {--rail-x:6.5rem;position:relative}
+/* 세로 줄 */
+.history-timeline::before {content:"";position:absolute;top:0.6rem;bottom:0.6rem;left:var(--rail-x);width:2px;background:linear-gradient(to bottom,rgba(var(--bs-link-color-rgb),0.45),var(--bs-border-color));transform:translateX(-50%)}
+.history-year {position:relative;display:flex;align-items:flex-start;padding-bottom:1.75rem}
+.history-year:last-child {padding-bottom:0}
+.history-year-label {position:sticky;top:1rem;flex:none;width:calc(var(--rail-x) - 1.5rem);margin:0 1.5rem 0 0;padding-top:0.6rem;font-size:1.6rem;font-weight:800;line-height:1;color:var(--bs-link-color);text-align:right;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.history-year-label small {margin-left:0.1rem;font-size:0.55em;font-weight:600;color:var(--muted-color)}
+/* 연도 점 */
+.history-year-label::after {content:"";position:absolute;top:0.85rem;left:var(--rail-x);width:1rem;height:1rem;border:3px solid var(--bs-link-color);border-radius:50%;background:var(--surface);box-shadow:0 0 0 4px var(--page-bg);transform:translateX(-50%)}
+.history-items {flex:1;min-width:0;padding-left:1.5rem}
+.history-item {position:relative}
+.history-item + .history-item {margin-top:0.85rem}
+/* 항목 점 */
+.history-item::before {content:"";position:absolute;top:1.35rem;left:-1.5rem;width:0.5rem;height:0.5rem;border-radius:50%;background:var(--bs-border-color);transform:translateX(-50%)}
+.history-card {padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--bs-border-color);border-radius:0.75rem;box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s}
+.history-card:hover {border-color:rgba(var(--bs-link-color-rgb),0.35);box-shadow:0 6px 16px rgba(16,24,40,0.08)}
+[data-bs-theme="dark"] .history-card:hover {box-shadow:0 6px 16px rgba(0,0,0,0.4)}
+.history-card-header {display:flex;align-items:baseline;flex-wrap:wrap;gap:0.4rem 0.6rem}
+.history-month {flex:none;padding:0.1rem 0.55rem;border-radius:1rem;background:rgba(var(--bs-link-color-rgb),0.1);color:var(--bs-link-color);font-size:0.8rem;font-weight:600;font-variant-numeric:tabular-nums}
+.history-title {flex:1;min-width:0;margin:0;font-size:1.1rem;font-weight:bold;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.history-content {margin-top:0.5rem;color:var(--muted-color);line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+.history-content p {margin:0 0 0.5em}
+.history-content p:last-child {margin-bottom:0}
+.history-admin {display:flex;justify-content:flex-end;gap:0.25rem;margin-top:0.75rem;padding-top:0.6rem;border-top:1px dashed var(--bs-border-color)}
+.history-admin a {display:inline-flex;align-items:center;gap:0.2rem;padding:0.2rem 0.5rem;border-radius:0.4rem;color:var(--muted-color);font-size:0.85rem}
+.history-admin a .material-icons {font-size:1rem}
+.history-admin a:hover {background:var(--bs-tertiary-bg);color:var(--bs-link-color)}
+.history-admin a.danger:hover {color:var(--accent)}
+@media (max-width: 575.98px) {
+  /* 모바일: 연도를 줄 위에 얹고 카드는 줄 오른쪽으로 */
+  .history-timeline {--rail-x:0.5rem}
+  .history-year {display:block;padding-bottom:1.5rem}
+  .history-year-label {position:relative;top:auto;width:auto;margin:0 0 0.75rem;padding:0 0 0 1.75rem;font-size:1.35rem;text-align:left}
+  .history-year-label::after {top:0.15rem}
+  .history-items {padding-left:1.75rem}
+  .history-item::before {left:calc(var(--rail-x) - 1.75rem)}
+  .history-card {padding:0.9rem 1rem}
+  .history-title {font-size:1rem}
 }
 
 /* 페이지 번호 (kaminari) */

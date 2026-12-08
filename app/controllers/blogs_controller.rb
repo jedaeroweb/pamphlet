@@ -62,6 +62,8 @@ class BlogsController < ApplicationController
     @meta_keywords=@blog.tag_list+t(:meta_keywords)
 
     @title=@blog.title
+    @meta_description = @blog.description.presence || @blog.content
+    @og_type = 'article'
     @prev_blog = Blog.where(enable: true).where('id < ?', @blog.id).order(id: :desc).first
     @next_blog = Blog.where(enable: true).where('id > ?', @blog.id).order(id: :asc).first
 

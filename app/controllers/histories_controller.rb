@@ -65,7 +65,7 @@ class HistoriesController < ApplicationController
   # PUT /histories/1.json
   def update
     respond_to do |format|
-      if @history.update_attributes(history_params)
+      if @history.update(history_params)
         format.html { redirect_to histories_path, :notice=> @controller_name +t(:message_success_update)}
         format.json { head :no_content }
       else
@@ -94,6 +94,6 @@ class HistoriesController < ApplicationController
   
   # Never trust parameters from the scary internet, only allow the white list through.
   def history_params
-    params.require(:history).permit(:year, :title, :content).merge(user_id: current_user.id)
+    params.require(:history).permit(:year, :month, :title, :content).merge(user_id: current_user.id)
   end  
 end

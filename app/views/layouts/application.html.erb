@@ -6,12 +6,17 @@
 		/* 저장된 테마(light/dark)가 없으면 시스템 설정을 따름 — CSS보다 먼저 적용해 깜빡임 방지 */
 		(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-bs-theme',t)}catch(e){}})();
 	</script>
+	<% apply_default_meta_tags %>
 	<%=display_meta_tags %>
 	<meta name="author" content="Sleeping-Lion">
-	<link rel="canonical" href="<%= t(:site_full_url) %>">
-	<link rel="alternate" type="application/rss+xml" title="Pamphlet RSS Feed" href="<%= t(:site_full_url) %>/feed?format=rss">
+	<meta name="theme-color" content="#1d4f9c" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
+	<link rel="alternate" type="application/rss+xml" title="<%= t(:application_name) %> RSS" href="<%= feed_url(format: :rss) %>">
 	<%= stylesheet_link_tag "front", "data-turbo-track": "reload" %>
-	<%= favicon_link_tag 'favicon.ico' %>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+	<link rel="manifest" href="/manifest.webmanifest">
 	<%= csrf_meta_tags %>
 	<%= csp_meta_tag -%>
 	<%= yield :json_ld %>

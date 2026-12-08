@@ -3,7 +3,8 @@
 	<div class="header-inner">
 		<%# 로고 + 메뉴: 큰 화면에서는 본문 container 폭 안에 배치 %>
 		<div class="header-main">
-		<h1 class="logo"><%=link_to raw('<span class="red">I</span>PARK<span class="small">영통역</span>'),root_path %></h1>
+		<%# 로고는 홈에서만 h1 — 하위 페이지는 페이지 제목(page_header)이 h1 %>
+		<%= content_tag(current_page?(root_path) ? :h1 : :div, class: 'logo') do %><%=link_to raw('<span class="red">I</span>PARK<span class="small">영통역</span>'),root_path %><% end %>
 
 		<%# 작은 화면: 메뉴 열기 버튼 %>
 		<button class="menu-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="메뉴 열기">

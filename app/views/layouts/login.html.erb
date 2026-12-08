@@ -2,27 +2,19 @@
 <html lang="<%= I18n.locale %>" data-bs-theme="auto">
 <head>
 	<meta charset="utf-8">
+	<%# 로그인/회원 화면은 검색 결과에 노출하지 않음 %>
 	<%=display_meta_tags site: t(:application_name),
 											 title: @title,
-											 description: @meta_description,
-											 keywords: @meta_keywords,
 											 separator: t(:title_separator),
-											 url: t(:site_full_url),
-											 image: @meta_image,
-											 viewport: 'width=device-width, initial-scale=1, shrink-to-fit=no',
-											 reverse: true
+											 reverse: true,
+											 noindex: true,
+											 nofollow: true,
+											 viewport: 'width=device-width, initial-scale=1'
 	%>
-	<%= display_meta_tags og: {
-		title: @title,
-		description: @meta_description,
-		url: t(:site_full_url),
-		image: @meta_image
-	} %>
-	<meta name="author" content="Sleeping-Lion">
-	<link rel="canonical" href="<%=t(:site_full_url) %>">
-	<link rel="alternate" type="application/rss+xml" title="Sleeping-Lion RSS Feed" href="<%= t(:site_full_url) %>/feed?format=rss">
-	<%= stylesheet_link_tag "front", :media => "all", "data-turbolinks-track" => true %>
-	<%= favicon_link_tag 'favicon.ico' %>
+	<%= stylesheet_link_tag "front", :media => "all", "data-turbo-track" => "reload" %>
+	<link rel="icon" href="/favicon.ico" sizes="48x48">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<%= csrf_meta_tags %>
 	<%= csp_meta_tag -%>
 </head>

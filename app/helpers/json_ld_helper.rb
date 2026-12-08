@@ -40,16 +40,10 @@ module JsonLdHelper
                "@context": "https://schema.org",
                "@type": "WebSite",
                "url": root_url,
-               "name": options[:name] || Rails.application.class.module_parent_name,
+               "name": options[:name] || t(:application_name),
                "description":  I18n.t(:meta_description, default: "jedaeroweb.co.kr's good site"),
-               "publisher": {
-                 "@type": "Organization",
-                 "name":  options[:org_name] || 'Jedaeroweb',
-                 "logo": {
-                   "@type": "ImageObject",
-                   "url": options[:logo_url] || image_url("favicon.ico")
-                 }
-               }
+               "inLanguage": I18n.locale.to_s,
+               "publisher": json_ld_publisher
              }
            end
 
@@ -65,20 +59,13 @@ module JsonLdHelper
         "@id": blog_url(post)
       },
       "headline": post.title,
-      "description": post.description || truncate(strip_tags(post.content), length: 160),
-      "image": post.blog_picture ? sl_get_thumb(post.blog_picture.picture.to_s,'medium') : '-',
+      "description": meta_description_text(post.description.presence || post.content),
+      "image": post.blog_picture ? sl_get_thumb(post.blog_picture.picture.to_s,'medium') : image_url('intro1.jpg'),
       "author": {
         "@type": "Person",
         "name": post.user&.nickname || "익명"
       },
-      "publisher": {
-        "@type": "Organization",
-        "name": "My Blog",
-        "logo": {
-          "@type": "ImageObject",
-          "url": asset_url("favicon.ico")
-        }
-      },
+      "publisher": json_ld_publisher,
       "genre": post.blog_category.title || "블로그",
       "datePublished": post.created_at.iso8601,
       "dateModified": post.updated_at.iso8601
@@ -165,16 +152,9 @@ module JsonLdHelper
         "@type": "Person",
         "name": notice.user.nickname || "관리자"
       },
-      "publisher": {
-        "@type": "Organization",
-        "name": "MySite",
-        "logo": {
-          "@type": "ImageObject",
-          "url": asset_url("favicon.ico")
-        }
-      },
+      "publisher": json_ld_publisher,
       "url": notice_url(notice),
-      "description": notice.content.to_plain_text
+      "description": meta_description_text(notice.content)
     }
   end
 
@@ -191,6 +171,38 @@ module JsonLdHelper
           "name": notice.title
         }
       end
+    }
+  end
+
+  # 게시글 JSON-LD 공통 publisher
+  def json_ld_publisher
+    {
+      "@type": "Organization",
+      "name": t(:application_name),
+      "url": root_url,
+      "logo": {
+        "@type": "ImageObject",
+        "url": image_url("logo-512.png")
+      }
+    }
+  end
+
+  # 찾아오시는 길: 모델하우스 / 현장 주소 (places: [{ label:, address: }])
+  def json_ld_for_places(places)
+    {
+      "@context": "https://schema.org",
+      "@graph": places.map { |place|
+        {
+          "@type": "Place",
+          "name": "IPark 영통역 오피스텔 #{place[:label]}",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": place[:address],
+            "addressCountry": "KR"
+          },
+          "telephone": t(:tel)
+        }
+      }
     }
   end
 end

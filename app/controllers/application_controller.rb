@@ -3,56 +3,17 @@ class ApplicationController < ActionController::Base
 
   before_action :normalize_seo_query_params
   before_action :before_init
-  before_action :set_og_title
-  before_action :prepare_default_meta_tags
-
-  helper_method :seo_noindex?
+  # 메타 태그는 액션에서 정한 @title / @meta_description 등을 반영해야 하므로
+  # before_action 이 아니라 레이아웃 렌더 시점(MetaTagsHelper#apply_default_meta_tags)에 설정
+  helper_method :seo_noindex?, :canonical_url_for_current_page
 
   def before_init
-    @meta_description = t(:meta_description)
+    # 컨트롤러별 설명(meta_description_location 등)이 있으면 그것을, 없으면 기본 설명
+    @meta_description = t("meta_description_#{controller_name.singularize}", default: t(:meta_description))
     @meta_keywords    = t(:meta_keywords)
-    @meta_image       = t(:meta_image)
-    @meta_url         = t(:meta_url)
 
     @aside_blog_categories = BlogCategory.where(:enable=>true)
     @tags = Blog.tag_counts_on(:tags, :limit => 20, :order => "taggings_count desc")
-  end
-
-  def prepare_default_meta_tags
-    meta_title = @title.presence || t(:default_title)
-    canonical  = canonical_url_for_current_page
-
-    set_meta_tags(
-      site: t(:application_name),
-      title: meta_title,
-      description: @meta_description,
-      keywords: @meta_keywords,
-      separator: t(:title_separator),
-      reverse: true,
-      canonical: canonical,
-      noindex: seo_noindex?,
-      follow: true,
-      viewport: 'width=device-width, initial-scale=1, shrink-to-fit=no',
-      og: {
-        title: @og_title.presence || meta_title,
-        description: @meta_description,
-        url: canonical,
-        image: @meta_image,
-        type: 'website',
-        site_name: t(:application_name),
-        locale: I18n.locale.to_s
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: @og_title.presence || meta_title,
-        description: @meta_description,
-        image: @meta_image
-      }
-    )
-  end
-
-  def set_og_title
-    @og_title = @title.presence || t(:default_title)
   end
 
   # 내부 링크에 locale 유지
@@ -111,6 +72,9 @@ class ApplicationController < ActionController::Base
   # 필요하면 각 컨트롤러에서 override 가능
   def seo_noindex?
     return true if params[:no_layout].present?
+    # 관리용 작성/수정 화면 (문의하기 작성 화면은 공개 페이지라 제외)
+    return true if action_name == 'edit'
+    return true if action_name == 'new' && controller_name != 'contacts'
     return true if params[:sort].present?
     return true if params[:q].present?
 

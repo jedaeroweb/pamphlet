@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   get 'home/demo', to: 'home#demo'
   get '/privacy', to: 'home#privacy'
   get 'feed',:to=>'home#feed'
+  get 'sitemap.xml', to: 'sitemap#index', defaults: { format: 'xml' }, as: :sitemap
 
   # Admin 인증 라우트
   devise_for :admins,
