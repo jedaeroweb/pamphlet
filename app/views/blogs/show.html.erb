@@ -1,26 +1,25 @@
 <% breadcrumb :blog ,@blog %>
-<div id="show-blog">
-  <div class="row">
-    <article class="col-12 mb-3" itemscope itemprop="article" itemtype="http://schema.org/Article">
-      <div class="sl_content_header">
-        <h3 itemprop="name"><%= @blog.title %></h3>
-        <p class="text-end"><%= t(:created_at, scope: [:activerecord, :attributes, :blog]) %> : <%= I18n.l @blog.created_at.to_date, :format => :long %></p>
+<div id="show-blog" class="post-show">
+  <article class="post-card" itemscope itemtype="http://schema.org/Article">
+    <header class="post-header">
+      <% if @blog.blog_category %>
+        <%= link_to blogs_path(blog_category_id: @blog.blog_category.id), class: 'post-kicker' do %><span class="material-icons">folder_open</span><%= @blog.blog_category.title %><% end %>
+      <% end %>
+      <h2 class="post-title" itemprop="headline name"><%= @blog.title %></h2>
+      <div class="post-meta">
+        <span class="post-author" itemprop="author"><%= display_user_photo(@blog.user) %><%= @blog.user.nickname %></span>
+        <span class="post-meta-item"><span class="material-icons">schedule</span><time itemprop="datePublished" datetime="<%= @blog.created_at.iso8601 %>"><%= I18n.l @blog.created_at.to_date, format: :long %></time></span>
+        <span class="post-meta-item"><span class="material-icons">visibility</span><%= t(:label_count) %> <%= @blog.impressionist_count(filter: :ip_address) %></span>
       </div>
-      <div class="sl_content_main">
-        <div class="sl_content_text" itemprop="text"><%=simple_format sanitize(@blog.content.to_s.gsub(/\n/, '<br />'), :tags => %w(br img a)) %></div>
-
-      </div>
-    </article>
-  </div>
-  <div class="row">
-    <div class="col-12">
-    </div>
-  </div>
-  <div class="row">
-    <div class="btn-group btn-group-lg col-12" role="group" style="margin-top:3rem">
-      <%=link_to t(:link_list),blogs_path,{class: 'btn btn-secondary btn-large btn-block'} %>
-    </div>
-  </div>
+    </header>
+    <div class="post-body" itemprop="text"><%= simple_format sanitize(@blog.content.to_s.gsub(/\n/, '<br />'), tags: %w(br img a)) %></div>
+    <% if @blog.tag_list.present? %>
+      <footer class="post-tags">
+        <% @blog.tag_list.each do |tag| %><span class="post-tag">#<%= tag %></span><% end %>
+      </footer>
+    <% end %>
+  </article>
+  <%= render 'layouts/post_nav', prev_post: @prev_blog, next_post: @next_blog, list_path: blogs_path, edit_path: edit_admin_blog_path(@blog) %>
 </div>
 <% content_for :json_ld do %>
   <script type="application/ld+json">

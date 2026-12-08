@@ -1,9 +1,18 @@
-<article class="galleries col-12" data-controller="hello">
-  <h3><%= t(:gallery,scope: [:activerecord,:models]) %></h3>
-  <div class="row">
-    <% @galleries.each do |gallery| %>
-      <%= link_to image_tag(sl_get_thumb(gallery.photo.to_s, 'medium'),width: "100%",loading: 'lazy', alt: gallery.title) , gallery_path(gallery), class: "col-6 col-md-4 col-xl-3 col-xxl-2 mb-3" %>
-    <% end %>
+<article class="galleries home-section col-12" data-controller="hello">
+  <div class="home-section-header">
+    <h3><span class="material-icons">photo_library</span><%= t(:gallery,scope: [:activerecord,:models]) %></h3>
+    <%= link_to galleries_path, class: 'more' do %><%= t(:link_more) %> <span class="material-icons">arrow_forward</span><% end %>
   </div>
-  <%=link_to t(:link_more),galleries_path,:class=>'more' %>
+  <% if @galleries.empty? %>
+    <p class="home-empty"><%= t(:no_data) %></p>
+  <% else %>
+    <div class="home-gallery">
+      <% @galleries.each do |gallery| %>
+        <%= link_to gallery_path(gallery), class: 'home-gallery-item' do %>
+          <%= image_tag sl_get_thumb(gallery.photo.to_s, 'medium'), loading: 'lazy', alt: gallery.title %>
+          <span class="caption"><%= gallery.title %></span>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
 </article>

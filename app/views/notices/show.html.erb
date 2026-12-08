@@ -1,26 +1,18 @@
 <% breadcrumb :notice ,@notice %>
-<div id="show-notice">
-  <div class="row">
-    <article class="col-12 mb-3" itemscope itemprop="article" itemtype="http://schema.org/Article">
-      <div class="sl_content_header">
-        <h3 itemprop="name"><%= @notice.title %></h3>
-        <p class="text-end"><%= t(:created_at, scope: [:activerecord, :attributes, :notice]) %> : <%= I18n.l @notice.created_at.to_date, :format => :long %></p>
+<div id="show-notice" class="post-show">
+  <article class="post-card" itemscope itemtype="http://schema.org/Article">
+    <header class="post-header">
+      <span class="post-kicker"><span class="material-icons">campaign</span><%= t(:notice, scope: [:activerecord, :models]) %></span>
+      <h2 class="post-title" itemprop="headline name"><%= @notice.title %></h2>
+      <div class="post-meta">
+        <span class="post-author" itemprop="author"><%= display_user_photo(@notice.user) %><%= @notice.user.nickname %></span>
+        <span class="post-meta-item"><span class="material-icons">schedule</span><time itemprop="datePublished" datetime="<%= @notice.created_at.iso8601 %>"><%= I18n.l @notice.created_at.to_date, format: :long %></time></span>
+        <span class="post-meta-item"><span class="material-icons">visibility</span><%= t(:label_count) %> <%= @notice.impressionist_count(filter: :ip_address) %></span>
       </div>
-      <div class="sl_content_main">
-        <div class="sl_content_text" itemprop="text"><%=simple_format sanitize(@notice.content.to_s.gsub(/\n/, '<br />'), :tags => %w(br img a)) %></div>
-
-      </div>
-    </article>
-  </div>
-  <div class="row">
-    <div class="col-12">
-    </div>
-  </div>
-  <div class="row">
-    <div class="btn-group btn-group-lg col-12" role="group" style="margin-top:3rem">
-      <%=link_to t(:link_list),notices_path,{class: 'btn btn-secondary btn-large btn-block'} %>
-    </div>
-  </div>
+    </header>
+    <div class="post-body" itemprop="text"><%= simple_format sanitize(@notice.content.to_s.gsub(/\n/, '<br />'), tags: %w(br img a)) %></div>
+  </article>
+  <%= render 'layouts/post_nav', prev_post: @prev_notice, next_post: @next_notice, list_path: notices_path, edit_path: edit_admin_notice_path(@notice) %>
 </div>
 <% content_for :json_ld do %>
   <script type="application/ld+json">

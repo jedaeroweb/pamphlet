@@ -34,8 +34,10 @@ class BlogsController < ApplicationController
 
     params[:per_page] = 12 unless params[:per_page].present?
 
-    if params[:category]
-      @blog_category = BlogCategory.find(params[:category])
+    # 카테고리 필터 (aside 링크는 blog_category_id, 예전 링크는 category)
+    blog_category_id = params[:blog_category_id].presence || params[:category].presence
+    if blog_category_id
+      @blog_category = BlogCategory.find_by(id: blog_category_id, enable: true)
     end
 
     condition = { enable: true }
@@ -60,6 +62,8 @@ class BlogsController < ApplicationController
     @meta_keywords=@blog.tag_list+t(:meta_keywords)
 
     @title=@blog.title
+    @prev_blog = Blog.where(enable: true).where('id < ?', @blog.id).order(id: :desc).first
+    @next_blog = Blog.where(enable: true).where('id > ?', @blog.id).order(id: :asc).first
 
     respond_to do |format|
       format.html # show.html.erb

@@ -1,11 +1,14 @@
-<article id="sl_blog_categories" class="box sl_aside">
-  <div class="box_header">
-    <h2>분양 상담, 예약</h2>
-    <div class="box_icon">
-      <a href="#" class="btn_close"><i class="glyphicon glyphicon-remove"></i></a>
-    </div>
-  </div>
-	<div class="box_content bg-body-secondary">
-		<h3 class="p-3"><a href="tel://<%=t(:tel) %>"><%=t(:tel) %></a></h3>
+<article id="sl_aside_contact" class="aside-card aside-contact">
+	<div class="aside-card-header">
+		<h2><span class="material-icons">support_agent</span>분양 상담, 예약</h2>
+	</div>
+	<div class="aside-card-body">
+		<a class="aside-tel" href="tel:<%=t(:tel).to_s.delete('^0-9+') %>">
+			<span class="material-icons">call</span>
+			<span class="aside-tel-number"><%=t(:tel) %></span>
+		</a>
+		<%= link_to new_contact_path, class: 'aside-contact-link' do %>
+			<%=t('activerecord.models.contact') %>하기 <span class="material-icons">arrow_forward</span>
+		<% end %>
 	</div>
 </article>

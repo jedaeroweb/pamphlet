@@ -1,62 +1,70 @@
-<header>
-	<div class="container">
+<% intro_active = %w[intro histories locations].include?(params[:controller]) %>
+<header id="site-header">
+	<div class="header-inner">
+		<%# 로고 + 메뉴: 큰 화면에서는 본문 container 폭 안에 배치 %>
+		<div class="header-main">
+		<h1 class="logo"><%=link_to raw('<span class="red">I</span>PARK<span class="small">영통역</span>'),root_path %></h1>
 
-			<div id="top-menu" >
-					<ul>
-						<% if user_signed_in? %>
-							<li>
-								<%= link_to edit_user_registration_path do %>
-									<span id="username"><%= current_user.nickname %></span>님 환영합니다.
-								<% end %>
-							</li>
-							<li><%= link_to t(:logout), destroy_user_session_path, {method: 'delete' } %></li>
-						<% else %>
-							<li><%= link_to t(:login), new_user_session_path %></li>
-						<% end %>
+		<%# 작은 화면: 메뉴 열기 버튼 %>
+		<button class="menu-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="메뉴 열기">
+			<span class="material-icons">menu</span>
+		</button>
+
+		<nav id="main-nav" class="collapse d-lg-block">
+			<ul class="main-nav">
+				<li class="dropdown<% if intro_active %> active<% end %>">
+					<%= link_to '#', { class: 'dropdown-toggle main-menu',
+														 role: "button",
+														 'data-bs-toggle': "dropdown",
+														 'aria-expanded': "false" } do %>
+						<%=t('activerecord.models.intro') %>
+					<% end %>
+					<ul class="dropdown-menu">
+						<li<% if current_page?(intro_index_path) %> class="active"<% end %>><%=link_to t('activerecord.models.intro'), intro_index_path, class: 'dropdown-item' %></li>
+						<li<% if current_page?(locations_path) %> class="active"<% end %>><%=link_to t('activerecord.models.location'), locations_path, class: 'dropdown-item' %></li>
+						<li<% if current_page?(histories_path) %> class="active"<% end %>><%=link_to t('activerecord.models.history'), histories_path, class: 'dropdown-item' %></li>
 					</ul>
+				</li>
+				<li<% if params[:controller]=='contacts' %> class="active"<% end %>>
+					<%=link_to t('activerecord.models.contact'), new_contact_path, class: 'main-menu' %>
+				</li>
+				<li<% if params[:controller]=='blogs' %> class="active"<% end %>>
+					<%=link_to t('activerecord.models.blog'), blogs_path, class: 'main-menu' %>
+				</li>
+				<li<% if params[:controller]=='galleries' %> class="active"<% end %>>
+					<%=link_to t('activerecord.models.gallery'), galleries_path, class: 'main-menu' %>
+				</li>
+				<li<% if params[:controller]=='notices' %> class="active"<% end %>>
+					<%=link_to t('activerecord.models.notice'), notices_path, class: 'main-menu' %>
+				</li>
 
-			</div>
-		<div class="row">
-			<h1 class="col-12 col-lg-3 col-xl-4"><%=link_to raw('<span class="red">I</span>PARK<span class="small">영통역</span>'),root_path %></h1>
-			<nav class="col-12 col-lg-9 col-xl-8">
-				<ul class="nav nav-pills">
-					<li role="presentation" class="dropdown <% if params[:controller]=='intro' ||  params[:controller]=='histories' || params[:controller]=='locations' %> active"<% end %>">
-						<%= link_to '#', { class: 'dropdown-toggle d-flex align-items-center gap-2 main-menu',
-															 role: "button",
-															 'data-bs-toggle': "dropdown",
-															 'aria-expanded': "false" } do %>
-							<%=t('activerecord.models.intro') %> <span class="caret"></span>
+				<%# 작은 화면: 로그인 링크를 메뉴 안에 표시 %>
+				<% if user_signed_in? %>
+					<li class="member d-lg-none">
+						<%= link_to edit_user_registration_path, class: 'main-menu' do %><%= current_user.nickname %>님<% end %>
+					</li>
+					<li class="d-lg-none"><%= link_to t(:logout), destroy_user_session_path, { method: 'delete', class: 'main-menu' } %></li>
+				<% else %>
+					<li class="member d-lg-none"><%= link_to t(:login), new_user_session_path, class: 'main-menu' %></li>
+				<% end %>
+			</ul>
+		</nav>
+		</div>
+
+		<%# 큰 화면: 로그인 링크를 메뉴 영역 밖, container 밖 헤더 오른쪽 끝에 표시 %>
+		<div id="top-menu" class="d-none d-lg-flex">
+			<ul>
+				<% if user_signed_in? %>
+					<li>
+						<%= link_to edit_user_registration_path do %>
+							<span id="username"><%= current_user.nickname %></span>님<span class="d-none d-xl-inline"> 환영합니다</span>
 						<% end %>
-						<ul class="dropdown-menu">
-							<li
-								<% if current_page?(intro_index_path) %> class="active"
-								<% end %>><%=link_to intro_index_path,class:'main-menu' do %><%=t('activerecord.models.intro') %><% end %></li>
-							<li
-								<% if current_page?(locations_path) %> class="active"
-								<% end %>><%=link_to locations_path,class:'main-menu' do %><%=t('activerecord.models.location') %><% end %></li>
-							<li
-								<% if current_page?(histories_path) %> class="active"
-								<% end %>><%=link_to histories_path,class:'main-menu' do %><%=t('activerecord.models.history') %><% end %></li>
-						</ul>
-						</li>
-						<li <% if params[:controller]=='contacts' %>class="active"<% end %>>
-							<%=link_to new_contact_path,class:'main-menu' do %><%=t('activerecord.models.contact') %><% end %>
-						</li>
-						<li <% if params[:controller]=='blogs' %>class="active"<% end %>>
-							<%=link_to blogs_path,class:'main-menu' do %><%=t('activerecord.models.blog') %><% end %>
-						</li>
-						<li <% if params[:controller]=='galleries' %>class="active"<% end %>>
-							<%=link_to galleries_path,class:'main-menu' do %><%=t('activerecord.models.gallery') %><% end %>
-						</li>
-
-						<li <% if params[:controller]=='notices' %>class="active"<% end %>>
-							<%=link_to notices_path,class:'main-menu' do %><%=t('activerecord.models.notice') %><% end %>
-						</li>
-
-					</ul>
-			</nav>
-
-
+					</li>
+					<li><%= link_to t(:logout), destroy_user_session_path, { method: 'delete' } %></li>
+				<% else %>
+					<li><%= link_to t(:login), new_user_session_path %></li>
+				<% end %>
+			</ul>
 		</div>
 	</div>
 </header>

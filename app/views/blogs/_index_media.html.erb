@@ -1,16 +1,23 @@
-<article class="blog col-12">
-  <div class="row">
-    <div class="col-5 col-sm-12">
+<article class="tile-card">
+  <%= link_to blog_path(blog), class: 'tile-link' do %>
+    <div class="tile-thumb">
       <% if blog.blog_picture.present? %>
-        <%= link_to blog_path(blog) do %>
-          <figure class="figure">
-            <%= image_tag blog.blog_picture.picture.medium_thumb.url,width:300,height:300,class:  'figure-img img-fluid rounded'  %>
-          </figure>
-        <% end %>
+        <%= image_tag blog.blog_picture.picture.medium_thumb.url, alt: blog.title, loading: 'lazy' %>
+      <% else %>
+        <span class="tile-placeholder"><span class="material-icons">article</span></span>
       <% end %>
+      <% if blog.blog_category %><span class="tile-category"><%= blog.blog_category.title %></span><% end %>
     </div>
-    <div class="col-7 col-sm-12">
-      <h3><%= link_to blog.title, blog_path(blog) %></h3>
+    <div class="tile-body">
+      <h3 class="tile-title">
+        <%= blog.title %>
+        <% if blog.created_at > 7.days.ago %><span class="badge-new">N</span><% end %>
+      </h3>
+      <% if blog.description.present? %><p class="tile-desc"><%= blog.description %></p><% end %>
+      <div class="tile-meta">
+        <span><%= blog.user.nickname.truncate_bytes(16) %></span>
+        <time datetime="<%= blog.created_at.to_date.iso8601 %>"><%= blog.created_at.strftime('%Y.%m.%d') %></time>
+      </div>
     </div>
-  </div>
+  <% end %>
 </article>

@@ -1,0 +1,25 @@
+<%# 상세 하단: 이전글/다음글 + 목록 (locals: prev_post, next_post, list_path, edit_path) %>
+<% if prev_post || next_post %>
+<nav class="post-nav" aria-label="이전글 / 다음글">
+  <% if next_post %>
+    <%= link_to next_post, class: 'post-nav-item' do %>
+      <span class="post-nav-label"><span class="material-icons">expand_less</span><%= t('views.pagination.next') %></span>
+      <span class="post-nav-title"><%= next_post.title %></span>
+      <time class="post-nav-date" datetime="<%= next_post.created_at.iso8601 %>"><%= next_post.created_at.strftime('%Y.%m.%d') %></time>
+    <% end %>
+  <% end %>
+  <% if prev_post %>
+    <%= link_to prev_post, class: 'post-nav-item' do %>
+      <span class="post-nav-label"><span class="material-icons">expand_more</span><%= t('views.pagination.previous') %></span>
+      <span class="post-nav-title"><%= prev_post.title %></span>
+      <time class="post-nav-date" datetime="<%= prev_post.created_at.iso8601 %>"><%= prev_post.created_at.strftime('%Y.%m.%d') %></time>
+    <% end %>
+  <% end %>
+</nav>
+<% end %>
+<div class="post-actions">
+  <%= link_to list_path, class: 'btn btn-outline-secondary' do %><span class="material-icons">list</span><%= t(:link_list) %><% end %>
+  <% if admin_signed_in? %>
+    <%= link_to edit_path, class: 'btn btn-primary' do %><span class="material-icons">edit</span><%= t(:link_edit) %><% end %>
+  <% end %>
+</div>

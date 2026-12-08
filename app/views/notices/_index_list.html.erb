@@ -1,47 +1,37 @@
-<div class="row">
-  <div class="col-12">
-    <div id="blog-main" class="table-responsive">
-      <table class="table table-striped sl-table">
-        <colgroup>
-          <col>
-          <col>
-          <col>
-          <col>
-        </colgroup>
-        <thead class="thead-default">
-        <tr>
-          <th><%= t(:user_id, scope: [:activerecord, :attributes, :notice]) %></th>
-          <th><%= t(:title, scope: [:activerecord, :attributes, :notice]) %></th>
-          <th class="text-end"><%= t(:label_count) %></th>
-          <th class="text-end"><%= t(:created_at, scope: [:activerecord, :attributes, :notice]) %></th>
-        </tr>
-        </thead>
-        <tbody>
-        <% unless @notice_count.zero? %>
-          <% @notices.each do |notice| %>
-            <tr>
-              <td><%=display_user_photo(notice.user) %>&nbsp;&nbsp;<%= notice.user.nickname.truncate_bytes(16) %></td>
-
-              <td><%= link_to notice.title, notice %></td>
-              <td class="text-end"><%= notice.impressionist_count(:filter => :ip_address) %></td>
-              <td class="text-end text-secondary"><%= time_ago_in_words notice.created_at.to_date %></td>
-            </tr>
-          <% end %>
-        <% else %>
-          <tr>
-            <td colspan="6"><%= t(:no_data) %></td>
+<section class="board-list">
+  <div class="table-responsive board-table-wrap">
+    <table class="table board-table">
+      <thead>
+      <tr>
+        <th class="col-no d-none d-sm-table-cell">No</th>
+        <th><%= t(:title, scope: [:activerecord, :attributes, :notice]) %></th>
+        <th class="d-none d-md-table-cell"><%= t(:user_id, scope: [:activerecord, :attributes, :notice]) %></th>
+        <th class="text-end d-none d-md-table-cell"><%= t(:label_count) %></th>
+        <th class="text-end"><%= t(:created_at, scope: [:activerecord, :attributes, :notice]) %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% unless @notice_count.zero? %>
+        <% @notices.each_with_index do |notice, index| %>
+          <tr class="row-link" data-controller="row-link" data-row-link-url-value="<%= notice_path(notice) %>" data-action="click->row-link#visit">
+            <td class="col-no d-none d-sm-table-cell"><%= @notice_count - (@notices.offset_value + index) %></td>
+            <td class="col-title">
+              <%= link_to notice.title, notice, class: 'list-title' %>
+              <% if notice.created_at > 7.days.ago %><span class="badge-new">N</span><% end %>
+            </td>
+            <td class="col-user d-none d-md-table-cell"><%= display_user_photo(notice.user) %><span><%= notice.user.nickname.truncate_bytes(16) %></span></td>
+            <td class="text-end col-num d-none d-md-table-cell"><%= notice.impressionist_count(:filter => :ip_address) %></td>
+            <td class="text-end col-date"><%= notice.created_at.strftime('%Y.%m.%d') %></td>
           </tr>
         <% end %>
-        </tbody>
-      </table>
-      <div id="sl_bottom_menu">
-        <%= paginate @notices %>
-      </div>
-    </div>
+      <% else %>
+        <tr><td colspan="5" class="board-empty"><%= t(:no_data) %></td></tr>
+      <% end %>
+      </tbody>
+    </table>
   </div>
+  <%= paginate @notices %>
   <% if admin_signed_in? %>
-  <div class="col-12">
-    <%=link_to t(:link_new),new_notice_path,class: 'btn btn-primary btn-large' %>
-  </div>
-    <% end  %>
-</div>
+    <div class="board-actions"><%=link_to t(:link_new), new_notice_path, class: 'btn btn-primary' %></div>
+  <% end %>
+</section>

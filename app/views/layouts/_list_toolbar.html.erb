@@ -1,0 +1,9 @@
+<%# 목록 상단: 개수 요약 + 리스트형/타일형 전환 (locals: title, summary, list_mode) %>
+<div class="list-toolbar">
+  <h2 class="visually-hidden"><%= title %></h2>
+  <p class="list-summary"><%= summary %></p>
+  <div class="view-toggle" role="group" aria-label="보기 방식">
+    <%= link_to url_for(request.query_parameters.except('page').merge(list_type: 'list')), class: ('active' if list_mode), title: '리스트형', 'aria-label': '리스트형', 'aria-current': (list_mode ? 'true' : nil) do %><span class="material-icons">view_list</span><% end %>
+    <%= link_to url_for(request.query_parameters.except('page').merge(list_type: 'module')), class: ('active' unless list_mode), title: '타일형', 'aria-label': '타일형', 'aria-current': (list_mode ? nil : 'true') do %><span class="material-icons">view_module</span><% end %>
+  </div>
+</div>

@@ -1,16 +1,23 @@
-<article id="sl_main_notice" class="col-12">
-  <h3><%=t('activerecord.models.notice') %></h3>
-  <ul>
-    <% unless @notices.empty? %>
-      <% @notices.each do |notice| %>
-        <li>
-          <%= link_to notice.title, notice  %>
-          <span class="d-none d-lg-block text-muted" style="float:right;"><%=time_ago_in_words notice.created_at.to_date %></span>
-        </li>
+<article id="sl_main_notice" class="home-section col-12 col-lg-6">
+  <div class="home-card">
+    <div class="home-section-header">
+      <h3><span class="material-icons">campaign</span><%=t('activerecord.models.notice') %></h3>
+      <%= link_to notices_path, class: 'more' do %><%= t(:link_more) %> <span class="material-icons">arrow_forward</span><% end %>
+    </div>
+    <ul class="home-list">
+      <% unless @notices.empty? %>
+        <% @notices.each do |notice| %>
+          <li>
+            <%= link_to notice do %>
+              <span class="title"><%= notice.title %></span>
+              <% if notice.created_at > 7.days.ago %><span class="badge-new">N</span><% end %>
+              <time datetime="<%= notice.created_at.to_date.iso8601 %>"><%= notice.created_at.strftime('%Y.%m.%d') %></time>
+            <% end %>
+          </li>
+        <% end %>
+      <% else %>
+        <li class="home-empty"><%=t(:no_data) %></li>
       <% end %>
-    <% else %>
-      <li><%=t(:no_data) %></li>
-    <% end %>
-  </ul>
-  <%=link_to t(:link_more),notices_path,:class=>'more' %>
+    </ul>
+  </div>
 </article>

@@ -1,39 +1,11 @@
-<footer>
-	<div class="container">
-		<div class="row">
-			<address class="col-12 col-lg-9 text-center text-md-start">
-				<a href="https://www.jedaeroweb.co.kr" target="_blank"><%=t(:jedaeroweb) %></a><br class="d-block d-md-none" />
-				&nbsp;&nbsp; CopyLeft. 2020, jedaeroweb. All wrongs reserved.</address>
-			<div id="theme-selector" class="col-12 col-lg-3 dropdown d-flex justify-content-center">
-				<%= link_to '#', { class: 'dropdown-toggle d-flex align-items-center gap-2',
-													 role: "button",
-													 'data-bs-toggle': "dropdown",
-													 'aria-expanded': "false" } do %>
-					<span><%=t(:theme) %></span>
-					<span class="current-theme-icon"></span>
-				<% end %>
-				<ul class="dropdown-menu">
-					<li>
-						<button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light">
-							<span class="icon">☀️</span>
-							<%=t(:light) %>
-						</button>
-					</li>
-					<li>
-						<button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark">
-							<span class="icon">🌙</span>
-							<%=t(:dark) %>
-						</button>
-					</li>
-					<li>
-						<button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto">
-							<span class="icon">🌓</span>
-							<%=t(:auto) %>
-						</button>
-					</li>
-				</ul>
-			</div>
-
+<footer id="site-footer">
+	<div class="container footer-inner">
+		<div class="footer-tools">
+			<%# 테마 전환: 처음엔 시스템 설정을 따르고, 누르면 라이트/다크가 바뀌며 선택이 저장됨 %>
+			<button type="button" class="theme-toggle" data-theme-toggle aria-label="<%= t(:theme) %> 변경" title="<%= t(:theme) %> 변경">
+				<svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+				<svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+			</button>
 			<!-- <div class="col-12 col-lg-3 dropdown d-flex justify-content-center">
 			<div id="language-selector" class="dropdown d-flex align-items-center">
 				<%= link_to '#', { class: 'dropdown-toggle d-flex align-items-center gap-2',
@@ -86,7 +58,12 @@
 				</ul>
 			</div>
 			</div> -->
-
+		</div>
+		<div class="footer-info">
+			<%= link_to '개인정보취급방침', '/privacy', class: 'footer-privacy' %>
+			<address>
+				<a href="https://www.jedaeroweb.co.kr" target="_blank" rel="noopener"><%=t(:jedaeroweb) %></a><span class="sep">|</span>CopyLeft. 2020, jedaeroweb. All wrongs reserved.
+			</address>
 		</div>
 	</div>
 </footer>

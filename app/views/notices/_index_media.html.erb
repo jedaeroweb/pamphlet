@@ -1,7 +1,17 @@
-<article class="notice col-12">
-  <div class="row">
-    <div class="col-7 col-sm-12">
-      <h3><%= link_to notice.title, notice_path(notice) %></h3>
+<article class="tile-card tile-card-text">
+  <%= link_to notice_path(notice), class: 'tile-link' do %>
+    <div class="tile-body">
+      <span class="tile-icon"><span class="material-icons">campaign</span></span>
+      <h3 class="tile-title">
+        <%= notice.title %>
+        <% if notice.created_at > 7.days.ago %><span class="badge-new">N</span><% end %>
+      </h3>
+      <% excerpt = notice.content.to_plain_text.squish %>
+      <% if excerpt.present? %><p class="tile-desc"><%= excerpt.truncate(90) %></p><% end %>
+      <div class="tile-meta">
+        <span><%= notice.user.nickname.truncate_bytes(16) %></span>
+        <time datetime="<%= notice.created_at.to_date.iso8601 %>"><%= notice.created_at.strftime('%Y.%m.%d') %></time>
+      </div>
     </div>
-  </div>
+  <% end %>
 </article>
