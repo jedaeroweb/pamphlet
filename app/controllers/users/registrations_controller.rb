@@ -66,10 +66,21 @@ class Users::RegistrationsController < Devise::RegistrationsController
     respond_to?(:root_path) ? root_path : "/"
   end
 
-  # The default url to be used after updating a resource. You need to overwrite
-  # this method in your own RegistrationsController.
+  # GET /users/edit
+  def edit
+    @controller_name = '회원정보 수정'
+    super
+  end
+
+  # PUT /users
+  def update
+    @controller_name = '회원정보 수정'
+    super
+  end
+
+  # 수정 후에는 수정 화면으로 돌아와서 완료 메시지를 보여준다
   def after_update_path_for(resource)
-    signed_in_root_path(resource)
+    edit_user_registration_path
   end
   
   def layout
@@ -83,7 +94,8 @@ class Users::RegistrationsController < Devise::RegistrationsController
   protected
   
   def account_update_params
-    params.require(:user).permit(:name, :email, :password, :password_confirmation, :current_password, :gender, :alternate_name, :url, :job_title, :description, :photo, :photo_cache)
+    params.require(:user).permit(:email, :nickname, :phone, :description, :password, :password_confirmation, :current_password,
+                                 user_picture_attributes: [:id, :picture, :_destroy])
   end  
   
   private

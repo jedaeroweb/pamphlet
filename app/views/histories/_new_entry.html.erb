@@ -1,0 +1,6 @@
+<%# 새 연혁 추가 버튼 — 누르면 이 자리에 작성 폼이 열린다 (edit in place) %>
+<%= turbo_frame_tag :new_history do %>
+	<%= link_to new_history_path, class: 'history-new-entry' do %>
+		<span class="material-icons">add</span><%= t(:link_new) %>
+	<% end %>
+<% end %>

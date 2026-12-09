@@ -5,7 +5,7 @@ class ApplicationController < ActionController::Base
   before_action :before_init
   # 메타 태그는 액션에서 정한 @title / @meta_description 등을 반영해야 하므로
   # before_action 이 아니라 레이아웃 렌더 시점(MetaTagsHelper#apply_default_meta_tags)에 설정
-  helper_method :seo_noindex?, :canonical_url_for_current_page
+  helper_method :seo_noindex?, :canonical_url_for_current_page, :admin_user?, :current_admin_user
 
   def before_init
     # 컨트롤러별 설명(meta_description_location 등)이 있으면 그것을, 없으면 기본 설명
@@ -32,13 +32,31 @@ class ApplicationController < ActionController::Base
   def layout
     if params[:no_layout]
       false
+    elsif turbo_frame_request?
+      # turbo-frame 요청(edit in place 등)은 프레임 부분만 필요하므로 가벼운 레이아웃 사용
+      'turbo_rails/frame'
     else
       'application'
     end
   end
 
 
+  # admin=true 인 사용자로 로그인했는지 (일반 로그인 / 관리자 로그인 둘 다 허용)
+  def current_admin_user
+    return @current_admin_user if defined?(@current_admin_user)
+    @current_admin_user = [ (current_user if user_signed_in?), (current_admin if admin_signed_in?) ].compact.find(&:admin?)
+  end
+
+  def admin_user?
+    current_admin_user.present?
+  end
+
   protected
+
+  def require_admin_user!
+    return if admin_user?
+    redirect_to new_user_session_path, alert: t(:login_first)
+  end
 
   # 기본 locale 제거 + page=1 제거
   # 예:

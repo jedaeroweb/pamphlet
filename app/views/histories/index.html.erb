@@ -1,6 +1,9 @@
 <% breadcrumb :histories %>
 <section id="sl_history_index" class="history-index">
 	<h2 class="visually-hidden"><%= t(:history, scope: [:activerecord, :models]) %></h2>
+	<% if admin_user? %>
+		<div class="history-new"><%= render 'new_entry' %></div>
+	<% end %>
 	<% if @histories.empty? %>
 		<p class="history-empty"><span class="material-icons">history_edu</span><%= t(:no_data) %></p>
 	<% else %>
@@ -10,33 +13,12 @@
 					<h3 class="history-year-label"><%= year %><small><%= t(:year) %></small></h3>
 					<ol class="history-items">
 						<% items.each do |history| %>
-							<li class="history-item">
-								<article class="history-card">
-									<header class="history-card-header">
-										<% if history.month.present? %>
-											<span class="history-month"><%= history.month %><%= t(:month) %></span>
-										<% end %>
-										<h4 class="history-title"><%= history.title %></h4>
-									</header>
-									<% if history.content.present? %>
-										<div class="history-content"><%= simple_format(history.content) %></div>
-									<% end %>
-									<% if admin_signed_in? %>
-										<div class="history-admin">
-											<%= link_to edit_history_path(history), title: t(:link_edit) do %><span class="material-icons">edit</span><%= t(:link_edit) %><% end %>
-											<%= link_to history, method: :delete, data: { confirm: t(:delete_confirm) }, class: 'danger', title: t(:link_delete) do %><span class="material-icons">delete</span><%= t(:link_delete) %><% end %>
-										</div>
-									<% end %>
-								</article>
-							</li>
+							<li class="history-item"><%= render history, updated: history.id == @highlight_history_id %></li>
 						<% end %>
 					</ol>
 				</li>
 			<% end %>
 		</ol>
 		<%= paginate @histories %>
-	<% end %>
-	<% if admin_signed_in? %>
-		<div class="board-actions"><%= link_to t(:link_new), new_history_path, class: 'btn btn-primary' %></div>
 	<% end %>
 </section>

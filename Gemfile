@@ -83,6 +83,8 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  # Rails 7.1 은 minitest 6 과 호환되지 않음
+  gem "minitest", "~> 5.25"
 end
 
 group :production do

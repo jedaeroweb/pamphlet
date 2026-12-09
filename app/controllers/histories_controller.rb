@@ -1,5 +1,5 @@
 class HistoriesController < ApplicationController
-  before_action :authenticate_user!, :except => [:index,:show]
+  before_action :require_admin_user!, except: [:index, :show]
   before_action :set_history, only: [:show, :edit, :update, :destroy]
 
   def initialize(*params)
@@ -14,6 +14,8 @@ class HistoriesController < ApplicationController
   # GET /histories.json
   def index
     @histories = History.order('year desc,month desc').page(params[:page]).per(20)
+    # 방금 추가된 연혁은 강조 표시 (create 후 목록 새로고침 시)
+    @highlight_history_id = flash[:history_created_id]
     
     respond_to do |format|
       format.html # index.html.erb
@@ -33,7 +35,7 @@ class HistoriesController < ApplicationController
   # GET /histories/new
   # GET /histories/new.json
   def new
-    @history = History.new
+    @history = History.new(year: Date.current.year)
     
     respond_to do |format|
       format.html # new.html.erb
@@ -52,10 +54,15 @@ class HistoriesController < ApplicationController
 
     respond_to do |format|
       if @history.save
+        # 연도/월에 따라 들어갈 자리가 다르므로 목록 전체를 새로 그리고, 새 항목을 강조
+        format.turbo_stream do
+          flash[:history_created_id] = @history.id
+          render turbo_stream: turbo_stream.refresh(request_id: nil)
+        end
         format.html { redirect_to histories_path, :notice=> @controller_name +t(:message_success_create)}
         format.json { render json: @history, status: :created, location: @history }
       else
-        format.html { render action: "new" }
+        format.html { render action: "new", status: :unprocessable_content }
         format.json { render json: @history.errors, status: :unprocessable_entity }
       end
     end
@@ -66,10 +73,16 @@ class HistoriesController < ApplicationController
   def update
     respond_to do |format|
       if @history.update(history_params)
+        if @history.saved_change_to_year?
+          # 연도가 바뀌면 타임라인의 다른 연도 묶음으로 옮겨가야 하므로 목록 전체를 새로 그림
+          format.turbo_stream { render turbo_stream: turbo_stream.refresh(request_id: nil) }
+        else
+          format.turbo_stream { render turbo_stream: turbo_stream.replace(@history, partial: 'histories/history', locals: { history: @history, updated: true }) }
+        end
         format.html { redirect_to histories_path, :notice=> @controller_name +t(:message_success_update)}
         format.json { head :no_content }
       else
-        format.html { render action: "edit" }
+        format.html { render action: "edit", status: :unprocessable_content }
         format.json { render json: @history.errors, status: :unprocessable_entity }
       end
     end
@@ -81,6 +94,12 @@ class HistoriesController < ApplicationController
     @history.destroy
 
     respond_to do |format|
+      if History.where(year: @history.year).exists?
+        format.turbo_stream { render turbo_stream: turbo_stream.remove(@history) }
+      else
+        # 해당 연도의 마지막 항목이면 연도 묶음까지 없어져야 하므로 새로 그림
+        format.turbo_stream { render turbo_stream: turbo_stream.refresh(request_id: nil) }
+      end
       format.html { redirect_to histories_path }
       format.json { head :no_content }
     end
@@ -94,6 +113,6 @@ class HistoriesController < ApplicationController
   
   # Never trust parameters from the scary internet, only allow the white list through.
   def history_params
-    params.require(:history).permit(:year, :month, :title, :content).merge(user_id: current_user.id)
+    params.require(:history).permit(:year, :month, :title, :content).merge(user_id: current_admin_user.id)
   end  
 end

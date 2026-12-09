@@ -14,10 +14,9 @@
 	<h2 class="visually-hidden"><%= t(:location, scope: [:activerecord, :models]) %></h2>
 
 	<article class="location-map-card">
-		<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCvoDwJX6RR4TEqpvM7FXp_S7spO1Kco3w&libraries=maps,marker&v=beta"></script>
-		<gmp-map center="37.2435,127.0707" zoom="15" map-id="YOUR_MAP_ID">
-			<gmp-advanced-marker position="37.2435,127.0707" title="IPark 영통역 오피스텔"></gmp-advanced-marker>
-		</gmp-map>
+		<%# 구글 지도 embed (API 키 불필요) — 대표 위치(모델하우스) 주소로 표시 %>
+		<iframe src="https://www.google.com/maps?q=<%= ERB::Util.url_encode(places.first[:address]) %>&hl=ko&z=16&output=embed"
+		        title="<%= places.first[:label] %> 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 	</article>
 
 	<div class="location-places">

@@ -1,5 +1,7 @@
-<section id="sl_history_edit">
-	<%= render 'form' %>
-	<%= link_to t(:link_show), @history %> |
-	<%= link_to t(:link_list), histories_path %>
+<% breadcrumb :histories %>
+<section id="sl_history_edit" class="history-index">
+	<%= turbo_frame_tag @history do %>
+		<%= render 'inline_form', history: @history %>
+	<% end %>
+	<p class="mt-3"><%= link_to t(:link_list), histories_path %></p>
 </section>

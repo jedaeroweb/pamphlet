@@ -1,0 +1,46 @@
+<%# 카드 자리에 그대로 나타나는 작성/수정 폼 (edit in place) %>
+<%= form_with model: history, class: 'history-card history-edit-form',
+              data: { controller: 'history-edit', action: 'keydown.esc->history-edit#cancel' } do |f| %>
+	<div class="history-edit-head">
+		<% if history.new_record? %>
+			<span class="material-icons">add_circle</span>새 연혁 추가
+		<% else %>
+			<span class="material-icons">edit_note</span>연혁 수정
+		<% end %>
+		<span class="history-edit-hint">Esc 취소 · Ctrl+Enter 저장</span>
+	</div>
+
+	<% if history.errors.any? %>
+		<div class="alert alert-danger py-2 px-3 mb-3" role="alert">
+			<ul class="mb-0 ps-3">
+				<% history.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
+			</ul>
+		</div>
+	<% end %>
+
+	<div class="row g-2">
+		<div class="col-6 col-sm-3">
+			<%= f.label :year, class: 'form-label' %>
+			<%= f.select :year, (Date.current.year - 100..Date.current.year + 1).to_a.reverse, {}, class: 'form-select', required: true %>
+		</div>
+		<div class="col-6 col-sm-3">
+			<%= f.label :month, class: 'form-label' %>
+			<%= f.select :month, (1..12).map { |m| ["#{m}#{t(:month)}", m] }, { include_blank: '없음' }, class: 'form-select' %>
+		</div>
+		<div class="col-12 col-sm-6">
+			<%= f.label :title, class: 'form-label' %>
+			<%= f.text_field :title, class: 'form-control', required: true, maxlength: 60, autofocus: true,
+			                 data: { action: 'keydown.ctrl+enter->history-edit#submit keydown.meta+enter->history-edit#submit' } %>
+		</div>
+		<div class="col-12">
+			<%= f.label :content, class: 'form-label' %>
+			<%= f.text_area :content, class: 'form-control', rows: 4,
+			                data: { action: 'keydown.ctrl+enter->history-edit#submit keydown.meta+enter->history-edit#submit' } %>
+		</div>
+	</div>
+
+	<div class="history-edit-actions">
+		<%= link_to t('helpers.cancel', default: '취소'), (history.new_record? ? histories_path : history_path(history)), class: 'btn btn-sm btn-outline-secondary', data: { history_edit_target: 'cancelLink' } %>
+		<%= f.button class: 'btn btn-sm btn-primary' do %><span class="material-icons">check</span><%= history.new_record? ? '추가' : '저장' %><% end %>
+	</div>
+<% end %>

@@ -1,0 +1,23 @@
+<%# 연혁 카드 한 개. 관리자는 이 프레임 안에서 바로 수정(edit in place)할 수 있다. %>
+<% updated = local_assigns.fetch(:updated, false) %>
+<%= turbo_frame_tag history do %>
+	<article class="history-card<%= ' is-editable' if admin_user? %><%= ' is-updated' if updated %>"
+	         <% if admin_user? %>data-controller="history-edit" data-action="dblclick->history-edit#edit" title="더블클릭하면 수정할 수 있습니다"<% end %>>
+		<header class="history-card-header">
+			<% if history.month.present? %>
+				<span class="history-month"><%= history.month %><%= t(:month) %></span>
+			<% end %>
+			<h4 class="history-title"><%= history.title %></h4>
+		</header>
+		<% if history.content.present? %>
+			<div class="history-content"><%= simple_format(history.content) %></div>
+		<% end %>
+		<% if admin_user? %>
+			<div class="history-admin">
+				<%= link_to edit_history_path(history), class: 'history-admin-btn', data: { history_edit_target: 'editLink' } do %><span class="material-icons">edit</span><%= t(:link_edit) %><% end %>
+				<%= button_to history_path(history), method: :delete, class: 'history-admin-btn danger',
+				              form: { data: { turbo_confirm: t(:delete_confirm) } } do %><span class="material-icons">delete</span><%= t(:link_delete) %><% end %>
+			</div>
+		<% end %>
+	</article>
+<% end %>

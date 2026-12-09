@@ -5,7 +5,7 @@ class User < ApplicationRecord
   has_many :notice, :dependent=> :destroy
   has_many :blog, :dependent=> :destroy
   has_one :user_picture, dependent: :destroy
-  accepts_nested_attributes_for :user_picture, allow_destroy: true
+  accepts_nested_attributes_for :user_picture, allow_destroy: true, reject_if: :all_blank
 
   def remember_me
     super || false

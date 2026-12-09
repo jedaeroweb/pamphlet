@@ -1,81 +1,101 @@
-<%= form_for(resource, :as => resource_name, :url => registration_path(resource_name), :html => { :method => :put,:multipart => true }) do |f| %>
-  <%= devise_error_messages! %>
-  <div class="box">
-    <div class="box_header">
-      <h2>필수 입력</h2>
-      <div class="box_icon">
-        <a href="#" class="btn_minimize"><i class="glyphicon glyphicon-chevron-up"></i></a>
-      </div>
-    </div>
-    <div class="box_content">
-      <div class="form-group">
-        <%= f.label :email %><br  />
-        <%= f.email_field :email,:class=>'form-control' %>
-      </div>
-      <div class="form-group">
-        <%= f.label :name %><br />
-        <%= f.text_field :name, :class=>'form-control',:required=>'required' %>
-      </div>
-      <div class="form-group">
-        <%= f.label :password %> <i>(leave blank if you don't want to change it)</i><br />
-        <%= f.password_field :password,:class=>'form-control', :autocomplete => "off" %>
-      </div>
-      <div class="form-group">
-        <%= f.label :password_confirmation %><br  />
-        <%= f.password_field :password_confirmation,:class=>'form-control' %>
-      </div>
-      <div class="form-group">
-        <%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i><br />
-        <%= f.password_field :current_password,:class=>'form-control' %>
-      </div>   
-    </div>
-  </div>
-  <div class="box">
-    <div class="box_header">
-      <h2>선택입력</h2>
-      <div class="box_icon">
-        <a href="#" class="btn_minimize"><i class="glyphicon glyphicon-chevron-down"></i></a>
-        <a href="#" class="btn_close"><i class="glyphicon glyphicon-remove"></i></a>
-      </div>
-    </div>
-    <div class="box_content" style="display:none">
-      <div class="form-group">
-        <%= f.label :alternate_name %><br />
-        <%= f.text_field :alternate_name, :class=>'form-control' %>
-      </div>
-      <div class="form-group">
-        <%= f.label :photo %>
-        <% if resource.photo? %>
-        <%= image_tag(resource.photo.small_thumb) %>
-        <% end %>
-        <br />
-        <%= f.file_field :photo %>
-        <%= f.hidden_field :photo_cache %>
-      </div>
-      <div class="form-group">
-        <%= f.label :description %><br />
-        <%= f.text_field :description, :class=>'form-control' %>
-      </div>
-      <div class="form-group">
-        <%= f.label :gender %><br />
-        <%= f.text_field :gender, :class=>'form-control' %>
-      </div>      
-      <div class="form-group">
-        <%= f.label :job_title %><br />
-        <%= f.text_field :job_title, :class=>'form-control' %>
-      </div>
-      <div class="form-group">
-        <%= f.label :url %><br />
-        <%= f.text_field :url, :class=>'form-control' %>
-      </div>                     
-    </div>
-  </div>
-  <div class="form-group action">
-    <%= f.submit :class=>"btn btn-primary" %>
-  </div>
+<% picture = resource.user_picture || resource.build_user_picture %>
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name),
+             html: { method: :put, multipart: true, class: 'user-edit-form' }, data: { turbo: false }) do |f| %>
+	<div class="user-card">
+		<div class="user-card-header">
+			<div class="user-avatar">
+				<% if picture.persisted? && picture.picture.present? %>
+					<%= image_tag picture.picture.small_thumb.url, alt: resource.nickname_was %>
+				<% else %>
+					<span class="material-icons">person</span>
+				<% end %>
+			</div>
+			<div>
+				<h3><%= resource.nickname_was %>님</h3>
+				<p><%= resource.email_was %></p>
+			</div>
+		</div>
+
+		<div class="user-card-body">
+			<%= render "users/shared/error_messages", resource: resource %>
+
+			<%# 기본 정보 %>
+			<fieldset class="user-section">
+				<div class="user-section-title"><span class="material-icons">badge</span>기본 정보</div>
+				<div class="row g-3">
+					<div class="col-12 col-md-6">
+						<%= f.label :nickname, class: 'form-label' %>
+						<%= f.text_field :nickname, class: 'form-control form-control-lg', required: true, autocomplete: 'name' %>
+					</div>
+					<div class="col-12 col-md-6">
+						<%= f.label :phone, class: 'form-label' %>
+						<%= f.telephone_field :phone, class: 'form-control form-control-lg', required: true, autocomplete: 'tel', placeholder: '010-0000-0000' %>
+					</div>
+					<div class="col-12">
+						<%= f.label :email, class: 'form-label' %>
+						<%= f.email_field :email, class: 'form-control form-control-lg', required: true, autocomplete: 'email' %>
+					</div>
+					<div class="col-12">
+						<%= f.label :description, class: 'form-label' do %>소개 <span class="optional">선택</span><% end %>
+						<%= f.text_field :description, class: 'form-control form-control-lg', maxlength: 150 %>
+					</div>
+				</div>
+			</fieldset>
+
+			<%# 프로필 사진 %>
+			<fieldset class="user-section">
+				<div class="user-section-title"><span class="material-icons">photo_camera</span>프로필 사진 <span class="optional">선택</span></div>
+				<%= f.fields_for :user_picture, picture do |pf| %>
+					<%= pf.file_field :picture, class: 'form-control', accept: 'image/jpeg,image/png,image/gif' %>
+					<div class="form-text">jpg, png, gif · 5MB 이하</div>
+					<% if picture.persisted? %>
+						<div class="form-check mt-2">
+							<%= pf.check_box :_destroy, class: 'form-check-input' %>
+							<%= pf.label :_destroy, '현재 사진 삭제', class: 'form-check-label' %>
+						</div>
+					<% end %>
+				<% end %>
+			</fieldset>
+
+			<%# 비밀번호 변경 %>
+			<fieldset class="user-section">
+				<div class="user-section-title"><span class="material-icons">lock_reset</span>비밀번호 변경 <span class="optional">선택</span></div>
+				<p class="user-section-help">변경하지 않으려면 비워두세요.</p>
+				<div class="row g-3">
+					<div class="col-12 col-md-6">
+						<%= f.label :password, '새 비밀번호', class: 'form-label' %>
+						<%= f.password_field :password, class: 'form-control form-control-lg', autocomplete: 'new-password' %>
+						<% if @minimum_password_length %>
+							<div class="form-text"><%= @minimum_password_length %>자 이상</div>
+						<% end %>
+					</div>
+					<div class="col-12 col-md-6">
+						<%= f.label :password_confirmation, '새 비밀번호 확인', class: 'form-label' %>
+						<%= f.password_field :password_confirmation, class: 'form-control form-control-lg', autocomplete: 'new-password' %>
+					</div>
+				</div>
+			</fieldset>
+
+			<%# 현재 비밀번호 확인 %>
+			<fieldset class="user-section user-confirm">
+				<%= f.label :current_password, class: 'form-label user-section-title' do %><span class="material-icons">verified_user</span>현재 비밀번호 <span class="required">필수</span><% end %>
+				<p class="user-section-help">변경 내용을 저장하려면 현재 비밀번호를 입력해주세요.</p>
+				<%= f.password_field :current_password, class: 'form-control form-control-lg', required: true, autocomplete: 'current-password' %>
+			</fieldset>
+		</div>
+
+		<div class="user-card-footer">
+			<%= link_to t(:link_back), root_path, class: 'btn btn-outline-secondary btn-lg' %>
+			<%= f.submit '저장하기', class: 'btn btn-primary btn-lg' %>
+		</div>
+	</div>
 <% end %>
-<article>
-	<h3>회원탈퇴</h3>
-	<p>sleepinglion.pe.kr이 마음에 안드나요? <%= link_to '회원탈퇴', registration_path(resource_name), :confirm => t(:delete_user_cascade_confirm), :method => :delete, :class=>'red' %>.</p>
-</article>
-<%= link_to t(:link_back), :back %>
+
+<div class="user-danger">
+	<div>
+		<h4><%= t(:delete_user) %></h4>
+		<p>탈퇴하면 작성한 모든 내용이 함께 삭제되며 되돌릴 수 없습니다.</p>
+	</div>
+	<%= button_to t(:delete_user), registration_path(resource_name), method: :delete,
+	              class: 'btn btn-outline-danger', form: { data: { turbo_confirm: t(:delete_user_cascade_confirm) } } %>
+</div>
