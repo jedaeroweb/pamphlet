@@ -148,4 +148,14 @@ class ContactsCreateTest < ActionDispatch::IntegrationTest
     post contacts_path, params: {}
     assert_response :bad_request
   end
+
+  test "운영 환경에서 로봇 확인에 실패하면 입력값을 유지한 채 폼을 다시 보여준다" do
+    in_production(ContactsController, turnstile: false) do
+      assert_no_difference [ "Contact.count", "User.count" ] do
+        post contacts_path, params: valid_params
+      end
+      assert_response :unprocessable_content
+      assert_select "input[name='contact[name]'][value='홍길동']"
+    end
+  end
 end

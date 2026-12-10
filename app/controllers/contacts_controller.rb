@@ -26,8 +26,10 @@ class ContactsController < ApplicationController
   def create
     if Rails.env.production?
       unless verify_turnstile
+        @contact = Contact.new(contact_params)
         flash.now[:alert] = "로봇 차단됨"
-        render :new and return
+        render :new, status: :unprocessable_content
+        return
       end
     end
 
@@ -55,7 +57,7 @@ class ContactsController < ApplicationController
           user.password    = SecureRandom.base64(12)
           user.save!
         else
-          user.update!(name: name) if user.name.blank? && name.present?
+          user.update!(nickname: nickname) if user.nickname.blank? && nickname.present?
         end
       end
 

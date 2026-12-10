@@ -34,9 +34,10 @@ class Users::RegistrationsController < Devise::RegistrationsController
   def create
     build_resource(resource_params)
     
-    if Rails.env.production? 
-      result=verify_recaptcha(:model => resource) && resource.save
-    else 
+    if Rails.env.production? && !verify_turnstile
+      resource.errors.add(:base, '로봇 차단됨')
+      result=false
+    else
       result=resource.save
     end
     
@@ -52,6 +53,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
       end
     else
       clean_up_passwords resource
+      set_minimum_password_length
       respond_with resource
     end
   end
@@ -101,6 +103,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
   private
 
   def resource_params
-    params.require(:user).permit(:name, :email, :password, :password_confirmation, :current_password, :gender, :alternate_name, :url, :job_title, :description, :photo, :photo_cache)
+    params.require(:user).permit(:email, :nickname, :phone, :password, :password_confirmation,
+                                 user_picture_attributes: [:picture])
   end
 end

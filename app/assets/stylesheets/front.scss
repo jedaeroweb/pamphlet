@@ -55,18 +55,18 @@ $header_light_default_color : #eee;
    - 라이트: 살짝 푸른 기가 도는 밝은 회색 바탕 + 흰 카드, 네이비 링크
    - 다크: 푸른 기가 도는 짙은 회색 바탕 + 한 단계 밝은 카드, 하늘색 링크 */
 :root, [data-bs-theme="light"] {
-  --page-bg: #f3f5f9;
+  --page-bg: #edf0f5;
   --surface: #ffffff;
-  --accent: #d92b2b;
-  --muted-color: #6b7280;
-  --header-link: #374151;
+  --accent: #b91c1c;
+  --muted-color: #4b5563;
+  --header-link: #1f2937;
   --bs-body-bg: #ffffff;
   --bs-body-bg-rgb: 255,255,255;
-  --bs-body-color: #1f2937;
-  --bs-body-color-rgb: 31,41,55;
-  --bs-secondary-bg: #eef1f6;
-  --bs-tertiary-bg: #f6f8fb;
-  --bs-border-color: #dfe3ea;
+  --bs-body-color: #111827;
+  --bs-body-color-rgb: 17,24,39;
+  --bs-secondary-bg: #e6eaf1;
+  --bs-tertiary-bg: #f4f6fa;
+  --bs-border-color: #cbd2dd;
   --bs-link-color: #1d4f9c;
   --bs-link-color-rgb: 29,79,156;
   --bs-link-hover-color: #14396f;
@@ -915,11 +915,24 @@ aside .aside-inner {display:grid;gap:1.25rem;grid-template-columns:1fr;margin-bo
 }
 
 @include color-mode(light) {
-  .nav-link.disabled {color:#c5cad3}
+  .nav-link.disabled {color:#7b8594}
   .sl_content_header,.sl_content_main,.media {background-color:var(--surface)}
   .nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link,.nav-tabs {border-color:var(--bs-border-color)}
   .nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {border-bottom-color:var(--page-bg);background:var(--page-bg)}
 
-  #sl_intro_index .article1 h1 {color:#333}
-  #sl_intro_index .article1 h1 .yellow {color:red}
+  /* 순수 빨강/노랑/연회색은 밝은 바탕에서 읽기 어려워 대비가 충분한 색으로 교체 */
+  .red {color:var(--accent)}
+  .btn-outline-secondary {--bs-btn-color:var(--muted-color);--bs-btn-border-color:#8b95a5}
+  #sl_gallery_right div.add_info,#main_main .sl_created_at,.sl_content_header p,.sl_comment_list_layer .sl_created_at,#sl_answer_list_layer div.sl_answers .sl_registered_date {color:var(--muted-color)}
+
+  #sl_intro_index .article1 h1 {color:var(--bs-body-color)}
+  #sl_intro_index .article1 h1 .yellow {color:var(--accent)}
+  #sl_intro_index .article2 table thead th {background:var(--bs-link-color)}
+  #sl_intro_index .article2 table tbody th {background:var(--bs-secondary-bg);color:var(--bs-body-color)}
+  #sl_intro_index .article2 table th,#sl_intro_index .article2 table td {border-color:var(--bs-border-color)}
+  #sl_intro_index article.b_gray {background:var(--surface);color:var(--bs-body-color)}
+  #sl_intro_index article.b_red {background:var(--accent);color:var(--bs-body-color)}
+  #sl_intro_index article.b_red div.left h3 {color:#fff}
+  #sl_intro_index article.b_red div.left div {background:var(--surface)}
+  #sl_intro_index article.b_red div.left div p {color:var(--accent)}
 }
