@@ -5,7 +5,7 @@ class ApplicationController < ActionController::Base
   before_action :before_init
   # 메타 태그는 액션에서 정한 @title / @meta_description 등을 반영해야 하므로
   # before_action 이 아니라 레이아웃 렌더 시점(MetaTagsHelper#apply_default_meta_tags)에 설정
-  helper_method :seo_noindex?, :canonical_url_for_current_page, :admin_user?, :current_admin_user
+  helper_method :seo_noindex?, :canonical_url_for_current_page, :admin_signed_in?, :current_admin
 
   def before_init
     # 컨트롤러별 설명(meta_description_location 등)이 있으면 그것을, 없으면 기본 설명
@@ -41,20 +41,31 @@ class ApplicationController < ActionController::Base
   end
 
 
-  # admin=true 인 사용자로 로그인했는지 (일반 로그인 / 관리자 로그인 둘 다 허용)
-  def current_admin_user
-    return @current_admin_user if defined?(@current_admin_user)
-    @current_admin_user = [ (current_user if user_signed_in?), (current_admin if admin_signed_in?) ].compact.find(&:admin?)
+  # 관리자 = users 테이블에서 admin=true 인 회원.
+  # 로그인은 항상 user 로 하므로(관리자 로그인 화면도 user 로 로그인) Devise 의 admin 스코프 대신 이걸 쓴다.
+  def admin_signed_in?
+    user_signed_in? && current_user.admin?
   end
 
-  def admin_user?
-    current_admin_user.present?
+  def current_admin
+    current_user if admin_signed_in?
+  end
+
+  def authenticate_admin!(_opts = {})
+    return if admin_signed_in?
+    redirect_to new_admin_session_path, alert: '관리자 로그인이 필요합니다.'
   end
 
   protected
 
+  # impressionist 는 세션 id 로 조회수를 세는데, 세션 쿠키가 없는 첫 방문(검색엔진에서 바로 상세로 들어온 경우 등)이면
+  # 세션이 아직 로드되지 않아 id 가 nil 이라 500 이 난다. 조회수 기록 전에 세션을 만들어 둔다.
+  def ensure_session_for_impressionist
+    session[:visited] ||= true
+  end
+
   def require_admin_user!
-    return if admin_user?
+    return if admin_signed_in?
     redirect_to new_user_session_path, alert: t(:login_first)
   end
 

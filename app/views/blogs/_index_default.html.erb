@@ -9,7 +9,5 @@
   <% else %>
     <p class="board-empty"><%= t(:no_data) %></p>
   <% end %>
-  <% if admin_signed_in? %>
-    <div class="board-actions"><%=link_to t(:link_new), new_blog_path, class: 'btn btn-primary' %></div>
-  <% end %>
+  <%= render 'layouts/board_new_button', path: new_blog_path %>
 </section>

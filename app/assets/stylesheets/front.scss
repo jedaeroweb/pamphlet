@@ -541,6 +541,18 @@ a.post-kicker:hover {background:rgba(var(--bs-link-color-rgb),0.18);color:var(--
 .post-actions {display:flex;justify-content:space-between;gap:0.5rem;margin-top:1.5rem}
 .post-actions .btn {display:inline-flex;align-items:center;gap:0.35rem;padding:0.5rem 1.1rem;border-radius:0.5rem}
 .post-actions .btn .material-icons {font-size:1.15rem}
+.post-actions form {margin:0}
+/* 관리자(admin=true) 수정/삭제 버튼 — 블로그·공지사항·사진첩 공통 */
+.admin-post-buttons {display:flex;gap:0.5rem;margin-left:auto}
+.admin-post-buttons form {margin:0}
+.board-actions .btn {display:inline-flex;align-items:center;gap:0.35rem;padding:0.5rem 1.1rem;border-radius:0.5rem}
+.board-actions .btn .material-icons {font-size:1.15rem}
+/* 게시물 작성/수정 화면 공통 */
+.board-form-page {max-width:860px;margin:1.5rem auto 3rem}
+.board-form-title {margin-bottom:1.25rem;font-size:1.4rem;font-weight:bold}
+.board-form {padding:1.75rem;background:var(--surface);border:1px solid var(--bs-border-color);border-radius:0.75rem;box-shadow:var(--shadow-sm)}
+.board-form-actions {display:flex;justify-content:flex-end;gap:0.5rem;margin-top:1.5rem}
+@media (max-width: 575.98px) {.board-form {padding:1.25rem}}
 @media (max-width: 575.98px) {
   .post-header {padding:1.5rem 1.25rem 1.25rem}
   .post-title {font-size:1.35rem}

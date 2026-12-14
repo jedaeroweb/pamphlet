@@ -19,7 +19,7 @@
       </footer>
     <% end %>
   </article>
-  <%= render 'layouts/post_nav', prev_post: @prev_blog, next_post: @next_blog, list_path: blogs_path, edit_path: edit_admin_blog_path(@blog) %>
+  <%= render 'layouts/post_nav', prev_post: @prev_blog, next_post: @next_blog, list_path: blogs_path, edit_path: edit_blog_path(@blog), delete_path: blog_path(@blog) %>
 </div>
 <% content_for :json_ld do %>
   <script type="application/ld+json">

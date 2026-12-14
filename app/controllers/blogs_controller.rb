@@ -1,6 +1,7 @@
 class BlogsController < ApplicationController
   impressionist :actions => [:show]
-  before_action :authenticate_user!, :except => [:index,:show]
+  prepend_before_action :ensure_session_for_impressionist, only: [:show]
+  before_action :require_admin_user!, except: [:index, :show]
   before_action :set_blog, only: [:show, :edit, :update, :destroy ]
 
   def initialize(*params)
@@ -81,6 +82,7 @@ class BlogsController < ApplicationController
 
   # GET /companies/1/edit
   def edit
+    @blog.build_blog_picture unless @blog.blog_picture
   end
 
   # POST /companies
@@ -93,9 +95,9 @@ class BlogsController < ApplicationController
         format.html { redirect_to @blog, notice: t(:blog, scope: [:activerecord, :models])+t(:message_success_create) }
         format.json { render :show, status: :created, location: @blog }
       else
-        @blog.build_blog_picture
+        @blog.build_blog_picture unless @blog.blog_picture
 
-        format.html { render :new }
+        format.html { render :new, status: :unprocessable_content }
         format.json { render json: @blog.errors, status: :unprocessable_entity }
       end
     end
@@ -105,11 +107,13 @@ class BlogsController < ApplicationController
   # PATCH/PUT /companies/1.json
   def update
     respond_to do |format|
-      if @blog.update(blog_params)
+      if @blog.update(blog_params.except(:user_id))
         format.html { redirect_to @blog, notice: t(:blog, scope: [:activerecord, :models])+t(:message_success_update) }
         format.json { render :show, status: :ok, location: @blog }
       else
-        format.html { render :edit }
+        @blog.build_blog_picture unless @blog.blog_picture
+
+        format.html { render :edit, status: :unprocessable_content }
         format.json { render json: @blog.errors, status: :unprocessable_entity }
       end
     end
@@ -133,6 +137,9 @@ class BlogsController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def blog_params
-    params.require(:blog).permit(:blog_category_id, :title, :description, :content, blog_picture_attributes: [:picture]).merge(user_id: current_user.id)
+    permitted = params.require(:blog).permit(:blog_category_id, :title, :description, :content, blog_picture_attributes: [:id, :picture])
+    # 사진을 새로 고르지 않았으면 빈 사진 레코드를 만들지 않음
+    permitted.delete(:blog_picture_attributes) if permitted.dig(:blog_picture_attributes, :picture).blank?
+    permitted.merge(user_id: current_admin.id)
   end
 end

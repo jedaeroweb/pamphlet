@@ -1,8 +1,4 @@
-<section id="new-notice">
-  <div class="row">
-    <h2 class="col-12 di-title"><%=t(:new_notice) %></h2>
-  </div>
-  <div class="row">
-    <%= render 'form', notice: @notice %>
-  </div>
+<section id="new-notice" class="board-form-page">
+  <h2 class="board-form-title"><%= @controller_name %> <%= t(:link_new) %></h2>
+  <%= render 'form', notice: @notice %>
 </section>

@@ -1,9 +1,9 @@
-<%= form_for [:admin,@admin_history] do |f| %>
-	<% if @admin_history.errors.any? %>
+<%= form_for [:admin,@history] do |f| %>
+	<% if @history.errors.any? %>
 	<div id="error_explanation">
-		<h2><%= pluralize(@admin_history.errors.count, "error") %> prohibited this notice from being saved:</h2>
+		<h2><%= pluralize(@history.errors.count, "error") %> prohibited this notice from being saved:</h2>
 		<ul>
-			<% @admin_history.errors.full_messages.each do |msg| %>
+			<% @history.errors.full_messages.each do |msg| %>
 			<li><%= msg %></li>
 			<% end %>
 		</ul>

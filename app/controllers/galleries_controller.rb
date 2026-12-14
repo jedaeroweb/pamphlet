@@ -1,5 +1,5 @@
 class GalleriesController < ApplicationController
-  before_action :authenticate_user!, :except => [:index, :show]
+  before_action :require_admin_user!, except: [:index, :show]
   before_action :set_gallery, only: [:show, :edit, :update, :destroy]
 
   def initialize(*params)
@@ -62,7 +62,7 @@ class GalleriesController < ApplicationController
     @gallery = Gallery.new
     @gallery_categories = GalleryCategory.all
     if (params[:gallery_category_id])
-      @gallery_category_id = params[:gallery_category_id]
+      @gallery_category_id = params[:gallery_category_id].to_i
     end
 
     respond_to do |format|
@@ -74,7 +74,7 @@ class GalleriesController < ApplicationController
   # GET /galleries/1/edit
   def edit
     @gallery_categories = GalleryCategory.all
-    @gallery_category_id = @gallery.gallery_category.id
+    @gallery_category_id = @gallery.gallery_category_id
   end
 
   # POST /galleries
@@ -87,7 +87,9 @@ class GalleriesController < ApplicationController
         format.html { redirect_to gallery_url(@gallery), :notice => @controller_name + t(:message_success_create) }
         format.json { render :json => @gallery, :status => :created, :location => @gallery }
       else
-        format.html { render :action => "new" }
+        @gallery_categories = GalleryCategory.all
+        @gallery_category_id = @gallery.gallery_category_id
+        format.html { render :action => "new", status: :unprocessable_content }
         format.json { render :json => @gallery.errors, :status => :unprocessable_entity }
       end
     end
@@ -97,11 +99,13 @@ class GalleriesController < ApplicationController
   # PUT /galleries/1.json
   def update
     respond_to do |format|
-      if @gallery.update_attributes(gallery_params)
+      if @gallery.update(gallery_params)
         format.html { redirect_to gallery_url(@gallery), :notice => @controller_name + t(:message_success_update) }
         format.json { head :ok }
       else
-        format.html { render :action => "edit" }
+        @gallery_categories = GalleryCategory.all
+        @gallery_category_id = @gallery.gallery_category_id
+        format.html { render :action => "edit", status: :unprocessable_content }
         format.json { render :json => @gallery.errors, :status => :unprocessable_entity }
       end
     end
@@ -113,7 +117,7 @@ class GalleriesController < ApplicationController
     @gallery.destroy
 
     respond_to do |format|
-      format.html { redirect_to galleries_url(:gallery_category_id => @gallery.gallery_category_id) }
+      format.html { redirect_to galleries_url(:gallery_category_id => @gallery.gallery_category_id), :notice => @controller_name + t(:message_success_delete) }
       format.json { head :ok }
     end
   end
@@ -127,6 +131,6 @@ class GalleriesController < ApplicationController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def gallery_params
-    params.require(:gallery).permit(:id, :gallery_category_id, :title, :photo, :photo_cache, :content).merge(user_id: current_user.id)
+    params.require(:gallery).permit(:gallery_category_id, :title, :photo, :photo_cache, :content, :location)
   end
 end

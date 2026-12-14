@@ -1,4 +1,4 @@
-<%# 상세 하단: 이전글/다음글 + 목록 (locals: prev_post, next_post, list_path, edit_path) %>
+<%# 상세 하단: 이전글/다음글 + 목록 (locals: prev_post, next_post, list_path, edit_path, delete_path) %>
 <% if prev_post || next_post %>
 <nav class="post-nav" aria-label="이전글 / 다음글">
   <% if next_post %>
@@ -19,7 +19,5 @@
 <% end %>
 <div class="post-actions">
   <%= link_to list_path, class: 'btn btn-outline-secondary' do %><span class="material-icons">list</span><%= t(:link_list) %><% end %>
-  <% if admin_signed_in? %>
-    <%= link_to edit_path, class: 'btn btn-primary' do %><span class="material-icons">edit</span><%= t(:link_edit) %><% end %>
-  <% end %>
+  <%= render 'layouts/admin_post_buttons', edit_path: edit_path, delete_path: delete_path %>
 </div>

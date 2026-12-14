@@ -12,7 +12,7 @@
     </header>
     <div class="post-body" itemprop="text"><%= simple_format sanitize(@notice.content.to_s.gsub(/\n/, '<br />'), tags: %w(br img a)) %></div>
   </article>
-  <%= render 'layouts/post_nav', prev_post: @prev_notice, next_post: @next_notice, list_path: notices_path, edit_path: edit_admin_notice_path(@notice) %>
+  <%= render 'layouts/post_nav', prev_post: @prev_notice, next_post: @next_notice, list_path: notices_path, edit_path: edit_notice_path(@notice), delete_path: notice_path(@notice) %>
 </div>
 <% content_for :json_ld do %>
   <script type="application/ld+json">

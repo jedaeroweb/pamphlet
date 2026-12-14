@@ -31,7 +31,5 @@
     </table>
   </div>
   <%= paginate @notices %>
-  <% if admin_signed_in? %>
-    <div class="board-actions"><%=link_to t(:link_new), new_notice_path, class: 'btn btn-primary' %></div>
-  <% end %>
+  <%= render 'layouts/board_new_button', path: new_notice_path %>
 </section>

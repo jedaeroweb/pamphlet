@@ -38,6 +38,9 @@
 			<div class="add_info">
 				<span itemprop="dateCreated" datetime="<%= gallery.created_at %>"><%= get_dt_format(gallery.created_at.to_date) %></span><span class="none" itemprop="dateModified" datetime="<%= gallery.updated_at %>"><%= gallery.updated_at.to_date %></span>
 			</div>
+			<div class="post-actions justify-content-end">
+				<%= render 'layouts/admin_post_buttons', edit_path: edit_gallery_path(gallery), delete_path: gallery_path(gallery) %>
+			</div>
 		</div>
 	<% end %>
 	<div id="main-gallery" class="carousel slide">
@@ -86,10 +89,8 @@
 		<% end %>
 	</div>
 
-	<div class="col-xs-12">
-		<% if can? :create, Gallery %>
-			<%= link_to t(:link_new),new_gallery_path,:rel=>"nofollow",:class=>"btn btn-default" %>
-		<% end %>
+	<div class="col-12">
 		<%= paginate galleries %>
+		<%= render 'layouts/board_new_button', path: new_gallery_path(gallery_category_id: gallery_category_id) %>
 	</div>
 </div>

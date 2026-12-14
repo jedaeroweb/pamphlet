@@ -46,8 +46,8 @@ class HistoriesInlineEditTest < ActionDispatch::IntegrationTest
     assert_select "a[href='#{edit_history_path(@history)}'][data-history-edit-target=editLink]"
   end
 
-  test "관리자 로그인(admins)으로 들어와도 admin=true 면 수정할 수 있다" do
-    sign_in @admin, scope: :admin
+  test "관리자 로그인 화면(/admins/login)으로 들어와도 admin=true 면 수정할 수 있다" do
+    post user_session_path, params: { admin_login: true, user: { email: @admin.email, password: "password123" } }
     get histories_path
     assert_select ".history-admin", count: 2
   end

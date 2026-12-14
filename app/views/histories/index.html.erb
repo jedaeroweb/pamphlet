@@ -1,7 +1,7 @@
 <% breadcrumb :histories %>
 <section id="sl_history_index" class="history-index">
 	<h2 class="visually-hidden"><%= t(:history, scope: [:activerecord, :models]) %></h2>
-	<% if admin_user? %>
+	<% if admin_signed_in? %>
 		<div class="history-new"><%= render 'new_entry' %></div>
 	<% end %>
 	<% if @histories.empty? %>

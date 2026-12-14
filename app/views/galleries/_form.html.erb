@@ -1,45 +1,31 @@
-<%= form_for @gallery, :html => {:multipart => true,:class=>'form-horizontal'} do |f| %>
-<% if @gallery.errors.any? %>
-<div id="error_explanation">
-	<h2><%= pluralize(@gallery.errors.count, "error") %> prohibited this gallery from being saved:</h2>
-	<ul>
-		<% @gallery.errors.full_messages.each do |msg| %>
-		<li>
-			<%= msg %>
-		</li>
-		<% end %>
-	</ul>
-</div>
-<% end %>
-<div class="form-group">
-	<%= f.label :gallery_category_id,:class=>'control-label' %>
-	<%= f.select :gallery_category_id, options_from_collection_for_select(GalleryCategory.where(:enable=>true), 'id', 'title',@gallery_category_id),:class=>'form-control' %>
-</div>
-<div class="form-group">
-	<%= f.label :title,:class=>'control-label' %>
-	<%= f.text_field :title,:class=>'form-control',:required=>'required' %>
-</div>
-<div class="form-group">
-	<%= f.label :tag_list, "Tags (separated by commas)",:class=>'control-label' %>
-	<%= f.text_field :tag_list, :class=>'form-control' %>
-</div>
-<div class="form-group">
-	<%= f.label :photo,:class=>'control-label' %>
-		<% if @gallery.photo? %>
-		<%= image_tag(@gallery.photo.small_thumb) %>
-		<% end %>
-		<%= f.file_field :photo %>
-		<%= f.hidden_field :photo_cache %>
-</div>
-<div class="form-group">
-	<%= f.label :content,:class=>'control-label' %>
-	<%= f.text_area :content,:class=>'form-control',:required=>'required' %>
-</div>
-<div class="form-group">
-	<%= f.label :location,:class=>'control-label' %>
-	<%= f.text_field :location,:class=>'form-control' %>
-</div>
-<div class="form-group actions">
-	<%= f.submit :class=>"btn btn-primary btn-block" %>
-</div>
+<%= form_with(model: @gallery, class: 'board-form') do |f| %>
+  <%= render 'layouts/form_errors', record: @gallery %>
+  <div class="mb-3">
+    <%= f.label :gallery_category_id, class: 'form-label' %>
+    <%= f.select :gallery_category_id, options_from_collection_for_select(GalleryCategory.where(enable: true), 'id', 'title', @gallery_category_id), {}, { class: 'form-select' } %>
+  </div>
+  <div class="mb-3">
+    <%= f.label :title, class: 'form-label' %>
+    <%= f.text_field :title, class: 'form-control', required: true, maxlength: 60 %>
+  </div>
+  <div class="mb-3">
+    <%= f.label :photo, class: 'form-label' %>
+    <% if @gallery.photo? %>
+      <div class="mb-2"><%= image_tag @gallery.photo.small_thumb.url, alt: '', class: 'rounded' %></div>
+    <% end %>
+    <%= f.file_field :photo, class: 'form-control', accept: 'image/*', required: !@gallery.photo? %>
+    <%= f.hidden_field :photo_cache %>
+  </div>
+  <div class="mb-3">
+    <%= f.label :content, class: 'form-label' %>
+    <%= f.text_area :content, class: 'form-control', rows: 4, required: true, maxlength: 255 %>
+  </div>
+  <div class="mb-3">
+    <%= f.label :location, class: 'form-label' %>
+    <%= f.text_field :location, class: 'form-control' %>
+  </div>
+  <div class="board-form-actions">
+    <%= link_to (@gallery.persisted? ? gallery_path(@gallery) : galleries_path(gallery_category_id: @gallery_category_id)), class: 'btn btn-outline-secondary' do %><%= t(:cancel, default: '취소') %><% end %>
+    <%= f.submit class: 'btn btn-primary' %>
+  </div>
 <% end %>

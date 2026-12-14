@@ -1,4 +1,5 @@
 class Admin::HistoriesController < Admin::AdminController
+  before_action -> { @controller_name = t(:history, scope: [:activerecord, :models]) }
   before_action :set_history, only: [:show, :edit, :update, :destroy]
 
   # GET /histories
@@ -55,7 +56,7 @@ class Admin::HistoriesController < Admin::AdminController
   # PUT /histories/1.json
   def update
     respond_to do |format|
-      if @history.update_attributes(history_params)
+      if @history.update(history_params)
         format.html { redirect_to admin_history_url(@history), :notice => @controller_name + t(:message_success_update) }
         format.json { head :ok }
       else
@@ -85,6 +86,6 @@ class Admin::HistoriesController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def history_params
-    params.require(:history).permit(:year, :title, :content).merge(user_id: current_user.id)
+    params.require(:history).permit(:year, :month, :title, :content).merge(user_id: current_user.id)
   end
 end

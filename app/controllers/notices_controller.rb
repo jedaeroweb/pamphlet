@@ -1,6 +1,7 @@
 class NoticesController < ApplicationController
   impressionist :actions => [:show]
-  before_action :authenticate_user!, :except => [:index,:show]
+  prepend_before_action :ensure_session_for_impressionist, only: [:show]
+  before_action :require_admin_user!, except: [:index, :show]
   before_action :set_notice, only: [:show, :edit, :update, :destroy]
 
   def initialize(*params)
@@ -71,7 +72,7 @@ class NoticesController < ApplicationController
         format.html { redirect_to [ @notice], notice: t(:notice, scope: [:activerecord, :models])+t(:message_success_create) }
         format.json { render :show, status: :created, location: @notice }
       else
-        format.html { render action: 'new' }
+        format.html { render action: 'new', status: :unprocessable_content }
         format.json { render json: @notice.errors, status: :unprocessable_entity }
       end
     end
@@ -81,11 +82,11 @@ class NoticesController < ApplicationController
   # PATCH/PUT /notices/1.json
   def update
     respond_to do |format|
-      if @notice.update(notice_params)
+      if @notice.update(notice_params.except(:user_id))
         format.html { redirect_to [ @notice], notice: t(:notice, scope: [:activerecord, :models])+t(:message_success_update) }
         format.json { render :show, status: :ok, location: @notice }
       else
-        format.html { render action: 'edit' }
+        format.html { render action: 'edit', status: :unprocessable_content }
         format.json { render json: @notice.errors, status: :unprocessable_entity }
       end
     end
@@ -97,7 +98,7 @@ class NoticesController < ApplicationController
   def destroy
     @notice.destroy
     respond_to do |format|
-      format.html { redirect_to admin_notices_url }
+      format.html { redirect_to notices_url, notice: t(:notice, scope: [:activerecord, :models])+t(:message_success_delete) }
       format.json { head :no_content }
     end
   end
@@ -111,6 +112,6 @@ class NoticesController < ApplicationController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def notice_params
-    params.require(:notice).permit(:title, :popup, :enable, :content).merge(user_id: current_user.id)
+    params.require(:notice).permit(:title, :enable, :content).merge(user_id: current_admin.id)
   end
 end

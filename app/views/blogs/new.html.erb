@@ -1,8 +1,4 @@
-<section id="new-blog">
-  <div class="row">
-    <h2 class="col-12 di-title"><%=t(:new_blog) %></h2>
-  </div>
-  <div class="row">
-    <%= render 'form', blog: @blog %>
-  </div>
+<section id="new-blog" class="board-form-page">
+  <h2 class="board-form-title"><%= @controller_name %> <%= t(:link_new) %></h2>
+  <%= render 'form', blog: @blog %>
 </section>

@@ -1,4 +1,4 @@
-<div id="sl_gallery_new">
-	<%= render 'form' %>
-	<%= link_to t(:link_list), galleries_path %>
-</div>
+<section id="new-gallery" class="board-form-page">
+  <h2 class="board-form-title"><%= @controller_name %> <%= t(:link_new) %></h2>
+  <%= render 'form' %>
+</section>

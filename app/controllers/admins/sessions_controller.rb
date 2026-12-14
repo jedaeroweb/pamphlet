@@ -1,5 +1,7 @@
 class Admins::SessionsController < Devise::SessionsController
   layout 'admin/login'
+  # 이미 admin=true 회원으로 로그인해 있으면 로그인 화면 없이 관리자 화면으로
+  before_action -> { redirect_to admin_root_path if admin_signed_in? }, only: :new
 
   protected
 

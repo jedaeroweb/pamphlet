@@ -1,51 +1,32 @@
-<div class="col-12">
-  <%= form_with(model: blog, local: true) do |form| %>
-    <% if blog.errors.any? %>
-      <div id="error_explanation" class="alert alert-danger">
-        <a href="#" class="close" data-dismiss="alert">&times;</a>
-        <h2><%= pluralize(blog.errors.count, "error") %> prohibited this request from being saved:</h2>
-        <ul>
-          <% blog.errors.full_messages.each do |msg| %>
-            <li>
-              <%= msg %>
-            </li>
-          <% end %>
-        </ul>
-      </div>
+<%= form_with(model: blog, class: 'board-form') do |form| %>
+  <%= render 'layouts/form_errors', record: blog %>
+  <div class="mb-3">
+    <%= form.label :blog_category_id, class: 'form-label' %>
+    <%= form.select :blog_category_id, options_from_collection_for_select(BlogCategory.where(enable: true), 'id', 'title', blog.blog_category_id), {}, { class: 'form-select' } %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :title, class: 'form-label' %>
+    <%= form.text_field :title, class: 'form-control', required: true, maxlength: 60 %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :description, class: 'form-label' %>
+    <%= form.text_field :description, class: 'form-control', maxlength: 240 %>
+  </div>
+  <div class="mb-3">
+    <%= form.fields_for :blog_picture do |pp| %>
+      <%= pp.label :picture, class: 'form-label' %>
+      <% if pp.object&.picture.present? %>
+        <div class="mb-2"><%= image_tag pp.object.picture.small_thumb.url, alt: '', class: 'rounded' %></div>
+      <% end %>
+      <%= pp.file_field :picture, class: 'form-control', accept: 'image/*' %>
     <% end %>
-    <div class="form-row">
-      <article class="col-12">
-        <div class="card">
-          <div class="card-body">
-            <div class="form-row">
-              <div class="col-12 form-group">
-                <%= form.label :blog_category_id, :class => 'control-label' %>
-                <%= form.select :blog_category_id, options_from_collection_for_select(BlogCategory.where(:enable => true), 'id', 'title', @blog.blog_category_id), {}, { :class => "form-control input-lg" } %>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="col-12 form-group">
-                <%= form.label :title, :class => 'control-label' %>
-                <%= form.text_field :title, {:class => "form-control"} %>
-              </div>
-              <div class="col-12 form-group">
-                <%= form.fields_for :blog_picture  do |pp| %>
-                    <%= pp.label :picture %>
-                    <%= pp.file_field :picture, :class => "form-control-file" %>
-                <% end %>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-      <div class="col-12 form-group">
-        <h3><%= form.label :content %></h3>
-        <%= form.rich_text_area :content, style: 'min-height:20em' %>
-      </div>
-      <div class="d-grid gap-2">
-        <%= form.submit :class => 'btn btn-lg btn-primary' %>
-      </div>
-    </div>
-  <% end %>
-</div>
+  </div>
+  <div class="mb-3">
+    <%= form.label :content, class: 'form-label' %>
+    <%= form.rich_text_area :content, style: 'min-height:20em' %>
+  </div>
+  <div class="board-form-actions">
+    <%= link_to (blog.persisted? ? blog_path(blog) : blogs_path), class: 'btn btn-outline-secondary' do %><%= t(:cancel, default: '취소') %><% end %>
+    <%= form.submit class: 'btn btn-primary' %>
+  </div>
+<% end %>
