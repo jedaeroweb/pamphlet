@@ -1,30 +1,9 @@
-<section id="show-blog" class="col-12">
-  <div class="row">
-    <%= render :partial => 'layouts/notice', :locals => { :notice => notice, :alert => alert } %>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <article class="card">
-        <h3 class="card-header"><%=@blog.title %></h3>
-        <div class="card-body">
-          <div><%=@blog.content %></div>
-          <dl>
-            <dt><%= t(:created_at, scope: [:activerecord, :attributes, :blog]) %></dt>
-            <dd><%= I18n.l @blog.created_at.to_date, :format => :long %></dd>
-            <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :blog]) %></dt>
-            <dd><%= I18n.l @blog.updated_at.to_date, :format => :long %></dd>
-          </dl>
-        </div>
-      </article>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-12 col-xl-6">
-      <%= link_to t(:link_list), admin_blogs_path, class: 'btn btn-secondary' %>
-    </div>
-    <div class="col-12 col-xl-6 text-right">
-      <%= link_to t(:edit), edit_admin_blog_path(@blog), class: 'btn btn-secondary' %>
-      <%= link_to t(:delete), admin_blog_path(@blog), :method => :delete, :data => { :confirm => t(:delete_confirm) }, class: 'btn btn-danger' %>
-    </div>
-  </div>
-</section>
+<%= render layout: 'admin/shared/board_show', locals: { record: @blog, badge: @blog.blog_category.title, meta: [
+      [t(:label_name), @blog.user&.nickname],
+      [t(:label_count), @blog.impressionist_count(filter: :ip_address).to_s]
+    ] } do %>
+  <% if @blog.blog_picture %>
+    <%= image_tag @blog.blog_picture.picture.large_thumb.url, alt: @blog.title, class: 'board-detail-image' %>
+  <% end %>
+  <%= @blog.content %>
+<% end %>

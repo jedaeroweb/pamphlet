@@ -3,6 +3,7 @@ class NoticesController < ApplicationController
   prepend_before_action :ensure_session_for_impressionist, only: [:show]
   before_action :require_admin_user!, except: [:index, :show]
   before_action :set_notice, only: [:show, :edit, :update, :destroy]
+  before_action -> { ensure_visible!(@notice) }, only: [:show]
 
   def initialize(*params)
     super(*params)

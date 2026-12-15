@@ -1,5 +1,1 @@
-<section id="admin_resource_edit">
-  <%= render 'form' %>
-  <%= link_to t(:link_show), admin_gallery_path(@gallery) %> |
-  <%= link_to t(:link_list), admin_galleries_path %>
-</section>
+<%= render 'form', gallery: @gallery, title: t(:edit_gallery) %>

@@ -3,5 +3,5 @@ class Contact < ActiveRecord::Base
   has_rich_text :content
 
   belongs_to :user, :counter_cache => true
-  belongs_to :contact_category, :counter_cache => true, :dependent=>:destroy
+  belongs_to :contact_category, :counter_cache => true
 end

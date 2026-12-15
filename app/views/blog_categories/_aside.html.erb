@@ -14,7 +14,7 @@
 					<li<% if current_blog_category_id == blog_category.id.to_s %> class="active"<% end %>>
 						<%= link_to blogs_path(:blog_category_id=>blog_category.id) do %>
 							<span class="title"><%=blog_category.title.truncate(16) %></span>
-							<span class="count"><%=blog_category.blogs_count.to_s %></span>
+							<span class="count"><%= Blog.where(blog_category_id: blog_category.id, enable: true).count %></span>
 						<% end %>
 					</li>
 				<% end %>

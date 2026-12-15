@@ -45,7 +45,7 @@ class ContactsController < ApplicationController
         email = customer_params[:email].to_s.strip.downcase
 
         if email.blank?
-          email=set_dummy_email
+          email=User.dummy_email
         end
 
         # 이메일 기준으로 사용자 찾거나 생성
@@ -112,10 +112,5 @@ class ContactsController < ApplicationController
   # Never trust parameters from the scary internet, only allow the white list through.
   def contact_params
     params.require(:contact).permit(:id, :name, :phone, :email,:contact_category_id,:raw_content)
-  end
-
-  def set_dummy_email
-    timestamp = Time.now.to_i
-    email = "dummy-#{timestamp}-#{rand(1000..9999)}@jedaeroweb.co.kr"
   end
 end

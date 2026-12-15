@@ -1,26 +1,6 @@
-<section id="show-notice" class="col-12">
-  <div class="row">
-    <div class="col-12">
-      <article class="card">
-        <h3 class="card-header"><%=@notice.title %></h3>
-        <div class="card-body">
-          <dl>
-            <dt><%= t(:created_at, scope: [:activerecord, :attributes, :product]) %></dt>
-            <dd><%= I18n.l @notice.created_at.to_date, :format => :long %></dd>
-            <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :product]) %></dt>
-            <dd><%= I18n.l @notice.updated_at.to_date, :format => :long %></dd>
-          </dl>
-        </div>
-      </article>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-12 col-xl-6">
-      <%= link_to t(:link_list), admin_notices_path, class: 'btn btn-secondary' %>
-    </div>
-    <div class="col-12 col-xl-6 text-right">
-      <%= link_to t(:edit), edit_admin_notice_path(@notice), class: 'btn btn-secondary' %>
-      <%= link_to t(:delete), admin_notice_path(@notice), :method => :delete, :data => { :confirm => t(:delete_confirm) }, class: 'btn btn-danger' %>
-    </div>
-  </div>
-</section>
+<%= render layout: 'admin/shared/board_show', locals: { record: @notice, badge: nil, meta: [
+      [t(:label_name), @notice.user&.nickname],
+      [t(:label_count), @notice.impressionist_count(filter: :ip_address).to_s]
+    ] } do %>
+  <%= @notice.content %>
+<% end %>

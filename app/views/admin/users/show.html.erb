@@ -1,23 +1,29 @@
-<% if notice %>
-<%= render :partial => 'layouts/notice',:locals=>{:notice=>notice} %>
+<%= render layout: 'admin/shared/board_show', locals: { record: @user, title: @user.nickname, badge: nil, meta: [], switch: false,
+      date_label: t(:label_joined_at), delete_confirm: t(:delete_cascade_confirm) } do %>
+  <dl class="contact-detail-info">
+    <div>
+      <dt><span class="material-icons" aria-hidden="true">call</span><%= User.human_attribute_name(:phone) %></dt>
+      <dd><%= customer_phone_link(@user) %></dd>
+    </div>
+    <div>
+      <dt><span class="material-icons" aria-hidden="true">mail</span><%= t(:email) %></dt>
+      <dd><%= customer_email_link(@user) %></dd>
+    </div>
+  </dl>
+  <h3 class="customer-contacts-title"><%= t(:contact_list) %></h3>
+  <% if @contacts.empty? %>
+    <p class="contact-detail-empty"><%= t(:no_data) %></p>
+  <% else %>
+    <ul class="customer-contacts">
+      <% @contacts.each do |contact| %>
+        <li>
+          <%= link_to admin_contact_path(contact) do %>
+            <span class="contact-detail-category"><%= contact.contact_category.title %></span>
+            <span class="text"><%= contact.content.to_plain_text.strip.presence || t(:no_data) %></span>
+            <time datetime="<%= contact.created_at.iso8601 %>"><%= contact.created_at.strftime('%Y-%m-%d') %></time>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
 <% end %>
-<section id="admin_user_show">
-	<div class="slboard_content">
-		<div class="sl_content_header">
-			<h3><%= @admin_notice.title %></h3>
-			<p>작성자 :<%= @admin_notice.user.name %>&nbsp;&nbsp;&nbsp; 작성일 : <%= @admin_notice.created_at %></p>
-		</div>
-		<div class="sl_content_main">
-			<div class="sl_content_text">  <%= simple_format(@admin_notice.notice_content.content) %></div>
-		</div>
-	</div>
-	<div id="sl_bottom_menu">
-		<% if user_signed_in? %>
-		<% if current_user.admin? %>
-		<%= link_to '글쓰기', new_admin_notice_path %>
-		<%= link_to '글수정', edit_admin_notice_path(@admin_notice) %>
-		<% end %>
-		<% end %>		
-		<%= link_to '목록으로',admin_notices_path %>
-	</div>
-</section>

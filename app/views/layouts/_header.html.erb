@@ -61,7 +61,10 @@
 							<span id="username"><%= current_user.nickname %></span>님<span class="d-none d-xl-inline"> 환영합니다</span>
 						<% end %>
 					</li>
-					<li><%= link_to t(:logout), destroy_user_session_path, { method: 'delete' } %></li>
+					<li>
+						<%= link_to destroy_user_session_path, method: 'delete', class: 'logout', title: t(:logout), 'aria-label': t(:logout),
+						            data: { controller: 'tooltip', bs_placement: 'bottom' } do %><span class="material-icons" aria-hidden="true">logout</span><% end %>
+					</li>
 				<% else %>
 					<li><%= link_to t(:login), new_user_session_path %></li>
 				<% end %>

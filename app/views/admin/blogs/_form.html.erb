@@ -1,53 +1,27 @@
-<%= form_with(model: [:admin, blog], local: true) do |form| %>
-  <% if blog.errors.any? %>
-    <div id="error_explanation" class="alert alert-danger">
-      <a href="#" class="close" data-dismiss="alert">&times;</a>
-      <h2><%= pluralize(blog.errors.count, "개의 문제") %>로 진행할 수 없습니다.</h2>
-      <ul>
-        <% blog.errors.full_messages.each do |msg| %>
-          <li>
-            <%= msg %>
-          </li>
-        <% end %>
-      </ul>
+<%= render layout: 'admin/shared/board_form', locals: { record: blog, title: title } do |form| %>
+  <div class="row g-3">
+    <div class="col-12 col-md-6">
+      <%= form.label :blog_category_id, class: 'form-label' %>
+      <%= form.select :blog_category_id, options_from_collection_for_select(BlogCategory.where(enable: true), 'id', 'title', blog.blog_category_id || params[:category]), {}, { class: 'form-select' } %>
     </div>
-  <% end %>
-  <div class="card">
-    <div class="card-body">
-      <div class="form-group">
-        <%= form.label :blog_category_id %>
-        <%
-          if blog.blog_category_id.present?
-            blog_category=blog.blog_category_id
-          else
-            if params[:category].present?
-              blog_category = params[:category]
-            end
-          end
-        %>
-        <%= form.select :blog_category_id, options_from_collection_for_select(BlogCategory.where(:enable => true).all, 'id', 'title', blog_category), {}, { :class => "form-control" } %>
-      </div>
-      <div class="form-group">
-        <%= form.label :user_id %>
-        <%= form.select :user_id, options_from_collection_for_select(User.where(:enable => true).all, 'id', 'nickname', blog.user_id), {}, { :class => "form-control" } %>
-      </div>
-      <div class="form-group">
-        <%= form.label :title %>
-        <%= form.text_field :title, :class => 'form-control', :required => 'required' %>
-      </div>
-      <%= form.fields_for :blog_picture do |p| %>
-        <div class="form-group">
-          <%= p.label :picture %>
-          <%= p.file_field :picture, :class => "form-control-file" %>
-        </div>
-      <% end %>
-        <div class="form-group">
-          <%= form.label :content %>
-          <%= form.rich_text_area :content, style: 'min-height:20em' %>
-        </div>
+    <div class="col-12 col-md-6">
+      <%= form.label :user_id, class: 'form-label' %>
+      <%= form.select :user_id, options_from_collection_for_select(User.where(enable: true), 'id', 'nickname', blog.user_id || current_admin.id), {}, { class: 'form-select' } %>
     </div>
   </div>
-  <div class="form-group actions">
-    <%= form.submit :class => "btn btn-primary btn-block btn-lg" %>
+  <div>
+    <%= form.label :title, class: 'form-label' %>
+    <%= form.text_field :title, class: 'form-control', required: true, maxlength: 60 %>
+  </div>
+  <%= form.fields_for :blog_picture do |p| %>
+    <div>
+      <%= p.label :picture, class: 'form-label' %>
+      <% if p.object.persisted? %><%= image_tag p.object.picture.small_thumb.url, alt: '', class: 'board-form-thumb' %><% end %>
+      <%= p.file_field :picture, class: 'form-control', accept: 'image/jpeg,image/png,image/gif' %>
+    </div>
+  <% end %>
+  <div>
+    <%= form.label :content, class: 'form-label' %>
+    <%= form.rich_text_area :content %>
   </div>
 <% end %>

@@ -1,5 +1,6 @@
 class Admin::NoticesController < Admin::AdminController
-  before_action :set_notice, only: [:show, :edit, :update, :destroy]
+  include AdminEnableToggle
+  before_action :set_notice, only: [:show, :edit, :update, :destroy, :toggle_enable]
 
   # GET /notices
   # GET /notices.json
@@ -39,7 +40,7 @@ class Admin::NoticesController < Admin::AdminController
         format.html { redirect_to [:admin, @notice], notice: t(:notice, scope: [:activerecord, :models])+t(:message_success_create) }
         format.json { render :show, status: :created, location: @notice }
       else
-        format.html { render action: 'new' }
+        format.html { render action: 'new', status: :unprocessable_content }
         format.json { render json: @notice.errors, status: :unprocessable_entity }
       end
     end
@@ -53,7 +54,7 @@ class Admin::NoticesController < Admin::AdminController
         format.html { redirect_to [:admin, @notice], notice: t(:notice, scope: [:activerecord, :models])+t(:message_success_update) }
         format.json { render :show, status: :ok, location: @notice }
       else
-        format.html { render action: 'edit' }
+        format.html { render action: 'edit', status: :unprocessable_content }
         format.json { render json: @notice.errors, status: :unprocessable_entity }
       end
     end

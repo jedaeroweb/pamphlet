@@ -1,5 +1,1 @@
-<section id="admin_history_edit">
-  <%= render 'form' %>
-  <%= link_to t(:link_show), admin_history_path(@history) %> |
-  <%= link_to t(:link_list), admin_histories_path %>
-</section>
+<%= render 'form', history: @history, title: t(:edit_history) %>

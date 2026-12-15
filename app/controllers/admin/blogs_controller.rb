@@ -1,5 +1,6 @@
 class Admin::BlogsController < Admin::AdminController
-  before_action :set_blog, only: [:show, :edit, :update, :destroy]
+  include AdminEnableToggle
+  before_action :set_blog, only: [:show, :edit, :update, :destroy, :toggle_enable]
 
   # GET /blogs
   # GET /blogs.json
@@ -21,7 +22,7 @@ class Admin::BlogsController < Admin::AdminController
     end
 
     @blog_count = Blog.where(condition).count
-    @blogs = Blog.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @blogs = Blog.includes(:blog_category, :blog_picture).where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
 
     respond_to do |format|
       format.html # index.html.erb
@@ -57,9 +58,9 @@ class Admin::BlogsController < Admin::AdminController
         format.html { redirect_to [:admin, @blog], notice: t(:blog, scope: [:activerecord, :models]) +t(:message_success_create) }
         format.json { render :show, status: :created, location: @blog }
       else
-        @blog.build_blog_picture
+        @blog.build_blog_picture unless @blog.blog_picture
 
-        format.html { render action: 'new' }
+        format.html { render action: 'new', status: :unprocessable_content }
         format.json { render json: @blog.errors, status: :unprocessable_entity }
       end
     end
@@ -73,7 +74,9 @@ class Admin::BlogsController < Admin::AdminController
         format.html { redirect_to [:admin, @blog], notice: t(:blog, scope: [:activerecord, :models]) +t(:message_success_update) }
         format.json { render :show, status: :ok, location: @blog }
       else
-        format.html { render action: 'edit' }
+        @blog.build_blog_picture unless @blog.blog_picture
+
+        format.html { render action: 'edit', status: :unprocessable_content }
         format.json { render json: @blog.errors, status: :unprocessable_entity }
       end
     end
@@ -98,6 +101,9 @@ class Admin::BlogsController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def blog_params
-    params.require(:blog).permit(:blog_category_id, :user_id, :title, :content, :enable, blog_picture_attributes: [:picture])
+    permitted = params.require(:blog).permit(:blog_category_id, :user_id, :title, :content, :enable, blog_picture_attributes: [:id, :picture])
+    # 사진을 새로 고르지 않았으면 기존 사진을 그대로 둔다
+    permitted.delete(:blog_picture_attributes) if permitted.dig(:blog_picture_attributes, :picture).blank?
+    permitted
   end
 end

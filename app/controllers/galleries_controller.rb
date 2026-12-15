@@ -1,6 +1,7 @@
 class GalleriesController < ApplicationController
   before_action :require_admin_user!, except: [:index, :show]
   before_action :set_gallery, only: [:show, :edit, :update, :destroy]
+  before_action -> { ensure_visible!(@gallery) }, only: [:show]
 
   def initialize(*params)
     super(*params)
@@ -21,11 +22,11 @@ class GalleriesController < ApplicationController
     end
     end
 
-    @galleries = Gallery.where(:gallery_category_id => @gallery_category_id).order(:id => 'desc').page(params[:page]).per(30)
+    @galleries = Gallery.where(:gallery_category_id => @gallery_category_id, :enable => true).order(:id => 'desc').page(params[:page]).per(30)
 
     unless @galleries.count.zero?
     if (params[:id])
-      @gallery = Gallery.find(params[:id])
+      @gallery = Gallery.where(:enable => true).find(params[:id])
     else
       @gallery = @galleries[0]
     end
@@ -48,7 +49,7 @@ class GalleriesController < ApplicationController
   def show
     @gallery_categories = GalleryCategory.all
     @gallery_category_id = @gallery.gallery_category_id
-    @galleries = Gallery.where(:gallery_category_id => @gallery_category_id).order(:id => 'desc').page(params[:page]).per(30)
+    @galleries = Gallery.where(:gallery_category_id => @gallery_category_id, :enable => true).order(:id => 'desc').page(params[:page]).per(30)
 
     if @gallery
       @title = @gallery.title

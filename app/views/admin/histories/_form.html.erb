@@ -1,27 +1,20 @@
-<%= form_for [:admin,@history] do |f| %>
-	<% if @history.errors.any? %>
-	<div id="error_explanation">
-		<h2><%= pluralize(@history.errors.count, "error") %> prohibited this notice from being saved:</h2>
-		<ul>
-			<% @history.errors.full_messages.each do |msg| %>
-			<li><%= msg %></li>
-			<% end %>
-		</ul>
-	</div>
-	<% end %>
-	<div class="form-group">
-		<%= f.label :year %><br />
-		<%= f.text_field :year, :class=>'form-control', :required=>'required' %>
-	</div>	
-	<div class="form-group">
-		<%= f.label :title %><br />
-		<%= f.text_field :title, :class=>'form-control', :required=>'required' %>
-	</div>
-	<div class="form-group">
-		<%= f.label :content %><br />
-		<%= f.text_area :content, :class=>'form-control', :required=>'required', :id => "sl_content" %>
-	</div>
-	<div class="form-group actions">
-		<%= f.submit :class=>"btn btn-primary" %>
-	</div>
+<%= render layout: 'admin/shared/board_form', locals: { record: history, title: title } do |form| %>
+  <div class="row g-3">
+    <div class="col-6">
+      <%= form.label :year, class: 'form-label' %>
+      <%= form.number_field :year, class: 'form-control', required: true, min: 1900, max: 2100 %>
+    </div>
+    <div class="col-6">
+      <%= form.label :month, class: 'form-label' %>
+      <%= form.number_field :month, class: 'form-control', min: 1, max: 12 %>
+    </div>
+  </div>
+  <div>
+    <%= form.label :title, class: 'form-label' %>
+    <%= form.text_field :title, class: 'form-control', required: true, maxlength: 60 %>
+  </div>
+  <div>
+    <%= form.label :content, class: 'form-label' %>
+    <%= form.text_area :content, class: 'form-control', required: true, rows: 6 %>
+  </div>
 <% end %>

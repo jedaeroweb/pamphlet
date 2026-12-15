@@ -8,8 +8,12 @@ class Admin::ContactsController < Admin::AdminController
 
     condition = {enable: true}
 
+    @contact_categories = ContactCategory.where(enable: true).order(:id)
+    @contact_category = @contact_categories.find_by(id: params[:category]) if params[:category].present?
+    condition[:contact_category_id] = @contact_category.id if @contact_category
+
     @contact_count = Contact.where(condition).count
-    @contacts = Contact.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @contacts = Contact.includes(:user, :contact_category).where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
 
     respond_to do |format|
       format.html # index.html.erb
@@ -66,7 +70,7 @@ class Admin::ContactsController < Admin::AdminController
   def destroy
     @contact.destroy
     respond_to do |format|
-      format.html { redirect_to admin_products_url }
+      format.html { redirect_to admin_contacts_path, status: :see_other, notice: t(:contact, scope: [:activerecord, :models])+t(:message_success_delete) }
       format.json { head :no_content }
     end
   end

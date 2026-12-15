@@ -64,6 +64,11 @@ class ApplicationController < ActionController::Base
     session[:visited] ||= true
   end
 
+  # 관리자 화면에서 '숨김'으로 바꾼 글은 주소를 직접 입력해도 관리자 말고는 볼 수 없다
+  def ensure_visible!(record)
+    raise ActiveRecord::RecordNotFound unless record.enable? || admin_signed_in?
+  end
+
   def require_admin_user!
     return if admin_signed_in?
     redirect_to new_user_session_path, alert: t(:login_first)

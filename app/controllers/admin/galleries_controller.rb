@@ -1,12 +1,13 @@
 class Admin::GalleriesController < Admin::AdminController
+  include AdminEnableToggle
   before_action -> { @controller_name = t(:gallery, scope: [:activerecord, :models]) }
-  before_action :set_gallery, only: [:show, :edit, :update, :destroy]
+  before_action :set_gallery, only: [:show, :edit, :update, :destroy, :toggle_enable]
 
   # GET /galleries
   # GET /galleries.json
   def index
     @gallery_count = Gallery.count
-    @galleries = Gallery.page(params[:page]).per(params[:per_page]).order('id desc')
+    @galleries = Gallery.includes(:gallery_category).page(params[:page]).per(params[:per_page]).order('id desc')
 
     respond_to do |format|
       format.html # index.html.erb
@@ -50,7 +51,7 @@ class Admin::GalleriesController < Admin::AdminController
         format.html { redirect_to admin_gallery_url(@gallery), :notice => @controller_name + t(:message_success_create) }
         format.json { render :json => @gallery, :status => :created, :location => @gallery }
       else
-        format.html { render :action => "new" }
+        format.html { render :action => "new", :status => :unprocessable_content }
         format.json { render :json => @gallery.errors, :status => :unprocessable_entity }
       end
     end
@@ -64,7 +65,7 @@ class Admin::GalleriesController < Admin::AdminController
         format.html { redirect_to admin_gallery_url(@gallery), :notice => @controller_name + t(:message_success_update) }
         format.json { head :ok }
       else
-        format.html { render :action => "edit" }
+        format.html { render :action => "edit", :status => :unprocessable_content }
         format.json { render :json => @gallery.errors, :status => :unprocessable_entity }
       end
     end
@@ -91,6 +92,6 @@ class Admin::GalleriesController < Admin::AdminController
   # Never trust parameters from the scary internet, only allow the white list through.
   def gallery_params
     # galleries 테이블엔 user_id 가 없음
-    params.require(:gallery).permit(:gallery_category_id, :title, :photo, :photo_cache, :content, :location)
+    params.require(:gallery).permit(:gallery_category_id, :title, :photo, :photo_cache, :content, :location, :enable)
   end
 end

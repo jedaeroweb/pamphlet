@@ -1,6 +1,7 @@
 class HistoriesController < ApplicationController
   before_action :require_admin_user!, except: [:index, :show]
   before_action :set_history, only: [:show, :edit, :update, :destroy]
+  before_action -> { ensure_visible!(@history) }, only: [:show]
 
   def initialize(*params)
     super(*params)
@@ -13,7 +14,7 @@ class HistoriesController < ApplicationController
   # GET /histories
   # GET /histories.json
   def index
-    @histories = History.order('year desc,month desc').page(params[:page]).per(20)
+    @histories = History.where(enable: true).order('year desc,month desc').page(params[:page]).per(20)
     # 방금 추가된 연혁은 강조 표시 (create 후 목록 새로고침 시)
     @highlight_history_id = flash[:history_created_id]
     
@@ -94,7 +95,7 @@ class HistoriesController < ApplicationController
     @history.destroy
 
     respond_to do |format|
-      if History.where(year: @history.year).exists?
+      if History.where(year: @history.year, enable: true).exists?
         format.turbo_stream { render turbo_stream: turbo_stream.remove(@history) }
       else
         # 해당 연도의 마지막 항목이면 연도 묶음까지 없어져야 하므로 새로 그림

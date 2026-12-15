@@ -1,6 +1,7 @@
 class Admin::HistoriesController < Admin::AdminController
+  include AdminEnableToggle
   before_action -> { @controller_name = t(:history, scope: [:activerecord, :models]) }
-  before_action :set_history, only: [:show, :edit, :update, :destroy]
+  before_action :set_history, only: [:show, :edit, :update, :destroy, :toggle_enable]
 
   # GET /histories
   # GET /histories.json
@@ -46,7 +47,7 @@ class Admin::HistoriesController < Admin::AdminController
         format.html { redirect_to admin_history_url(@history), :notice => @controller_name + t(:message_success_create) }
         format.json { render :json => @history, :status => :created, :location => @history }
       else
-        format.html { render :action => "new" }
+        format.html { render :action => "new", :status => :unprocessable_content }
         format.json { render :json => @history.errors, :status => :unprocessable_entity }
       end
     end
@@ -60,7 +61,7 @@ class Admin::HistoriesController < Admin::AdminController
         format.html { redirect_to admin_history_url(@history), :notice => @controller_name + t(:message_success_update) }
         format.json { head :ok }
       else
-        format.html { render :action => "edit" }
+        format.html { render :action => "edit", :status => :unprocessable_content }
         format.json { render :json => @history.errors, :status => :unprocessable_entity }
       end
     end
@@ -86,6 +87,6 @@ class Admin::HistoriesController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def history_params
-    params.require(:history).permit(:year, :month, :title, :content).merge(user_id: current_user.id)
+    params.require(:history).permit(:year, :month, :title, :content, :enable).merge(user_id: current_user.id)
   end
 end

@@ -80,6 +80,33 @@ ko:
   message_success_create : '이(가) 성공적으로  등록되었습니다.'
   message_success_update : '이(가) 성공적으로  수정되었습니다.'
   message_success_delete : '이(가) 삭제되었습니다.'
+  message_save_failed : '저장하지 못했습니다. 다시 시도해 주세요.'
+
+  all : '전체'
+  not_insert : '미입력'
+  notice_list : '공지사항 목록'
+  blog_list : '블로그 목록'
+  gallery_list : '사진첩 목록'
+  history_list : '약력 목록'
+  contact_list : '문의 목록'
+  user_list : '고객 목록'
+  new_notice : '공지사항 추가'
+  edit_notice : '공지사항 수정'
+  new_blog : '블로그 추가'
+  edit_blog : '블로그 수정'
+  new_contact : '문의 추가'
+  edit_contact : '문의 수정'
+  label_created_at : '작성일'
+  cancel : '취소'
+  label_updated_at : '수정일'
+  new_customer : '고객 추가'
+  edit_customer : '고객 수정'
+  label_joined_at : '등록일'
+  new_gallery : '사진첩 추가'
+  edit_gallery : '사진첩 수정'
+  new_history : '약력 추가'
+  edit_history : '약력 수정'
+
   
   label_name : '작성자'
   label_email : '이메일'
@@ -437,6 +464,8 @@ ko:
       blog_picture :
         picture : '사진'
       history :
+        enable : '보임'
+        count : '조회수'
         year : '연도'
         month : '월'
         title : '제목'
@@ -444,6 +473,8 @@ ko:
         updated_at: '수정일'
         created_at: '작성일'
       gallery :        
+        enable : '보임'
+        count : '조회수'
         gallery_category_id : '분류'
         title : '제목'
         photo : '사진' 
@@ -452,6 +483,7 @@ ko:
         updated_at: '수정일'
         created_at: '작성일'
       notice :
+        count : '조회수'
         user_id : '작성자'
         title : '제목'
         content : '내용'
@@ -459,5 +491,6 @@ ko:
         updated_at : '수정일'
         created_at : '작성일'
       user :
+        contacts_count : '문의 수'
         nickname : '이름'
         phone : '연락처'

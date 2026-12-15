@@ -76,6 +76,19 @@ module ApplicationHelper
     end
   end
 
+  # 이메일을 입력하지 않은 고객에게 자동으로 만들어 준 주소는 보여주지 않는다 (User.dummy_email)
+  def customer_email_link(user)
+    if user.dummy_email?
+      tag.span('입력 안 함', class: 'contact-detail-empty')
+    else
+      mail_to user.email
+    end
+  end
+
+  def customer_phone_link(user)
+    link_to user.phone, "tel:#{user.phone.gsub(/[^\d+]/, '')}"
+  end
+
   def manage_width(model)
     if can?(:delete, model) and can?(:update, model)
       return ' style=width:170px;'

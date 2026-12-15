@@ -39,10 +39,18 @@ Rails.application.routes.draw do
 
     resources :contacts
     resources :users
-    resources :blogs
-    resources :notices
-    resources :histories
-    resources :galleries
+    resources :blogs do
+      patch :toggle_enable, on: :member
+    end
+    resources :notices do
+      patch :toggle_enable, on: :member
+    end
+    resources :histories do
+      patch :toggle_enable, on: :member
+    end
+    resources :galleries do
+      patch :toggle_enable, on: :member
+    end
   end
 
   devise_for :users, :controllers => { :sessions => "users/sessions",:registrations => "users/registrations" }, :path_names =>  {:sign_up=>'new',:sign_in => 'login', :sign_out => 'logout'}
