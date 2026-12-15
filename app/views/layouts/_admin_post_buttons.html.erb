@@ -1,0 +1,8 @@
+<%# 게시물 수정/삭제 버튼 — admin=true 로그인일 때만 (locals: edit_path, delete_path) %>
+<% if admin_signed_in? %>
+  <div class="admin-post-buttons">
+    <%= link_to edit_path, class: 'btn btn-primary', rel: 'nofollow' do %><span class="material-icons">edit</span><%= t(:link_edit) %><% end %>
+    <%= button_to delete_path, method: :delete, class: 'btn btn-outline-danger',
+                  form: { data: { turbo_confirm: t(:delete_confirm) } } do %><span class="material-icons">delete</span><%= t(:link_delete) %><% end %>
+  </div>
+<% end %>

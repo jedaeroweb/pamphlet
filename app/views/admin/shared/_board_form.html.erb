@@ -1,0 +1,21 @@
+<%# 게시판 추가/수정 폼 공용 틀. 입력칸은 블록으로 넘긴다: render layout: 'admin/shared/board_form', locals: {...} do |form| ... end
+    locals: record, title — 보임 스위치와 저장/취소 버튼은 공통으로 붙는다 (switch: false 면 스위치 없음) %>
+<section class="board-detail">
+  <%= form_with(model: [:admin, record], class: 'card board-edit-form') do |form| %>
+    <header class="board-card-head"><h2><%= title %></h2></header>
+    <div class="card-body">
+      <%= render 'layouts/form_errors', record: record %>
+      <%= yield form %>
+      <% if local_assigns.fetch(:switch, true) %>
+      <div class="form-check form-switch">
+        <%= form.check_box :enable, class: 'form-check-input', role: 'switch' %>
+        <%= form.label :enable, t(:display), class: 'form-check-label' %>
+      </div>
+      <% end %>
+    </div>
+    <div class="board-form-foot">
+      <%= link_to t(:cancel), (record.persisted? ? [:admin, record] : [:admin, record.class]), class: 'btn btn-outline-secondary' %>
+      <%= form.submit class: 'btn btn-primary' %>
+    </div>
+  <% end %>
+</section>

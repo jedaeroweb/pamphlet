@@ -1,0 +1,6 @@
+<%# 목록 하단 새로작성 버튼 — admin=true 로그인일 때만 (locals: path) %>
+<% if admin_signed_in? %>
+  <div class="board-actions">
+    <%= link_to path, class: 'btn btn-primary', rel: 'nofollow' do %><span class="material-icons">add</span><%= t(:link_new) %><% end %>
+  </div>
+<% end %>

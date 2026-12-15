@@ -1,0 +1,12 @@
+<%# 목록의 "보임" 스위치. record: enable 컬럼이 있는 모델, url: toggle_enable 경로 %>
+<% dom_id_value = "enable_#{dom_id(record)}" %>
+<div class="form-check form-switch" data-controller="enable-toggle"
+     data-enable-toggle-url-value="<%= url %>"
+     data-enable-toggle-shown-value="<%= t(:display) %>"
+     data-enable-toggle-hidden-value="<%= t(:hidden) %>"
+     data-enable-toggle-error-value="<%= t(:message_save_failed) %>">
+  <input class="form-check-input" type="checkbox" role="switch" id="<%= dom_id_value %>"
+         data-enable-toggle-target="input" data-action="change->enable-toggle#toggle"
+         <%= 'checked' if record.enable %><%= ' disabled' unless can?(:update, record) %>>
+  <label class="form-check-label" for="<%= dom_id_value %>" data-enable-toggle-target="label"><%= record.enable ? t(:display) : t(:hidden) %></label>
+</div>

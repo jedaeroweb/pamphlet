@@ -1,0 +1,29 @@
+<%# 게시판 상세 공용 틀. 본문은 블록으로 넘긴다: render layout: 'admin/shared/board_show', locals: {...} do ... end
+    locals: record, badge(제목 앞 분류/연도, 없으면 nil), meta: [[이름, 값], ...] — 작성일/수정일은 공통으로 붙는다
+    선택: title(record.title 대신), switch: false(보임 스위치 없음), date_label, delete_confirm %>
+<section class="board-detail">
+  <article class="card">
+    <header class="board-card-head">
+      <% if badge.present? %><span class="contact-detail-category"><%= badge %></span><% end %>
+      <h2><%= local_assigns[:title] || record.title %></h2>
+      <% if local_assigns.fetch(:switch, true) %><%= render 'admin/shared/enable_switch', record: record, url: polymorphic_path([:toggle_enable, :admin, record]) %><% end %>
+    </header>
+    <dl class="board-detail-meta">
+      <% (meta + [[local_assigns[:date_label] || t(:label_created_at), record.created_at.strftime('%Y-%m-%d %H:%M')],
+                  [t(:label_updated_at), record.updated_at.strftime('%Y-%m-%d %H:%M')]]).each do |label, value| %>
+        <% if value.present? %><div><dt><%= label %></dt><dd><%= value %></dd></div><% end %>
+      <% end %>
+    </dl>
+    <div class="card-body board-detail-body"><%= yield %></div>
+  </article>
+  <div class="board-detail-actions">
+    <%= link_to t(:link_list), [:admin, record.class], class: 'btn btn-secondary' %>
+    <div>
+      <% if can? :update, record %><%= link_to t(:edit), edit_polymorphic_path([:admin, record]), class: 'btn btn-primary' %><% end %>
+      <% if can? :delete, record %>
+        <%= button_to t(:delete), [:admin, record], method: :delete, class: 'btn btn-danger',
+                      form: { data: { turbo_confirm: local_assigns[:delete_confirm] || t(:delete_confirm) } } %>
+      <% end %>
+    </div>
+  </div>
+</section>
