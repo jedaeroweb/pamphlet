@@ -46,6 +46,8 @@ class BlogsController < ApplicationController
 
     if @blog_category.present?
       condition[:blog_category_id] = @blog_category.id
+      @title = "#{@blog_category.title} - #{@controller_name}"
+      @canonical_params = { blog_category_id: @blog_category.id }
     end
 
     @blog_count = Blog.where(condition).count
@@ -66,6 +68,7 @@ class BlogsController < ApplicationController
     @title=@blog.title
     @meta_description = @blog.description.presence || @blog.content
     @og_type = 'article'
+    @meta_image = @blog.blog_picture&.picture&.large_thumb&.url
     @prev_blog = Blog.where(enable: true).where('id < ?', @blog.id).order(id: :desc).first
     @next_blog = Blog.where(enable: true).where('id > ?', @blog.id).order(id: :asc).first
 

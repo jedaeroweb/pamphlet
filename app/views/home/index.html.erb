@@ -6,8 +6,4 @@
 		<%= render :partial => 'notices/index' %>
 	</section>
 </section>
-<% content_for :json_ld do %>
-	<script type="application/ld+json">
-		<%= raw(JSON.pretty_generate(json_ld_tag())) %>
-	</script>
-<% end %>
+<% content_for :json_ld, json_ld_script(json_ld_tag) %>

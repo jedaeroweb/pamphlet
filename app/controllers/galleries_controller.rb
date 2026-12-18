@@ -22,6 +22,13 @@ class GalleriesController < ApplicationController
     end
     end
 
+    # 첫 카테고리는 /galleries 와 내용이 같으므로 canonical 을 따로 두지 않음
+    gallery_category = @gallery_categories.find { |category| category.id == @gallery_category_id }
+    if gallery_category && gallery_category != @gallery_categories.first
+      @title = "#{gallery_category.title} - #{@controller_name}"
+      @canonical_params = { gallery_category_id: gallery_category.id }
+    end
+
     @galleries = Gallery.where(:gallery_category_id => @gallery_category_id, :enable => true).order(:id => 'desc').page(params[:page]).per(30)
 
     unless @galleries.count.zero?
@@ -29,11 +36,6 @@ class GalleriesController < ApplicationController
       @gallery = Gallery.where(:enable => true).find(params[:id])
     else
       @gallery = @galleries[0]
-    end
-
-    if @gallery
-      @title = @gallery.title
-      @meta_description = @gallery.content
     end
     end
 
@@ -51,10 +53,9 @@ class GalleriesController < ApplicationController
     @gallery_category_id = @gallery.gallery_category_id
     @galleries = Gallery.where(:gallery_category_id => @gallery_category_id, :enable => true).order(:id => 'desc').page(params[:page]).per(30)
 
-    if @gallery
-      @title = @gallery.title
-      @meta_description = @gallery.content
-    end
+    @title = @gallery.title
+    @meta_description = @gallery.content
+    @meta_image = @gallery.photo.url
   end
 
   # GET /galleries/new

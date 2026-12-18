@@ -1,90 +1,57 @@
-class Users::RegistrationsController < Devise::RegistrationsController
+class Users::RegistrationsController < ApplicationController
   layout :layout
-    
+  before_action :require_no_authentication, only: [:new, :create]
+  before_action :authenticate_user!, only: [:edit, :update, :destroy]
+  before_action :set_user, only: [:edit, :update]
+
   def initialize(*params)
     super(*params)
     @controller_name=t('activerecord.models.user')
   end
-  
-  def index
-    @users = User.order('id desc').page(params[:page]).per(10)
-    
-    respond_to do |format|
-      format.html # index.html.erb
-      format.json { render :json => @notices }
-    end
-  end
-  
-  def show
-    @users = User.order('id desc').page(params[:page]).per(10)
-    
-    respond_to do |format|
-      format.html # index.html.erb
-      format.json { render :json => @notices }
-    end
-  end
-    
- # GET /resource/sign_up
-#  def new
-#    resource = build_resource({})
-#    respond_with resource
-#  end
 
-  # POST /resource
+  # GET /users/new
+  def new
+    @user = User.new
+  end
+
+  # POST /users
   def create
-    build_resource(resource_params)
-    
-    if Rails.env.production? && !verify_turnstile
-      resource.errors.add(:base, '로봇 차단됨')
-      result=false
-    else
-      result=resource.save
-    end
-    
-    if result
-      if resource.active_for_authentication?
-        set_flash_message :notice, :signed_up if is_navigational_format?
-        sign_in(resource_name, resource)
-        respond_with resource, :location => after_sign_up_path_for(resource)
-      else
-        set_flash_message :notice, :"signed_up_but_#{resource.inactive_message}" if is_navigational_format?
-        expire_session_data_after_sign_in!
-        respond_with resource, :location => after_inactive_sign_up_path_for(resource)
-      end
-    else
-      clean_up_passwords resource
-      set_minimum_password_length
-      respond_with resource
-    end
-  end
-  
-   def after_sign_up_path_for(resource)
-    after_sign_in_path_for(resource)
-  end
+    @user = User.new(sign_up_params)
 
-  # The path used after sign up for inactive accounts. You need to overwrite
-  # this method in your own RegistrationsController.
-  def after_inactive_sign_up_path_for(resource)
-    respond_to?(:root_path) ? root_path : "/"
+    if Rails.env.production? && !verify_turnstile
+      @user.errors.add(:base, '로봇 차단됨')
+      render :new
+    elsif @user.save
+      # 로그인이 필요한 화면에서 넘어와 가입했으면 그 화면으로 돌려보낸다
+      return_to = session[:return_to]
+      start_new_session_for(@user)
+      redirect_to return_to || root_path, notice: t('authentication.signed_up')
+    else
+      render :new
+    end
   end
 
   # GET /users/edit
   def edit
-    @controller_name = '회원정보 수정'
-    super
   end
 
   # PUT /users
   def update
-    @controller_name = '회원정보 수정'
-    super
+    if @user.update_with_password(account_update_params)
+      # 수정 후에는 수정 화면으로 돌아와서 완료 메시지를 보여준다
+      redirect_to edit_user_registration_path, notice: t('authentication.account_updated')
+    else
+      render :edit
+    end
   end
 
-  # 수정 후에는 수정 화면으로 돌아와서 완료 메시지를 보여준다
-  def after_update_path_for(resource)
-    edit_user_registration_path
+  # DELETE /users
+  def destroy
+    current_user.destroy
+    terminate_session
+    redirect_to root_path, notice: t('authentication.account_destroyed'), status: :see_other
   end
-  
+
   def layout
     if(params[:no_layout])
       return nil
@@ -92,17 +59,21 @@ class Users::RegistrationsController < Devise::RegistrationsController
       return 'application'
     end
   end
-  
-  protected
-  
+
+  private
+
+  # 저장에 실패했을 때 헤더의 이름까지 입력값으로 바뀌지 않도록 current_user 와 따로 불러온다
+  def set_user
+    @controller_name = '회원정보 수정'
+    @user = User.find(current_user.id)
+  end
+
   def account_update_params
     params.require(:user).permit(:email, :nickname, :phone, :description, :password, :password_confirmation, :current_password,
                                  user_picture_attributes: [:id, :picture, :_destroy])
-  end  
-  
-  private
+  end
 
-  def resource_params
+  def sign_up_params
     params.require(:user).permit(:email, :nickname, :phone, :password, :password_confirmation,
                                  user_picture_attributes: [:picture])
   end

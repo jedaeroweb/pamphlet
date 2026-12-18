@@ -1,38 +1,24 @@
-xml.instruct! :xml, :version => "1.0"
-xml.rss :version => "2.0" do
+xml.instruct! :xml, version: '1.0'
+xml.rss version: '2.0', 'xmlns:atom': 'http://www.w3.org/2005/Atom', 'xmlns:dc': 'http://purl.org/dc/elements/1.1/' do
   xml.channel do
-    xml.title @application_name
-    xml.author 'Jingyu'
+    xml.title t(:application_name)
+    xml.link root_url
     xml.description @meta_description
-    xml.link 'https://www.jingyu.pe.kr'
     xml.language I18n.locale.to_s
+    xml.tag! 'atom:link', href: feed_url(format: :rss), rel: 'self', type: 'application/rss+xml'
 
-    for article in @blogs
+    @blogs.each do |blog|
       xml.item do
-        if article.title
-          xml.title article.title
-        else
-          xml.title ''
-        end
-        xml.author 'Jingyu'
-        xml.pubDate article.created_at.strftime("%a, %d %b %Y %H:%M:%S %z")
-        xml.link 'https://www.jingyu.pe.kr/blog/' + article.id.to_s
-        xml.guid article.id
+        xml.title blog.title
+        xml.link blog_url(blog)
+        xml.guid blog_url(blog), isPermaLink: 'true'
+        xml.pubDate blog.created_at.rfc2822
+        xml.tag! 'dc:creator', blog.user.nickname
 
-        text = article.content.to_plain_text
-		# if you like, do something with your content text here e.g. insert image tags.
-		# Optional. I'm doing this on my website.
-        unless article.blog_pictures_count.to_i == 0
-            image_url = article.blog_picture.picture.large_thumb.to_s
-            image_caption = article.title
-            image_align = ""
-            image_tag = "
-                <p><img src='" + image_url +  "' alt='" + image_caption + "' title='" + image_caption + "' /></p>
-              "
-            text = text.sub('{image}', image_tag)
-        end
-        xml.description "<p>" + text + "</p>"
-
+        image = absolute_url(blog.blog_picture&.picture&.large_thumb&.url)
+        body  = simple_format(h(blog.content.to_plain_text))
+        body  = tag.p(image_tag(image, alt: blog.title)) + body if image
+        xml.description body
       end
     end
   end

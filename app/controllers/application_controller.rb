@@ -1,4 +1,6 @@
 class ApplicationController < ActionController::Base
+  include Authentication
+
   layout :layout
 
   before_action :normalize_seo_query_params
@@ -42,7 +44,7 @@ class ApplicationController < ActionController::Base
 
 
   # 관리자 = users 테이블에서 admin=true 인 회원.
-  # 로그인은 항상 user 로 하므로(관리자 로그인 화면도 user 로 로그인) Devise 의 admin 스코프 대신 이걸 쓴다.
+  # 관리자 로그인 화면도 같은 회원 로그인을 쓰고, 관리자 여부는 이걸로만 구분한다.
   def admin_signed_in?
     user_signed_in? && current_user.admin?
   end
@@ -109,6 +111,8 @@ class ApplicationController < ActionController::Base
     # 관리용 작성/수정 화면 (문의하기 작성 화면은 공개 페이지라 제외)
     return true if action_name == 'edit'
     return true if action_name == 'new' && controller_name != 'contacts'
+    # 문의 접수 완료 화면
+    return true if action_name == 'show' && controller_name == 'contacts'
     return true if params[:sort].present?
     return true if params[:q].present?
 
@@ -122,18 +126,16 @@ class ApplicationController < ActionController::Base
     (params.keys.map(&:to_s) & filter_keys).any?
   end
 
-  # canonical에는 locale(비기본 언어만) + page(2 이상만)만 허용
+  # canonical에는 locale(비기본 언어만) + page(2 이상만) + 컨트롤러가 정한 @canonical_params(카테고리)만 허용
+  # locale 은 주소의 ?locale= 값이 아니라 실제로 표시되는 언어 기준 (번역이 없는 동안은 같은 내용이므로 원본 주소로 모음)
   # 나머지 sort/filter/q 등은 제거
   def canonical_url_for_current_page
-    allowed = {}
+    allowed = (@canonical_params || {}).dup
 
     page = params[:page].to_i
     allowed[:page] = page if page > 1
 
-    locale = params[:locale].presence&.to_s
-    if locale.present? && locale != I18n.default_locale.to_s
-      allowed[:locale] = locale
-    end
+    allowed[:locale] = I18n.locale.to_s if I18n.locale != I18n.default_locale
 
     uri = URI.parse(request.base_url + request.path)
     uri.query = allowed.to_query.presence

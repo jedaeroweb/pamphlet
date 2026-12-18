@@ -1,14 +1,12 @@
 require "test_helper"
 
 class AdminUsersTest < ActionDispatch::IntegrationTest
-  include Devise::Test::IntegrationHelpers
-
   setup do
     @admin = User.create!(email: "admin@example.com", nickname: "관리자", phone: "010-1111-1111", password: "password123", admin: true)
     @user = User.create!(email: "hong@example.com", nickname: "홍길동", phone: "010-1234-5678", password: "password123")
     @category = ContactCategory.create!(title: "투자")
     @contact = Contact.create!(user: @user, contact_category: @category, content: "분양가 문의")
-    sign_in @admin, scope: :user
+    sign_in_as @admin
   end
 
   test "목록, 상세, 추가, 수정 화면이 열리고 빠진 번역이 없다" do
@@ -68,7 +66,7 @@ class AdminUsersTest < ActionDispatch::IntegrationTest
   test "관리자 계정은 고객 화면에서 열거나 지울 수 없다" do
     get admin_user_path(@admin)
     assert_response :not_found
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     delete admin_user_path(@admin)
     assert_response :not_found
     assert User.exists?(@admin.id)

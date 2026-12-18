@@ -27,6 +27,9 @@ class HistoriesController < ApplicationController
   # GET /histories/1
   # GET /histories/1.json
   def show
+    @title = @history.title
+    @meta_description = @history.content.presence || @meta_description
+
     respond_to do |format|
       format.html # show.html.erb
       format.json { render json: @history }

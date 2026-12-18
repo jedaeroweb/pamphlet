@@ -73,6 +73,9 @@ Rails.application.configure do
 
   config.action_mailer.perform_caching = false
 
+  # 비밀번호 재설정 메일의 링크 주소
+  config.action_mailer.default_url_options = { host: 'pamphlet.jedaeroweb.co.kr', protocol: 'https' }
+
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
   # config.action_mailer.raise_delivery_errors = false
@@ -94,7 +97,6 @@ Rails.application.configure do
   # ]
   # Skip DNS rebinding protection for the default health check endpoint.
   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
-  config.active_record.sqlite3_production_warning=false
 
   config.assets.paths << Rails.root.join("app/assets/builds")
 end

@@ -2,8 +2,6 @@ require "test_helper"
 
 # 블로그 / 공지사항 / 사진첩: admin=true 로그인이면 화면에서 바로 작성·수정·삭제
 class BoardAdminCrudTest < ActionDispatch::IntegrationTest
-  include Devise::Test::IntegrationHelpers
-
   setup do
     @admin  = User.create!(email: "admin@example.com", nickname: "관리자", phone: "010-1111-1111",
                            password: "password123", admin: true)
@@ -31,7 +29,7 @@ class BoardAdminCrudTest < ActionDispatch::IntegrationTest
   end
 
   test "일반회원에게는 작성·수정·삭제 버튼이 보이지 않는다" do
-    sign_in @member, scope: :user
+    sign_in_as @member
     assert_no_admin_buttons
   end
 
@@ -50,7 +48,7 @@ class BoardAdminCrudTest < ActionDispatch::IntegrationTest
   end
 
   test "admin 은 세 게시판 모두 같은 모양의 작성·수정·삭제 버튼을 본다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
 
     get blogs_path
     assert_select ".board-actions a.btn[href='#{new_blog_path}']"
@@ -81,7 +79,7 @@ class BoardAdminCrudTest < ActionDispatch::IntegrationTest
   # ---- 권한 ----
 
   test "일반회원은 작성·수정·삭제할 수 없다" do
-    sign_in @member, scope: :user
+    sign_in_as @member
 
     get new_blog_path
     assert_redirected_to new_user_session_path
@@ -94,7 +92,7 @@ class BoardAdminCrudTest < ActionDispatch::IntegrationTest
   # ---- 블로그 ----
 
   test "admin 은 블로그를 작성·수정·삭제할 수 있다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
 
     get new_blog_path
     assert_response :success
@@ -117,7 +115,7 @@ class BoardAdminCrudTest < ActionDispatch::IntegrationTest
   end
 
   test "블로그 사진을 올릴 수 있다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     post blogs_path, params: { blog: { blog_category_id: @blog_category.id, title: "사진 블로그", content: "내용",
                                        blog_picture_attributes: { picture: photo_upload } } }
     assert Blog.last.blog_picture.present?
@@ -126,7 +124,7 @@ class BoardAdminCrudTest < ActionDispatch::IntegrationTest
   # ---- 공지사항 ----
 
   test "admin 은 공지사항을 작성·수정·삭제할 수 있다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
 
     get new_notice_path
     assert_response :success
@@ -148,7 +146,7 @@ class BoardAdminCrudTest < ActionDispatch::IntegrationTest
   # ---- 사진첩 ----
 
   test "admin 은 사진첩을 작성·수정·삭제할 수 있다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
 
     get new_gallery_path(gallery_category_id: @gallery_category.id)
     assert_response :success

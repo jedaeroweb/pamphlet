@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2022_08_29_171007) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_000003) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -175,6 +175,15 @@ ActiveRecord::Schema[7.1].define(version: 2022_08_29_171007) do
     t.index ["user_id"], name: "index_notices_on_user_id"
   end
 
+  create_table "sessions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "ip_address"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
   create_table "taggings", force: :cascade do |t|
     t.integer "tag_id"
     t.string "taggable_type"
@@ -206,16 +215,8 @@ ActiveRecord::Schema[7.1].define(version: 2022_08_29_171007) do
     t.string "email", limit: 100, null: false
     t.string "nickname", limit: 60, null: false
     t.string "phone", limit: 60, null: false
-    t.string "encrypted_password", limit: 100, null: false
+    t.string "password_digest", limit: 100, null: false
     t.string "description", limit: 150
-    t.string "reset_password_token", limit: 150
-    t.datetime "reset_password_sent_at", precision: nil
-    t.datetime "remember_created_at", precision: nil
-    t.integer "sign_in_count", default: 0
-    t.datetime "current_sign_in_at", precision: nil
-    t.datetime "last_sign_in_at", precision: nil
-    t.string "current_sign_in_ip"
-    t.string "last_sign_in_ip"
     t.integer "contacts_count", default: 0, null: false
     t.integer "user_pictures_count", default: 0, null: false
     t.boolean "admin", default: false, null: false
@@ -223,9 +224,9 @@ ActiveRecord::Schema[7.1].define(version: 2022_08_29_171007) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
-    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "sessions", "users"
 end

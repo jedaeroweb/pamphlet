@@ -5,11 +5,7 @@
     { icon: 'apartment',  label: '현장',       address: '경기도 수원시 영통구 반달로 95' }
   ]
 %>
-<% content_for :json_ld do %>
-	<script type="application/ld+json">
-		<%= raw(JSON.pretty_generate(json_ld_for_places(places))) %>
-	</script>
-<% end %>
+<% content_for :json_ld, json_ld_script(json_ld_for_places(places)) %>
 <section id="sl_location_index" class="location-index">
 	<h2 class="visually-hidden"><%= t(:location, scope: [:activerecord, :models]) %></h2>
 

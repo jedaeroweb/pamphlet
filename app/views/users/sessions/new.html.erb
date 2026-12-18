@@ -1,8 +1,8 @@
 <div class="row">
 	<section class="col-12 col-lg-8 col-xl-6 mx-auto">
 		<h2><%= t(:service_name) %> <%= t(:login) %></h2>
-		<%= form_for(resource, :as => resource_name, :url => session_path(resource_name),:html => {:class=>'form-horizontal' }, data: { turbo: false }) do |f| %>
-			<%= render "users/shared/error_messages", resource: resource %>
+		<%= form_for(@user, :as => :user, :url => user_session_path,:html => {:class=>'form-horizontal' }, data: { turbo: false }) do |f| %>
+			<%= render "users/shared/error_messages", resource: @user %>
 			<div class="card">
 				<div class="card-body p-4">
 					<div class="form-group row  mt-3">

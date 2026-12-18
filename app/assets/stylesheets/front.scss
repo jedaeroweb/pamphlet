@@ -114,9 +114,11 @@ footer {clear:both;border-top:1px solid var(--bs-border-color);color:var(--muted
 #mom {clear:both;float:left;width:100%;padding:0}
 .sub_main {padding-bottom:2rem;margin-bottom:2.5rem}
 .page-header {float:left;width:100%;margin:0 0 2%;padding-bottom:7px;border-bottom:1px solid var(--bs-border-color)}
-.page-header h1 {float:left;margin-top:10px;margin-bottom:0;font-weight:bold;color:var(--bs-body-color)}
+.page-header .h2 {float:left;margin-top:10px;margin-bottom:0;font-weight:bold;color:var(--bs-body-color)}
 .page-header .breadcrumb  {float:right;margin:0;padding:0.5rem 1rem;background-color:var(--surface);border:1px solid var(--bs-border-color);border-radius:0.5rem}
 .alert-success {clear:both}
+// 알림 메시지의 닫기 버튼을 오른쪽 위에 고정
+.alert .close {position:absolute;top:10px;right:10px}
 #sl_ad {clear:both;margin-bottom:1.5rem}
 
 .red {color:red}
@@ -293,8 +295,8 @@ footer {clear:both;border-top:1px solid var(--bs-border-color);color:var(--muted
 #sl_intro_index dl dt {margin:0;padding:0}
 #sl_intro_index dl dd {margin:0 0 10px 10px;padding:0}
 #sl_intro_index .article1 {position:relative;}
-#sl_intro_index .article1 h1 {margin:0;padding:3% 5%;font-weight:bold;line-height:160%;color:#fff}
-#sl_intro_index .article1 h1 .yellow {color:yellow}
+#sl_intro_index .article1 .intro-headline {margin:0;padding:3% 5%;font-weight:bold;line-height:160%;color:#fff}
+#sl_intro_index .article1 .intro-headline .yellow {color:yellow}
 #sl_intro_index .article1 #com {position:absolute;top:10px;right:10px;color:var(--muted-color);font-weight:bold}
 #sl_intro_index .article2 table {margin:20px 0 0;width:100%;border-collapse:collapse}
 #sl_intro_index .article2 table th {padding:7px;border:1px solid #999}
@@ -364,6 +366,7 @@ footer {clear:both;border-top:1px solid var(--bs-border-color);color:var(--muted
 
 .contact-form .private_management {margin:0;padding:1.1rem 1.25rem;border:1px solid var(--bs-border-color);border-radius:0.6rem;background:var(--bs-tertiary-bg)}
 .contact-form .private-head {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:0.75rem}
+.contact-form .private-summary {margin:0 0 0.9rem;padding-left:1.1rem;font-size:0.92rem;line-height:1.7;word-break:keep-all}
 .contact-form .private_management .form-check {margin:0}
 .contact-form .private_management .form-check-input {width:1.2em;height:1.2em;margin-top:0.15em;cursor:pointer}
 .contact-form .private_management .form-check-label {cursor:pointer}
@@ -903,8 +906,8 @@ aside .aside-inner {display:grid;gap:1.25rem;grid-template-columns:1fr;margin-bo
   .btn-outline-secondary {--bs-btn-color:var(--muted-color);--bs-btn-border-color:#8b95a5}
   #sl_gallery_right div.add_info,#main_main .sl_created_at,.sl_content_header p,.sl_comment_list_layer .sl_created_at,#sl_answer_list_layer div.sl_answers .sl_registered_date {color:var(--muted-color)}
 
-  #sl_intro_index .article1 h1 {color:var(--bs-body-color)}
-  #sl_intro_index .article1 h1 .yellow {color:var(--accent)}
+  #sl_intro_index .article1 .intro-headline {color:var(--bs-body-color)}
+  #sl_intro_index .article1 .intro-headline .yellow {color:var(--accent)}
   #sl_intro_index .article2 table thead th {background:var(--bs-link-color)}
   #sl_intro_index .article2 table tbody th {background:var(--bs-secondary-bg);color:var(--bs-body-color)}
   #sl_intro_index .article2 table th,#sl_intro_index .article2 table td {border-color:var(--bs-border-color)}

@@ -20,6 +20,12 @@
 	<%= csrf_meta_tags %>
 	<%= csp_meta_tag -%>
 	<%= yield :json_ld %>
+	<%# 검색 결과에 주소 대신 '홈 > 블로그 > 글 제목' 경로가 나오도록 %>
+	<% unless current_page?(root_path) %>
+		<% breadcrumbs.tap do |links| %>
+			<%= json_ld_script(links.structured_data(url_base: request.base_url)) if links.any? %>
+		<% end %>
+	<% end %>
 </head>
 <body>
 <%= render :partial => 'layouts/header' %>

@@ -1,16 +1,21 @@
-<h2>Change your password</h2>
-
-<%= form_for(resource, :as => resource_name, :url => password_path(resource_name), :html => { :method => :put }) do |f| %>
-  <%= devise_error_messages! %>
-  <%= f.hidden_field :reset_password_token %>
-
-  <div><%= f.label :password, "New password" %><br />
-  <%= f.password_field :password %></div>
-
-  <div><%= f.label :password_confirmation, "Confirm new password" %><br />
-  <%= f.password_field :password_confirmation %></div>
-
-  <div><%= f.submit "Change my password" %></div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+<div class="row">
+	<section class="col-12 col-lg-8 col-xl-6 mx-auto">
+		<h2><%= t('authentication.password_change') %></h2>
+		<%= form_for(@user, as: :user, url: reset_path, html: { method: :patch }, data: { turbo: false }) do |f| %>
+			<%= render "users/shared/error_messages", resource: @user %>
+			<%= hidden_field_tag :reset_password_token, @token, id: nil %>
+			<div class="card">
+				<div class="card-body p-4">
+					<%= f.label :password, t('authentication.password_new'), class: 'form-label' %>
+					<%= f.password_field :password, autofocus: true, class: 'form-control form-control-lg', required: true, autocomplete: 'new-password' %>
+					<div class="form-text mb-3"><%= User::MINIMUM_PASSWORD_LENGTH %>자 이상</div>
+					<%= f.label :password_confirmation, t('authentication.password_confirm'), class: 'form-label' %>
+					<%= f.password_field :password_confirmation, class: 'form-control form-control-lg', required: true, autocomplete: 'new-password' %>
+				</div>
+			</div>
+			<div class="d-grid gap-2 mt-3">
+				<button type="submit" class="btn btn-primary btn-lg"><%= t('authentication.password_change') %></button>
+			</div>
+		<% end %>
+	</section>
+</div>

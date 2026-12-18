@@ -2,8 +2,6 @@ require "test_helper"
 
 # 게시판 관리 목록의 보임/숨김 스위치와, 숨긴 글이 공개 화면에 나오지 않는지
 class AdminEnableToggleTest < ActionDispatch::IntegrationTest
-  include Devise::Test::IntegrationHelpers
-
   setup do
     @admin = User.create!(email: "admin@example.com", nickname: "관리자", phone: "010-1111-1111", password: "password123", admin: true)
     @member = User.create!(email: "member@example.com", nickname: "회원", phone: "010-2222-2222", password: "password123")
@@ -21,7 +19,7 @@ class AdminEnableToggleTest < ActionDispatch::IntegrationTest
   end
 
   test "목록의 스위치로 숨기고 다시 보이게 할 수 있다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     @records.each do |record|
       get polymorphic_path([:admin, record.class])
       assert_select "[data-enable-toggle-url-value=?] input[role=switch][checked]", polymorphic_path([:toggle_enable, :admin, record])
@@ -41,7 +39,7 @@ class AdminEnableToggleTest < ActionDispatch::IntegrationTest
 
   test "관리자가 아니면 바꿀 수 없다" do
     [nil, @member].each do |user|
-      sign_in user, scope: :user if user
+      sign_in_as user if user
       @records.each do |record|
         toggle record, false
         assert_response :redirect
@@ -67,7 +65,7 @@ class AdminEnableToggleTest < ActionDispatch::IntegrationTest
     get root_path
     @records.each { |record| assert_not_includes response.body, record.title }
 
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     @records.each do |record|
       get polymorphic_path(record)
       assert_response :success

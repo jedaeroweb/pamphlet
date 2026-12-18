@@ -66,9 +66,7 @@
 					<div class="col-12 col-md-6">
 						<%= f.label :password, '새 비밀번호', class: 'form-label' %>
 						<%= f.password_field :password, class: 'form-control form-control-lg', autocomplete: 'new-password' %>
-						<% if @minimum_password_length %>
-							<div class="form-text"><%= @minimum_password_length %>자 이상</div>
-						<% end %>
+						<div class="form-text"><%= User::MINIMUM_PASSWORD_LENGTH %>자 이상</div>
 					</div>
 					<div class="col-12 col-md-6">
 						<%= f.label :password_confirmation, '새 비밀번호 확인', class: 'form-label' %>

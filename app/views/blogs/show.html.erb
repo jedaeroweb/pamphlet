@@ -5,7 +5,7 @@
       <% if @blog.blog_category %>
         <%= link_to blogs_path(blog_category_id: @blog.blog_category.id), class: 'post-kicker' do %><span class="material-icons">folder_open</span><%= @blog.blog_category.title %><% end %>
       <% end %>
-      <h2 class="post-title" itemprop="headline name"><%= @blog.title %></h2>
+      <h1 class="post-title" itemprop="headline name"><%= @blog.title %></h1>
       <div class="post-meta">
         <span class="post-author" itemprop="author"><%= display_user_photo(@blog.user) %><%= @blog.user.nickname %></span>
         <span class="post-meta-item"><span class="material-icons">schedule</span><time itemprop="datePublished" datetime="<%= @blog.created_at.iso8601 %>"><%= I18n.l @blog.created_at.to_date, format: :long %></time></span>
@@ -21,8 +21,4 @@
   </article>
   <%= render 'layouts/post_nav', prev_post: @prev_blog, next_post: @next_blog, list_path: blogs_path, edit_path: edit_blog_path(@blog), delete_path: blog_path(@blog) %>
 </div>
-<% content_for :json_ld do %>
-  <script type="application/ld+json">
-    <%= raw(JSON.pretty_generate(json_ld_for_blog(@blog))) %>
-  </script>
-<% end %>
+<% content_for :json_ld, json_ld_script(json_ld_for_blog(@blog)) %>

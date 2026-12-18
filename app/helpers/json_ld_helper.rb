@@ -1,4 +1,8 @@
 module JsonLdHelper
+  # 제목·본문에 </script> 같은 글자가 있어도 깨지지 않도록 이스케이프해서 출력
+  def json_ld_script(data)
+    content_tag(:script, json_escape(JSON.pretty_generate(data)).html_safe, type: 'application/ld+json')
+  end
 
   def json_ld_tag(type='website', options: {})
     data = case type.to_s
@@ -41,7 +45,7 @@ module JsonLdHelper
                "@type": "WebSite",
                "url": root_url,
                "name": options[:name] || t(:application_name),
-               "description":  I18n.t(:meta_description, default: "jedaeroweb.co.kr's good site"),
+               "description":  t(:meta_description_home),
                "inLanguage": I18n.locale.to_s,
                "publisher": json_ld_publisher
              }
@@ -60,7 +64,7 @@ module JsonLdHelper
       },
       "headline": post.title,
       "description": meta_description_text(post.description.presence || post.content),
-      "image": post.blog_picture ? sl_get_thumb(post.blog_picture.picture.to_s,'medium') : image_url('intro1.jpg'),
+      "image": absolute_url(post.blog_picture&.picture&.large_thumb&.url || image_url('intro1.jpg')),
       "author": {
         "@type": "Person",
         "name": post.user&.nickname || "익명"
@@ -80,9 +84,9 @@ module JsonLdHelper
       "url": gallery_url(gallery),
       "image": {
           "@type": "ImageObject",
-          "url": gallery.photo.url,
+          "contentUrl": absolute_url(gallery.photo.url),
           "caption": gallery.title,
-          "thumbnail": sl_get_thumb(gallery.photo.to_s,'medium')
+          "thumbnailUrl": absolute_url(gallery.photo.medium_thumb.url)
         },
       "datePublished": gallery.created_at.iso8601,
       "dateModified": gallery.updated_at.iso8601
@@ -182,7 +186,7 @@ module JsonLdHelper
       "url": root_url,
       "logo": {
         "@type": "ImageObject",
-        "url": image_url("logo-512.png")
+        "url": absolute_url(image_url("logo-512.png"))
       }
     }
   end

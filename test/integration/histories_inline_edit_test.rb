@@ -1,8 +1,6 @@
 require "test_helper"
 
 class HistoriesInlineEditTest < ActionDispatch::IntegrationTest
-  include Devise::Test::IntegrationHelpers
-
   setup do
     @admin  = User.create!(email: "admin@example.com", nickname: "관리자", phone: "010-1111-1111",
                            password: "password123", admin: true)
@@ -28,7 +26,7 @@ class HistoriesInlineEditTest < ActionDispatch::IntegrationTest
   end
 
   test "admin 이 아닌 회원은 수정할 수 없다" do
-    sign_in @member, scope: :user
+    sign_in_as @member
     get histories_path
     assert_select ".history-admin", count: 0
 
@@ -40,7 +38,7 @@ class HistoriesInlineEditTest < ActionDispatch::IntegrationTest
   end
 
   test "admin 은 카드에서 수정 버튼과 더블클릭 수정이 가능하다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     get histories_path
     assert_select ".history-card.is-editable[data-controller=history-edit]"
     assert_select "a[href='#{edit_history_path(@history)}'][data-history-edit-target=editLink]"
@@ -53,7 +51,7 @@ class HistoriesInlineEditTest < ActionDispatch::IntegrationTest
   end
 
   test "수정 버튼을 누르면 프레임 안에 수정 폼이 온다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     get edit_history_path(@history), headers: frame_headers
     assert_response :success
     assert_select "turbo-frame##{ActionView::RecordIdentifier.dom_id(@history)} form.history-edit-form" do
@@ -64,14 +62,14 @@ class HistoriesInlineEditTest < ActionDispatch::IntegrationTest
   end
 
   test "취소하면 카드가 다시 온다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     get history_path(@history), headers: frame_headers
     assert_response :success
     assert_select "turbo-frame##{ActionView::RecordIdentifier.dom_id(@history)} .history-card .history-title", "분양 6팀 합류"
   end
 
   test "저장하면 해당 카드만 바뀐다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     patch history_path(@history), params: { history: { year: 2020, month: 4, title: "새 제목", content: "새 내용" } },
                                   headers: stream_headers
     assert_response :success
@@ -84,7 +82,7 @@ class HistoriesInlineEditTest < ActionDispatch::IntegrationTest
   end
 
   test "연도를 바꾸면 목록을 새로 그린다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     patch history_path(@history), params: { history: { year: 2021, title: "새 제목" } }, headers: stream_headers
     assert_includes response.body, %(action="refresh")
     refute_includes response.body, "request-id"
@@ -92,7 +90,7 @@ class HistoriesInlineEditTest < ActionDispatch::IntegrationTest
   end
 
   test "검증 실패 시 프레임 안에 오류와 폼을 다시 보여준다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     patch history_path(@history), params: { history: { title: "" } }, headers: stream_headers.merge(frame_headers)
     assert_response :unprocessable_content
     assert_select "turbo-frame##{ActionView::RecordIdentifier.dom_id(@history)} form.history-edit-form .alert-danger"
@@ -100,7 +98,7 @@ class HistoriesInlineEditTest < ActionDispatch::IntegrationTest
   end
 
   test "삭제하면 카드만 사라지고, 연도의 마지막 항목이면 새로 그린다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     delete history_path(@history), headers: stream_headers
     assert_includes response.body, %(action="remove")
 
@@ -115,13 +113,13 @@ class HistoriesInlineEditTest < ActionDispatch::IntegrationTest
     get histories_path
     assert_select "turbo-frame#new_history", count: 0
 
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     get histories_path
     assert_select "turbo-frame#new_history a.history-new-entry[href='#{new_history_path}']"
   end
 
   test "추가 버튼을 누르면 프레임 안에 작성 폼이 온다 (올해가 기본값)" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     get new_history_path, headers: { "Turbo-Frame" => "new_history" }
     assert_response :success
     assert_select "turbo-frame#new_history form.history-edit-form[action='#{histories_path}']" do
@@ -131,13 +129,13 @@ class HistoriesInlineEditTest < ActionDispatch::IntegrationTest
   end
 
   test "취소하면 추가 버튼으로 돌아온다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     get histories_path, headers: { "Turbo-Frame" => "new_history" }
     assert_select "turbo-frame#new_history a.history-new-entry"
   end
 
   test "추가하면 목록을 새로 그리고 새 항목을 강조한다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     assert_difference -> { History.count }, 1 do
       post histories_path, params: { history: { year: 2019, month: 7, title: "새 연혁", content: "설명" } },
                            headers: stream_headers
@@ -152,7 +150,7 @@ class HistoriesInlineEditTest < ActionDispatch::IntegrationTest
   end
 
   test "추가 검증 실패 시 프레임 안에 오류를 보여준다" do
-    sign_in @admin, scope: :user
+    sign_in_as @admin
     assert_no_difference -> { History.count } do
       post histories_path, params: { history: { year: 2019, title: "" } },
                            headers: stream_headers.merge("Turbo-Frame" => "new_history")
@@ -162,7 +160,7 @@ class HistoriesInlineEditTest < ActionDispatch::IntegrationTest
   end
 
   test "admin 이 아니면 추가할 수 없다" do
-    sign_in @member, scope: :user
+    sign_in_as @member
     assert_no_difference -> { History.count } do
       post histories_path, params: { history: { year: 2019, title: "x" } }
     end

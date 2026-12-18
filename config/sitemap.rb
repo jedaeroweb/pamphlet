@@ -20,19 +20,19 @@ SitemapGenerator::Sitemap.create do
   add locations_path, :priority => 0.9, :changefreq => 'monthly'
   
   add galleries_path, :priority => 0.7, :changefreq => 'daily'
-  Gallery.find_each do |gallery|
+  Gallery.where(enable: true).find_each do |gallery|
     add gallery_path(gallery), :priority => 0.5, :lastmod => gallery.updated_at
   end
 
   add blogs_path, :priority => 0.9, :changefreq => 'daily'
 
-  Blog.find_each do |blog|
+  Blog.where(enable: true).find_each do |blog|
     add blog_path(blog), :priority => 0.9, :lastmod => blog.updated_at
   end
 
   add notices_path
 
-  Notice.find_each do |notice|
+  Notice.where(enable: true).find_each do |notice|
     add notice_path(notice), :lastmod => notice.updated_at
   end
 end

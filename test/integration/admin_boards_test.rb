@@ -2,8 +2,6 @@ require "test_helper"
 
 # 게시판 관리: 네 게시판이 같은 틀(목록/상세/폼)을 쓰고 추가·수정·삭제가 된다
 class AdminBoardsTest < ActionDispatch::IntegrationTest
-  include Devise::Test::IntegrationHelpers
-
   setup do
     @admin = User.create!(email: "admin@example.com", nickname: "관리자", phone: "010-1111-1111", password: "password123", admin: true)
     @blog = Blog.new(blog_category: BlogCategory.create!(title: "소식"), user: @admin, title: "블로그 제목", content: "블로그 본문")
@@ -13,7 +11,7 @@ class AdminBoardsTest < ActionDispatch::IntegrationTest
     @gallery = Gallery.create!(gallery_category: GalleryCategory.create!(title: "현장"), title: "사진 제목", content: "사진 본문", photo: photo)
     @history = History.create!(user: @admin, year: 2026, month: 3, title: "약력 제목", content: "약력 본문")
     @records = [@notice, @blog, @gallery, @history]
-    sign_in @admin, scope: :user
+    sign_in_as @admin
   end
 
   def photo

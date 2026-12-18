@@ -1,10 +1,10 @@
-<%= render 'users/shared/edit_form', resource: resource, url: registration_path(resource_name), back_path: root_path %>
+<%= render 'users/shared/edit_form', resource: @user, url: user_registration_path, back_path: root_path %>
 
 <div class="user-danger">
 	<div>
 		<h4><%= t(:delete_user) %></h4>
 		<p>탈퇴하면 작성한 모든 내용이 함께 삭제되며 되돌릴 수 없습니다.</p>
 	</div>
-	<%= button_to t(:delete_user), registration_path(resource_name), method: :delete,
+	<%= button_to t(:delete_user), user_registration_path, method: :delete,
 	              class: 'btn btn-outline-danger', form: { data: { turbo_confirm: t(:delete_user_cascade_confirm) } } %>
 </div>

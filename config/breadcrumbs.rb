@@ -3,7 +3,7 @@ crumb :root do
 end
 
 crumb :contacts do
-   link t('activerecord.models.contact'), contacts_path
+   link t('activerecord.models.contact'), new_contact_path
 end
 
 crumb :histories do
@@ -52,4 +52,8 @@ end
 crumb :notice do |notice|
    link notice.title, notice_path(notice)
    parent :notices
+end
+
+crumb :privacy do
+   link '개인정보처리방침', privacy_path
 end

@@ -1,8 +1,6 @@
 require "test_helper"
 
 class UsersEditTest < ActionDispatch::IntegrationTest
-  include Devise::Test::IntegrationHelpers
-
   setup do
     @user = User.create!(email: "member@example.com", nickname: "홍길동", phone: "010-1234-5678",
                          password: "password123", password_confirmation: "password123")
@@ -14,7 +12,7 @@ class UsersEditTest < ActionDispatch::IntegrationTest
   end
 
   test "로그인 사용자는 회원정보 수정 화면을 볼 수 있다" do
-    sign_in @user, scope: :user
+    sign_in_as @user
     get edit_user_registration_path
     assert_response :success
     assert_select "form.user-edit-form"
@@ -25,7 +23,7 @@ class UsersEditTest < ActionDispatch::IntegrationTest
   end
 
   test "현재 비밀번호로 회원정보를 수정할 수 있다" do
-    sign_in @user, scope: :user
+    sign_in_as @user
     patch user_registration_path, params: { user: { nickname: "김철수", phone: "010-0000-0000",
                                                     description: "소개", current_password: "password123" } }
     @user.reload
@@ -35,7 +33,7 @@ class UsersEditTest < ActionDispatch::IntegrationTest
   end
 
   test "현재 비밀번호가 틀리면 수정되지 않고 오류를 보여준다" do
-    sign_in @user, scope: :user
+    sign_in_as @user
     patch user_registration_path, params: { user: { nickname: "김철수", current_password: "wrong" } }
     assert_response :success
     assert_select "#error_explanation"
@@ -43,7 +41,7 @@ class UsersEditTest < ActionDispatch::IntegrationTest
   end
 
   test "프로필 사진을 올리고 삭제할 수 있다" do
-    sign_in @user, scope: :user
+    sign_in_as @user
     patch user_registration_path, params: { user: { current_password: "password123",
       user_picture_attributes: { picture: fixture_file_upload("avatar.png", "image/png") } } }
     assert @user.reload.user_picture.present?
