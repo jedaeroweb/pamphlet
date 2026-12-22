@@ -1,5 +1,6 @@
 class Admins::RegistrationsController < ApplicationController
   before_action :authenticate_admin!
+  before_action :protect_demo_account, only: :update
   before_action :set_user
   layout 'admin/application'
 

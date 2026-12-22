@@ -71,6 +71,12 @@ class ApplicationController < ActionController::Base
     raise ActiveRecord::RecordNotFound unless record.enable? || admin_signed_in?
   end
 
+  # 여러 사람이 함께 쓰는 데모 계정은 수정하거나 탈퇴할 수 없다
+  def protect_demo_account
+    return unless current_user.demo?
+    redirect_to({ action: :edit }, alert: '데모 계정은 수정하거나 탈퇴할 수 없습니다.', status: :see_other)
+  end
+
   def require_admin_user!
     return if admin_signed_in?
     redirect_to new_user_session_path, alert: t(:login_first)

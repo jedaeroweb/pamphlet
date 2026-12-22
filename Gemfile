@@ -96,5 +96,7 @@ group :production do
   gem 'mysql2'
   gem "redis", "~> 5.0" # Redis client for Ruby
   gem "redis-actionpack", "~> 5.3" # Redis session store for ActionPack
-  gem 'dotenv-rails'
 end
+
+# .env 를 읽는다. 테스트는 .env 의 영향을 받지 않도록 제외한다
+gem 'dotenv-rails', groups: [:development, :production]

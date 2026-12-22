@@ -2,6 +2,7 @@ class Users::RegistrationsController < ApplicationController
   layout :layout
   before_action :require_no_authentication, only: [:new, :create]
   before_action :authenticate_user!, only: [:edit, :update, :destroy]
+  before_action :protect_demo_account, only: [:update, :destroy]
   before_action :set_user, only: [:edit, :update]
 
   def initialize(*params)

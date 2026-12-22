@@ -72,6 +72,13 @@ bin/dev
 
 테스트 실행: `bin/rails test`
 
+### 데모 모드
+
+`.env`에 `DEMO=true`를 넣고([`.env.example`](.env.example) 참고) 서버를 재시작하면 회원(`/users/login`)과 관리자(`/admins/login`) 로그인 폼이 채워져 로그인 버튼만 누르면 됩니다.
+기본값은 샘플 계정이며 `DEMO_USER_LOGIN`, `DEMO_USER_PASSWORD`, `DEMO_ADMIN_LOGIN`, `DEMO_ADMIN_PASSWORD`로 바꿀 수 있습니다.
+
+> ⚠️ 비밀번호가 누구에게나 보이므로 실제 회원 정보가 있는 서버에서는 켜지 마세요.
+
 ## 내 사이트로 바꾸기
 
 | 바꿀 내용 | 파일 |
@@ -98,6 +105,7 @@ bin/dev
 | 환경 변수 | 용도 |
 | --- | --- |
 | `SECRET_KEY_BASE` | Rails 비밀 키 |
+| `DEMO` | `true`이면 로그인 폼을 채웁니다 ([데모 모드](#데모-모드)) |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | 문의 폼 스팸 방지. 없으면 운영 환경에서 문의가 접수되지 않습니다 |
 | `FOG_PROVIDER`, `FOG_DIRECTORY`, `AZURE_STORAGE_ACCOUNT_NAME`, `AZURE_STORAGE_ACCESS_KEY` | 업로드 이미지와 에셋을 저장할 Azure Blob Storage |
 
