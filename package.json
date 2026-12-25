@@ -5,6 +5,7 @@
   },
   "dependencies": {
     "bootstrap": "^5.3.8",
+    "photoswipe": "5.4.4",
     "sass": "^1.97.2"
   }
 }

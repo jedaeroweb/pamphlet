@@ -3,6 +3,9 @@ require_relative "../config/environment"
 require "rails/test_help"
 require_relative "test_helpers/session_test_helper"
 
+# 테스트 중 업로드된 파일 정리 (저장 위치는 config/initializers/carrierwave.rb)
+Minitest.after_run { FileUtils.rm_rf(Rails.root.join("tmp/test_public")) }
+
 module ActiveSupport
   class TestCase
     # Run tests in parallel with specified workers

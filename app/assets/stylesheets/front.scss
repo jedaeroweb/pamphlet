@@ -14,7 +14,7 @@
 @charset "utf-8";
 
 @use "bootstrap/scss/bootstrap" as *;
-@use "fancybox";
+@use "photoswipe/dist/photoswipe";
 @use "sass:meta";
 
 @font-face {
