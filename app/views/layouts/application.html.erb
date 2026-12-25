@@ -49,6 +49,19 @@
 <div class="modal modal-lg fade" id="myModal" tabindex="-1" role="dialog"></div>
 <%= render 'home/demo_popup' if demo? %>
 <%= javascript_importmap_tags %>
+<%# .env 는 production 에서만 읽으므로(Gemfile 의 dotenv-rails) 운영에서만 나온다. GTAG_ID 가 없으면 넣지 않는다 %>
+<% if ENV['GTAG_ID'].present? %>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=<%= ENV['GTAG_ID'] %>"></script>
+<script nonce="<%= content_security_policy_nonce %>">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', '<%= j ENV['GTAG_ID'] %>');
+</script>
+<% end %>
+
 </body>
 </html>
 
