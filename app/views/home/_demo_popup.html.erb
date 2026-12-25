@@ -1,0 +1,22 @@
+<%# DEMO=true 일 때 처음 연 화면에 뜨는 안내 (demo_popup_controller.js) %>
+<div class="modal fade demo-popup" id="demo-popup" tabindex="-1" role="dialog" aria-labelledby="demo-popup-title" aria-hidden="true" data-controller="demo-popup">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title" id="demo-popup-title"><span class="material-icons" aria-hidden="true">campaign</span><%= t('demo.title') %></h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
+      </div>
+      <div class="modal-body">
+        <p><%= t('demo.body_html', link: link_to(t(:jedaeroweb), 'https://www.jedaeroweb.co.kr', target: '_blank', rel: 'noopener')) %></p>
+        <p class="demo-popup-login"><span class="material-icons" aria-hidden="true">login</span><span><%= t('demo.login_help') %></span></p>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <div class="form-check mb-0">
+          <input type="checkbox" class="form-check-input" id="demo-popup-hide" data-demo-popup-target="hide">
+          <label class="form-check-label" for="demo-popup-hide"><%= t('demo.hide_for_day') %></label>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg" data-bs-dismiss="modal"><%= t(:confirm) %></button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,308 @@
+# 화면에 나오는 문구. 문구를 추가하거나 고칠 때는 pages.*.yml 네 파일을 함께 고친다
+en:
+  copyright: CopyLeft. 2020, jedaeroweb. All wrongs reserved.
+  close: Close
+  save: Save
+  required: Required
+  optional: Optional
+  none: None
+  use: Enabled
+  not_use: Disabled
+  label_no: No.
+  label_manage: Manage
+  badge_new: "N"
+  n_items: "%{count}"
+  label_value: "%{label}: %{value}"
+  user_name: "%{name}"
+  page_number: "%{title} (page %{page})"
+  login_title: Admin login
+  login_first: Please log in first.
+  login_failed: Login failed. Please try again.
+  login_rate_limited: Too many login attempts. Please try again shortly.
+  request_rate_limited: Too many requests. Please try again shortly.
+  remember_me_confirm: |-
+    You will stay logged in for a month. Be careful on shared computers.
+      Remember your login?
+  admin_login_required: Administrator login is required.
+  admin_profile_edit: Edit administrator profile
+  admin_profile_updated: Administrator profile has been updated.
+  demo_account_protected: The demo account cannot be changed or deleted.
+  robot_blocked: Blocked as a robot
+  email_not_entered: Not entered
+  detail_search: Advanced search
+  n_users_signed: people have signed.
+  write: Write
+  write_post: Write a post
+  edit_post: Edit post
+  activate: Activate
+  deactivate: Deactivate
+  new_faq: New FAQ
+  new_faq_category: New FAQ category
+  new_blog_category: New blog category
+  edit_blog_category: Edit blog category
+  blog_category_list: Blog categories
+  there_are_n_blog_categories: <strong class="mark">%{count}</strong> blog categories
+  meta_description_popup: IPark Yeongtong Station officetel sales consultation
+  layout:
+    logo_html: <span class="red">I</span>PARK<span class="small">Yeongtong</span>
+    open_menu: Open menu
+    welcome_html: <span class="d-none d-xl-inline">Welcome, </span><span id="username">%{name}</span>
+    change_theme: Change theme
+    view_mode: View mode
+    view_list: List view
+    view_tile: Tile view
+    post_nav: Previous / next post
+    rss: "%{site} RSS"
+  aside:
+    title: Consultation & booking
+    contact: Send an inquiry
+  demo:
+    title: "Free property sales & pamphlet page demo"
+    body_html: "This is a demo of a page you can use for property sales or as an online pamphlet. The property shown is only an example.<br />You can make a page like this for free: download it from %{link} and replace the content with your own."
+    login_help: "The member and admin login forms are pre-filled with a trial account, so you only need to press the login button. Feel free to create, edit and delete posts."
+    hide_for_day: "Don't show again for a day"
+    seo:
+      site_name: "Jedaeroweb Free Pamphlet"
+      title: "Make a Free Property Sales or Pamphlet Page"
+      description: "Make a property sales page or online pamphlet for free. Try the demo: inquiries, blog, gallery, notices and admin screens included."
+      page_description: "%{title} demo - make a property sales page or online pamphlet for free, and try the admin screens yourself."
+      keywords: "free property sales page,real estate landing page,free pamphlet,online pamphlet,landing page maker,free website"
+  hero:
+    now: Now signing - choose your unit, first come, first served
+    headline_html: There won't be another chance!<br />The last officetel in Yeongtong
+    name: IPark Yeongtong Station
+    body_html: A high-yield investment near three Samsung Electronics sites, including Samsung Digital City and Nano City,<br />Kyung Hee University's Global Campus and Yeongtong Station -<br />discover the last premium opportunity in Yeongtong.
+    class_html: An officetel in the IPark class!! <br /><span class="small">Yeongtong Station</span> <span class="red">I</span>PARK
+  popup:
+    title: Jeong Jong-ho, property sales specialist
+    body_html: Hello,<br />I'm Jeong Jong-ho, here to help with your purchase.<br />Call now! %{tel}
+  intro_page:
+    won: KRW %{amount}
+    headline_html: In an era of 1% interest rates,<br /><span class="yellow">IPark Yeongtong Station is the answer.</span>
+    company: xxx xx Development
+    fair_price: Reasonable prices
+    yield: 11.57% return on investment
+    net_investment: Net investment
+    annual_income: Annual income
+    example: Basic example
+    loan: Loan 50%
+    deposit: Deposit 10%
+    vat_refund: VAT refund
+    loan_interest: Loan interest
+    birds_eye_view: Bird's-eye view
+    item: Item
+    detail: Details
+    site_location: Site location
+    site_area: Site area
+    building_area: Building area
+    gross_area: Gross floor area
+    above_ground_area: Gross floor area above ground
+    underground_area: Gross floor area below ground
+    coverage_ratio: Building coverage ratio
+    coverage_ratio_value: '68.88% (legal limit: 90%)'
+    floor_area_ratio: Floor area ratio
+    floor_area_ratio_value: 773.32% (base 700%, maximum 1,500%)
+    zoning: Zoning
+    zoning_value: Urban area, central commercial area, district unit planning zone
+    usage: Use
+    usage_summary_html: 6 floors below ground to 20 floors above ground<br />666 office units and neighborhood facilities
+    floors_4_20: 4th to 20th floor
+    floors_4_20_use: Offices (officetel)
+    floors_1_3: 1st to 3rd floor
+    floors_1_3_use: Neighborhood facilities
+    basement_5_1: B5 to B1
+    basement_5_1_use: Parking
+    basement_6: B6
+    basement_6_use: Mechanical and electrical room
+    parking: Total parking spaces
+    parking_value: '720'
+    infrastructure: Nearby infrastructure
+    rough_map: Location map
+    premium_kicker: No. 1 investment value in Yeongtong
+    premium_title: Strong demand from three Samsung Electronics sites
+    premium_1: Prime location with the last premium in Yeongtong Station's central commercial district
+    premium_2: Ideal living environment with Yeongtong Station and Homeplus within a 10-minute walk
+    premium_3: Demand from 100,000 people at Samsung Digital City and Samsung Nano City
+    premium_4: Kyung Hee University's Global Campus, with some 15,000 students and staff
+    homeplus: Homeplus
+    samsung: Samsung
+    floor_plan_title_html: 'Designed around the way residents live: <span class="red visible-xs-block">fine homes with tailored floor plans</span>'
+    feature_1_html: <span class="red">Wide studio type</span> with a broad frontage
+    feature_2_html: <span class="red">Compact house type</span> with a separate bedroom
+    feature_3: Ample storage that makes the home feel larger
+    feature_4: Electric cooktop and high-end built-in appliances
+    feature_5: Convenient, safe, 100% self-park garage
+    feature_6: Landscaped gardens on the 4th floor, 16th floor and rooftop
+    terms_title: Special contract terms only at IPark Yeongtong Station
+    first_deposit: First deposit
+    first_deposit_value: KRW 5 million
+    interim: Interim payment 50%
+    interim_value: Interest-free
+    consult: Friendly consultation / %{name}, Manager
+  location_page:
+    model_house: Model house
+    model_house_address: 40, Maeyeong-ro 345beon-gil, Yeongtong-gu, Suwon-si, Gyeonggi-do
+    site: Construction site
+    site_address: 95, Bandal-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do
+    map_title: Map of the %{place}
+    naver_map: Naver Map
+    kakao_map: KakaoMap
+    help_html: If you have trouble visiting, or once you have arrived,<br />contact <strong>%{name}, Manager, Team 6</strong> and we will gladly help you.
+  contact_form:
+    title: Sales inquiry
+    description: Leave your inquiry and our staff will get back to you.
+    contact_info: Contact details
+    privacy_title: Collection and use of personal information
+    privacy_detail: View details
+    privacy_items_html: "<strong>Items collected</strong> Name, phone number, inquiry category (optional: email, inquiry details)"
+    privacy_purpose_html: "<strong>Purpose</strong> Reviewing and answering inquiries, sales consultation and visit booking"
+    privacy_period_html: "<strong>Retention period</strong> Until sales of IPark Yeongtong Station are completed"
+    privacy_refusal: You may decline, but you will then be unable to use the online inquiry form.
+    privacy_agree: I agree to the collection and use of my personal information.
+    submit: Send inquiry
+    need_consent_and_robot: Agree to the collection and use of personal information and complete the robot check to enable the button.
+    need_consent: Agree to the collection and use of personal information to enable the button.
+    need_robot: Complete the robot check to enable the button.
+    robot_failed: The robot check failed. Please try again.
+    created: Your inquiry has been submitted.
+  contact_complete:
+    title: We have received your inquiry
+    description_html: Thank you for getting in touch.<br />Our staff will review your inquiry and contact you using the details you provided.
+    number: Reference number
+    received_at: Received at
+    call_html: "<strong>Need a quick answer?</strong><br />Call us and we will help you right away."
+    directions: Directions
+  history_form:
+    add: Add a history entry
+    edit: Edit history entry
+    hint: Esc to cancel · Ctrl+Enter to save
+    submit_new: Add
+    month_prompt: Select if needed
+    double_click: Double-click to edit
+  user_form:
+    edit_title: Edit profile
+    basic_info: Basic information
+    password: Password
+    password_length: At least %{count} characters
+    change_password: Change password
+    change_password_help: Leave blank to keep your current password.
+    current_password_help: Enter your current password to save the changes.
+    picture: Profile photo
+    picture_help: jpg, png, gif · up to 5MB
+    delete_picture: Delete current photo
+    save: Save
+    leave_help: Deleting your account also deletes everything you have written. This cannot be undone.
+    customer_email_help: Leave blank if the customer did not provide one.
+  json_ld:
+    place: IPark Yeongtong Station officetel - %{label}
+    street: 123, Jongno-gu, Seoul
+    city: Seoul
+    anonymous: Anonymous
+    profile_name: Jeong Jin-gyu
+    profile_job: Retiree
+  privacy:
+    title: Privacy policy
+    meta_description: "%{site} privacy policy - items collected, purposes of use and retention periods"
+    intro: '%{site} (the "Sales Team") complies with Korea''s Personal Information Protection Act and handles personal information received through this site as described below.'
+    s1_title: 1. Items collected, purposes of use and retention periods
+    col_type: Type
+    col_items: Items collected
+    col_purpose: Purpose of use
+    col_period: Retention period
+    contact: Sales inquiries
+    contact_items_html: 'Required: name, phone number, inquiry category<br />Optional: email, inquiry details'
+    contact_purpose: Reviewing and answering inquiries, sales consultation and visit booking
+    contact_period: Until sales of IPark Yeongtong Station are completed
+    member: Membership
+    member_items_html: 'Required: name (nickname), phone number, email, password<br />Optional: introduction, profile photo'
+    member_purpose: Identifying members, login, linking inquiry history
+    member_period: Until the account is deleted
+    auto: Collected automatically
+    auto_items: IP address, access time, visit history, cookies
+    auto_purpose: Counting views, keeping you logged in, preventing abuse
+    auto_period: Until the purpose of use is fulfilled
+    s1_note: Passwords are stored encrypted so that the original value cannot be determined. If you send an inquiry while logged in, the name, phone number and email in your profile are used.
+    s2_title: 2. Right to refuse consent
+    s2_body: You may refuse to consent to the collection and use of your personal information. However, the required items are essential for us to reply, so you cannot use the online inquiry form without consenting. In that case, you can consult us by phone (%{tel}). You can send an inquiry without filling in the optional items.
+    s3_title: 3. Use of external services
+    s3_body: We use the external services below to run this site, and information may be processed on servers outside Korea as a result.
+    s3_cloudflare: 'Cloudflare (Turnstile): processes IP addresses and browser information to prevent automated inquiries and sign-ups.'
+    s3_google: 'Google (AdSense, Maps): processes cookies, IP addresses and browser information when displaying ads and maps.'
+    s3_azure: 'Microsoft Azure: stores profile photo files uploaded by members.'
+    s4_title: 4. Cookies and personalized ads
+    s4_body_html: This site uses cookies to keep you logged in and to recognize visits. Advertisers such as Google may use cookies to show ads based on your previous visits. You can turn off personalized ads in %{link}, and you can refuse or delete cookies in your browser settings. If you refuse cookies, features that require login may not work properly.
+    s4_link: Google Ads Settings
+    s5_title: 5. Destruction of personal information
+    s5_body: Personal information is deleted without delay, in a way that cannot be recovered, once the retention period ends or the purpose of use is fulfilled. If other laws require it to be kept, it is kept only for the required period.
+    s6_title: 6. Your rights
+    s6_body: You may at any time ask to view, correct or delete your personal information, to suspend its processing, or to withdraw your consent. Contact us using the details below and we will act without delay after verifying your identity. Members can also edit their information directly on the profile page.
+    s7_title: 7. Privacy contact
+    s7_body_html: 'Contact: Privacy officer, Sales Team 6<br />Phone: %{tel}'
+    s7_report_html: You can also get advice on privacy violations from Korea's Privacy Infringement Report Center (dial 118 in Korea, %{link}).
+    effective_date: 'Effective date: December 19, 2026'
+  errors:
+    messages:
+      required: must exist
+      present: must be blank
+      other_than: must be other than %{count}
+      in: must be in %{count}
+      model_invalid: 'Validation failed: %{errors}'
+      carrierwave_processing_error: failed to be processed
+      carrierwave_integrity_error: is not of an allowed file type
+      carrierwave_download_error: could not be downloaded
+      extension_allowlist_error: "%{extension} files are not allowed, allowed types: %{allowed_types}"
+      extension_denylist_error: "%{extension} files are not allowed, prohibited types: %{prohibited_types}"
+      content_type_allowlist_error: "%{content_type} files are not allowed, allowed types: %{allowed_types}"
+      content_type_denylist_error: "%{content_type} files are not allowed"
+      mini_magick_processing_error: could not be processed, maybe it is not an image?
+      rmagick_processing_error: could not be processed, maybe it is not an image?
+      vips_processing_error: could not be processed, maybe it is not an image?
+      min_size_error: File size should be greater than %{min_size}
+      max_size_error: File size should be less than %{max_size}
+  activerecord:
+    errors:
+      models:
+        contact:
+          attributes:
+            name:
+              blank: Please enter your name.
+            phone:
+              blank: Please enter your phone number.
+            email:
+              invalid: Please enter a valid email address.
+            contact_category:
+              required: Please select a category.
+    models:
+      faq: FAQ
+      faq_category: FAQ category
+      blog_category: Blog category
+      gallery_category: Gallery category
+      contact_category: Inquiry category
+      portfolio: Portfolio
+      question: Question
+      resource: Resource
+    attributes:
+      user:
+        description: Introduction
+        enable: Visible
+        user_picture: Profile photo
+      user/user_picture:
+        picture: Profile photo
+      user_picture:
+        picture: Profile photo
+      blog:
+        user: Author
+        blog_category: Category
+      blog/blog_picture:
+        picture: Photo
+      blog_category:
+        enable: Visible
+        blogs_count: Posts
+        updated_at: Updated
+        created_at: Created
+      gallery:
+        gallery_category: Category
+      contact:
+        contact_category: Category
+        title: Title
+        content: Content

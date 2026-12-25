@@ -1,0 +1,308 @@
+# 화면에 나오는 문구. 문구를 추가하거나 고칠 때는 pages.*.yml 네 파일을 함께 고친다
+ja:
+  copyright: CopyLeft. 2020, jedaeroweb. All wrongs reserved.
+  close: 閉じる
+  save: 保存
+  required: 必須
+  optional: 任意
+  none: なし
+  use: 使用
+  not_use: 停止
+  label_no: 'No'
+  label_manage: 管理
+  badge_new: "N"
+  n_items: "%{count}件"
+  label_value: "%{label}: %{value}"
+  user_name: "%{name}様"
+  page_number: "%{title}（%{page}ページ）"
+  login_title: 管理者ログイン
+  login_first: ログインが必要です。
+  login_failed: ログインに失敗しました。もう一度お試しください。
+  login_rate_limited: ログインの試行回数が多すぎます。しばらくしてからもう一度お試しください。
+  request_rate_limited: リクエストが多すぎます。しばらくしてからもう一度お試しください。
+  remember_me_confirm: |-
+    1か月間ログイン状態が保持されます。公共のPCではご注意ください。
+      ログイン情報を記憶しますか？
+  admin_login_required: 管理者ログインが必要です。
+  admin_profile_edit: 管理者情報の編集
+  admin_profile_updated: 管理者情報が更新されました。
+  demo_account_protected: デモアカウントは変更・退会できません。
+  robot_blocked: ロボットとしてブロックされました
+  email_not_entered: 未入力
+  detail_search: 詳細検索
+  n_users_signed: 名が署名しました。
+  write: 作成
+  write_post: 投稿する
+  edit_post: 投稿を編集
+  activate: 有効にする
+  deactivate: 無効にする
+  new_faq: FAQ作成
+  new_faq_category: FAQ分類作成
+  new_blog_category: ブログ分類追加
+  edit_blog_category: ブログ分類編集
+  blog_category_list: ブログ分類一覧
+  there_are_n_blog_categories: ブログ分類が <strong class="mark">%{count}件</strong> あります
+  meta_description_popup: IPARK霊通駅オフィステルの分譲相談
+  layout:
+    logo_html: <span class="red">I</span>PARK<span class="small">霊通駅</span>
+    open_menu: メニューを開く
+    welcome_html: <span id="username">%{name}</span>様<span class="d-none d-xl-inline">、ようこそ</span>
+    change_theme: テーマを変更
+    view_mode: 表示形式
+    view_list: リスト表示
+    view_tile: タイル表示
+    post_nav: 前の記事 / 次の記事
+    rss: "%{site} RSS"
+  aside:
+    title: 分譲相談・ご予約
+    contact: お問い合わせする
+  demo:
+    title: "無料の分譲・パンフレットページのデモです"
+    body_html: "このサイトは、分譲案内やパンフレットとして使えるページのデモです。表示されている分譲内容は一例です。<br />このようなページを無料で作れます。%{link}からダウンロードし、内容を差し替えてお使いください。"
+    login_help: "会員・管理者のログイン画面には体験用アカウントが入力されているので、ログインボタンを押すだけです。投稿の登録、編集、削除も自由にお試しください。"
+    hide_for_day: "1日間表示しない"
+    seo:
+      site_name: "ジェデロウェブ 無料パンフレット"
+      title: "無料の分譲ホームページ・パンフレットページ作成"
+      description: "分譲案内ページやオンラインパンフレットを無料で作れます。紹介、アクセス、お問い合わせ、ブログ、ギャラリー、お知らせ、管理画面までデモでお試しください。"
+      page_description: "%{title}画面のデモ - 分譲案内ページやオンラインパンフレットを無料で作れます。管理画面までお試しください。"
+      keywords: "無料分譲ホームページ,分譲ページ制作,無料パンフレット,オンラインパンフレット,ランディングページ作成,無料ホームページ"
+  hero:
+    now: 先着順・号室指定で契約受付中
+    headline_html: これが最後のチャンス！<br />霊通最後のオフィステル
+    name: 霊通駅IPARK
+    body_html: サムスンデジタルシティ、サムスン電子ナノシティなど3つのサムスン電子拠点と<br />慶熙大学国際キャンパス、霊通駅を擁する高収益の投資物件 - <br />二度と手に入らない霊通最後のプレミアムをお確かめください。
+    class_html: オフィステルもIPARKクラス！！<br /><span class="small">霊通駅</span> <span class="red">I</span>PARK
+  popup:
+    title: 分譲業界のスペシャリスト チョン・ジョンホ課長
+    body_html: こんにちは。<br />親切な分譲相談 / 課長のチョン・ジョンホです。<br />今すぐお電話ください %{tel}
+  intro_page:
+    won: "%{amount}ウォン"
+    headline_html: 1%の超低金利時代<br /><span class="yellow">霊通駅IPARKが答えです。</span>
+    company: xxx xx 産業開発
+    fair_price: 合理的な分譲価格
+    yield: 投資利回り11.57%
+    net_investment: 実投資額
+    annual_income: 年間収益
+    example: 基本例
+    loan: 融資 50%
+    deposit: 契約金 10%
+    vat_refund: 付加価値税の還付
+    loan_interest: 融資利息
+    birds_eye_view: 鳥瞰図
+    item: 区分
+    detail: 内容
+    site_location: 敷地位置
+    site_area: 敷地面積
+    building_area: 建築面積
+    gross_area: 延床面積
+    above_ground_area: 地上階延床面積
+    underground_area: 地下階延床面積
+    coverage_ratio: 建ぺい率
+    coverage_ratio_value: '68.88%（法定: 90%）'
+    floor_area_ratio: 容積率
+    floor_area_ratio_value: 773.32%（基準700%、上限1,500%以下）
+    zoning: 地域・地区
+    zoning_value: 都市地域、中心商業地域、地区単位計画区域
+    usage: 用途
+    usage_summary_html: 地下6階～地上20階<br />業務施設 計666戸および近隣生活施設
+    floors_4_20: 地上4階～地上20階
+    floors_4_20_use: 業務施設（オフィステル）
+    floors_1_3: 地上1階～地上3階
+    floors_1_3_use: 近隣生活施設
+    basement_5_1: 地下5階～地下1階
+    basement_5_1_use: 駐車場
+    basement_6: 地下6階
+    basement_6_use: 機械・電気室
+    parking: 総駐車台数
+    parking_value: 720台
+    infrastructure: 周辺インフラ
+    rough_map: 略図
+    premium_kicker: 霊通の投資価値 NO. 1
+    premium_title: 3つのサムスン電子拠点によるあふれる需要
+    premium_1: 霊通駅中心商業地区で最後のプレミアムを享受できる中核立地
+    premium_2: 霊通駅、ホームプラスなどが徒歩10分以内の最適な住環境
+    premium_3: サムスンデジタルシティ、サムスン電子ナノシティの10万人の需要
+    premium_4: 約1万5千人の学生と職員が常駐する慶熙大学国際キャンパス
+    homeplus: ホームプラス
+    samsung: サムスン
+    floor_plan_title_html: 実需者のライフスタイルを考えた <span class="red visible-xs-block">オーダーメイド特化プランの名品住宅</span>
+    feature_1_html: 間口の広い<span class="red">ワイドスタジオタイプ</span>
+    feature_2_html: 寝室を分離した<span class="red">コンパクトハウスタイプ</span>
+    feature_3: 体感面積を広げるゆとりの収納スペース
+    feature_4: 電気クックトップと高品質なビルトインシステム
+    feature_5: 便利で安全な100%自走式駐車場
+    feature_6: 快適さのための4階・16階・屋上の緑化施設
+    terms_title: 霊通駅IPARKだけの特別契約条件
+    first_deposit: 契約金（第1回）
+    first_deposit_value: 500万ウォン
+    interim: 中間金 50%
+    interim_value: 無利子
+    consult: 親切なご相談 / %{name}課長
+  location_page:
+    model_house: モデルハウス
+    model_house_address: 京畿道 水原市 霊通区 梅霊路345番キル 40
+    site: 現場
+    site_address: 京畿道 水原市 霊通区 パンダル路 95
+    map_title: "%{place}の地図"
+    naver_map: NAVERマップ
+    kakao_map: カカオマップ
+    help_html: ご来場が難しい場合や現場に到着された際は、<br /><strong>6チーム %{name}課長</strong>までご連絡ください。丁寧にご案内いたします。
+  contact_form:
+    title: 分譲相談のお問い合わせ
+    description: お問い合わせ内容をお送りいただければ、担当者が確認のうえご連絡いたします。
+    contact_info: ご連絡先情報
+    privacy_title: 個人情報の収集・利用について
+    privacy_detail: 詳しく見る
+    privacy_items_html: "<strong>収集項目</strong> お名前、連絡先、お問い合わせ分類（任意: メールアドレス、お問い合わせ内容）"
+    privacy_purpose_html: "<strong>利用目的</strong> お問い合わせの確認と回答、分譲相談および来場予約のご案内"
+    privacy_period_html: "<strong>保有期間</strong> 霊通駅IPARKの分譲完了まで"
+    privacy_refusal: 同意しないこともできますが、その場合はオンラインでのお問い合わせをご利用いただけません。
+    privacy_agree: 個人情報の収集・利用に同意します。
+    submit: お問い合わせする
+    need_consent_and_robot: 個人情報の収集・利用への同意にチェックを入れ、ロボット確認を完了するとボタンが有効になります。
+    need_consent: 個人情報の収集・利用への同意にチェックを入れるとボタンが有効になります。
+    need_robot: ロボット確認を完了するとボタンが有効になります。
+    robot_failed: ロボット確認に失敗しました。もう一度お試しください。
+    created: お問い合わせが登録されました。
+  contact_complete:
+    title: お問い合わせを受け付けました
+    description_html: お問い合わせいただきありがとうございます。<br />担当者が内容を確認し、ご記入いただいた連絡先へご連絡いたします。
+    number: 受付番号
+    received_at: 受付日時
+    call_html: "<strong>お急ぎですか？</strong><br />お電話いただければすぐにご案内いたします。"
+    directions: アクセス
+  history_form:
+    add: 沿革を追加
+    edit: 沿革を編集
+    hint: Esc キャンセル · Ctrl+Enter 保存
+    submit_new: 追加
+    month_prompt: 必要に応じて選択してください
+    double_click: ダブルクリックで編集できます
+  user_form:
+    edit_title: 会員情報の編集
+    basic_info: 基本情報
+    password: パスワード
+    password_length: "%{count}文字以上"
+    change_password: パスワードの変更
+    change_password_help: 変更しない場合は空欄のままにしてください。
+    current_password_help: 変更を保存するには現在のパスワードを入力してください。
+    picture: プロフィール写真
+    picture_help: jpg, png, gif · 5MB以下
+    delete_picture: 現在の写真を削除
+    save: 保存する
+    leave_help: 退会すると作成したすべての内容が削除され、元に戻せません。
+    customer_email_help: お客様から聞いていない場合は空欄にしてください。
+  json_ld:
+    place: IPARK霊通駅オフィステル %{label}
+    street: ソウル市 鍾路区 123
+    city: ソウル
+    anonymous: 匿名
+    profile_name: チョン・ジンギュ
+    profile_job: 退職者
+  privacy:
+    title: プライバシーポリシー
+    meta_description: "%{site} プライバシーポリシー - 収集項目、利用目的、保有期間のご案内"
+    intro: "%{site}（以下「分譲チーム」）は韓国の「個人情報保護法」を遵守し、本サイトで受け取る個人情報を以下のとおり取り扱います。"
+    s1_title: 1. 収集項目、利用目的および保有期間
+    col_type: 区分
+    col_items: 収集項目
+    col_purpose: 利用目的
+    col_period: 保有期間
+    contact: 分譲相談のお問い合わせ
+    contact_items_html: '必須: お名前、連絡先、お問い合わせ分類<br />任意: メールアドレス、お問い合わせ内容'
+    contact_purpose: お問い合わせの確認と回答、分譲相談および来場予約のご案内
+    contact_period: 霊通駅IPARKの分譲完了まで
+    member: 会員登録
+    member_items_html: '必須: お名前（ニックネーム）、連絡先、メールアドレス、パスワード<br />任意: 自己紹介、プロフィール写真'
+    member_purpose: 会員の識別とログイン、お問い合わせ履歴との連携
+    member_period: 退会するまで
+    auto: 自動収集
+    auto_items: IPアドレス、アクセス日時、訪問記録、Cookie
+    auto_purpose: 閲覧数の集計、ログイン状態の保持、不正利用の防止
+    auto_period: 利用目的を達成するまで
+    s1_note: パスワードは元の値がわからないように暗号化して保存します。ログインした状態でお問い合わせいただいた場合は、会員情報のお名前、連絡先、メールアドレスを利用します。
+    s2_title: 2. 同意を拒否する権利
+    s2_body: 個人情報の収集・利用に同意しないこともできます。ただし、必須項目は回答に欠かせないため、同意いただけない場合はオンラインでのお問い合わせをご利用いただけません。その場合はお電話（%{tel}）でご相談いただけます。任意項目は入力しなくてもお問い合わせいただけます。
+    s3_title: 3. 外部サービスの利用
+    s3_body: サイト運営のため以下の外部サービスを利用しており、その過程で情報が韓国国外のサーバーで処理される場合があります。
+    s3_cloudflare: 'Cloudflare (Turnstile): お問い合わせと会員登録時の自動登録を防ぐため、IPアドレスとブラウザ情報を処理します。'
+    s3_google: 'Google (AdSense、マップ): 広告と地図を表示する際に、Cookie、IPアドレス、ブラウザ情報を処理します。'
+    s3_azure: 'Microsoft Azure: 会員がアップロードしたプロフィール写真ファイルを保管します。'
+    s4_title: 4. Cookieとパーソナライズ広告
+    s4_body_html: 本サイトは、ログイン状態の保持と訪問の確認にCookieを使用します。Googleなどの広告事業者は、Cookieを利用して過去の訪問記録に基づく広告を表示することがあります。パーソナライズ広告は%{link}でオフにでき、Cookieはブラウザの設定で拒否または削除できます。Cookieを拒否すると、ログインが必要な機能を利用しにくくなる場合があります。
+    s4_link: Google広告設定
+    s5_title: 5. 個人情報の破棄
+    s5_body: 保有期間が終了した、または利用目的を達成した個人情報は、遅滞なく復元できない方法で削除します。他の法令により保管が必要な場合は、その期間に限り保管します。
+    s6_title: 6. 利用者の権利
+    s6_body: いつでもご本人の個人情報の閲覧、訂正、削除、処理の停止、同意の撤回を請求できます。以下の連絡先までご請求いただければ、ご本人確認後、遅滞なく対応いたします。会員の方は会員情報の編集画面で直接修正することもできます。
+    s7_title: 7. 個人情報に関するお問い合わせ先
+    s7_body_html: '担当: 分譲6チーム 個人情報担当者<br />電話: %{tel}'
+    s7_report_html: 個人情報の侵害に関するご相談は、韓国の個人情報侵害申告センター（韓国内から局番なし118、%{link}）でも受け付けています。
+    effective_date: '施行日: 2026年12月19日'
+  errors:
+    messages:
+      required: を選択してください
+      present: は空欄にしてください
+      other_than: は%{count}以外の値にしてください
+      in: は%{count}の範囲内にしてください
+      model_invalid: '入力内容の確認に失敗しました: %{errors}'
+      carrierwave_processing_error: を処理できませんでした
+      carrierwave_integrity_error: は許可されていないファイル形式です
+      carrierwave_download_error: をダウンロードできませんでした
+      extension_allowlist_error: "%{extension}ファイルはアップロードできません。許可された形式: %{allowed_types}"
+      extension_denylist_error: "%{extension}ファイルはアップロードできません。禁止された形式: %{prohibited_types}"
+      content_type_allowlist_error: "%{content_type}ファイルはアップロードできません。許可された形式: %{allowed_types}"
+      content_type_denylist_error: "%{content_type}ファイルはアップロードできません"
+      mini_magick_processing_error: の画像を処理できませんでした。画像ファイルか確認してください
+      rmagick_processing_error: の画像を処理できませんでした。画像ファイルか確認してください
+      vips_processing_error: の画像を処理できませんでした。画像ファイルか確認してください
+      min_size_error: ファイルサイズは%{min_size}より大きくしてください
+      max_size_error: ファイルサイズは%{max_size}より小さくしてください
+  activerecord:
+    errors:
+      models:
+        contact:
+          attributes:
+            name:
+              blank: お名前を入力してください。
+            phone:
+              blank: 連絡先を入力してください。
+            email:
+              invalid: メールアドレスの形式が正しくありません。
+            contact_category:
+              required: 分類を選択してください。
+    models:
+      faq: FAQ
+      faq_category: FAQ分類
+      blog_category: ブログ分類
+      gallery_category: ギャラリー分類
+      contact_category: お問い合わせ分類
+      portfolio: ポートフォリオ
+      question: 質問
+      resource: リソース
+    attributes:
+      user:
+        description: 自己紹介
+        enable: 表示
+        user_picture: プロフィール写真
+      user/user_picture:
+        picture: プロフィール写真
+      user_picture:
+        picture: プロフィール写真
+      blog:
+        user: 作成者
+        blog_category: 分類
+      blog/blog_picture:
+        picture: 写真
+      blog_category:
+        enable: 表示
+        blogs_count: 投稿数
+        updated_at: 更新日
+        created_at: 作成日
+      gallery:
+        gallery_category: 分類
+      contact:
+        contact_category: 分類
+        title: タイトル
+        content: 内容

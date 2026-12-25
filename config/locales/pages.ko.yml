@@ -1,0 +1,308 @@
+# 화면에 나오는 문구. 문구를 추가하거나 고칠 때는 pages.*.yml 네 파일을 함께 고친다
+ko:
+  copyright: CopyLeft. 2020, jedaeroweb. All wrongs reserved.
+  close: 닫기
+  save: 저장
+  required: 필수
+  optional: 선택
+  none: 없음
+  use: 사용
+  not_use: 중지
+  label_no: 'No'
+  label_manage: 관리
+  badge_new: "N"
+  n_items: "%{count}개"
+  label_value: "%{label} : %{value}"
+  user_name: "%{name}님"
+  page_number: "%{title} (%{page}페이지)"
+  login_title: 관리자 로그인
+  login_first: 로그인이 필요합니다.
+  login_failed: 로그인 실패했습니다. 다시 시도해주세요.
+  login_rate_limited: 로그인 시도가 너무 많습니다. 잠시 후 다시 시도해주세요.
+  request_rate_limited: 요청이 너무 많습니다. 잠시 후 다시 시도해주세요.
+  remember_me_confirm: |-
+    1달간 로그인이 유지 됩니다. 공공장소 PC에서 사용 주의
+      로그인 정보 기억하시겠습니까?
+  admin_login_required: 관리자 로그인이 필요합니다.
+  admin_profile_edit: 관리자 정보 수정
+  admin_profile_updated: 관리자 정보가 수정되었습니다.
+  demo_account_protected: 데모 계정은 수정하거나 탈퇴할 수 없습니다.
+  robot_blocked: 로봇 차단됨
+  email_not_entered: 입력 안 함
+  detail_search: 상세검색
+  n_users_signed: 명이 서명하였습니다.
+  write: 작성
+  write_post: 글쓰기
+  edit_post: 글수정
+  activate: 활성하기
+  deactivate: 비활성하기
+  new_faq: FAQ 생성
+  new_faq_category: FAQ 분류 생성
+  new_blog_category: 블로그 분류 추가
+  edit_blog_category: 블로그 분류 수정
+  blog_category_list: 블로그 분류 목록
+  there_are_n_blog_categories: 블로그 분류가 <strong class="mark">%{count}개</strong> 있습니다
+  meta_description_popup: IPark 영통역 오피스텔 분양 상담
+  layout:
+    logo_html: <span class="red">I</span>PARK<span class="small">영통역</span>
+    open_menu: 메뉴 열기
+    welcome_html: <span id="username">%{name}</span>님<span class="d-none d-xl-inline"> 환영합니다</span>
+    change_theme: 모양 변경
+    view_mode: 보기 방식
+    view_list: 리스트형
+    view_tile: 타일형
+    post_nav: 이전글 / 다음글
+    rss: "%{site} RSS"
+  aside:
+    title: 분양 상담, 예약
+    contact: 문의하기
+  demo:
+    title: "무료 분양·팜플렛 페이지 데모입니다"
+    body_html: "이 사이트는 분양 안내나 팜플렛으로 쓸 수 있는 페이지를 보여주는 데모입니다. 화면에 나오는 분양 내용은 예시입니다.<br />이런 페이지를 무료로 만들 수 있습니다. %{link}에서 다운로드 받아 내용만 바꿔서 쓰세요."
+    login_help: "회원·관리자 로그인 화면에는 체험용 계정이 채워져 있어 로그인 버튼만 누르면 됩니다. 글 등록, 수정, 삭제도 자유롭게 해보세요."
+    hide_for_day: "하루 동안 보지 않기"
+    seo:
+      site_name: "제대로웹 무료 팜플렛"
+      title: "무료 분양 홈페이지, 팜플렛 페이지 만들기"
+      description: "분양 안내 페이지와 온라인 팜플렛을 무료로 만들 수 있습니다. 소개, 오시는 길, 상담 문의, 블로그, 사진첩, 공지사항과 관리자 화면까지 데모로 직접 체험해 보세요."
+      page_description: "%{title} 화면 데모 - 분양 안내 페이지와 온라인 팜플렛을 무료로 만들 수 있습니다. 관리자 화면까지 직접 체험해 보세요."
+      keywords: "무료 분양 홈페이지,분양 페이지 제작,무료 팜플렛,온라인 팜플렛,랜딩페이지 만들기,무료 홈페이지"
+  hero:
+    now: 선착순 호수지정 계약중
+    headline_html: 더 이상의 기회는 없다!<br />영통의 마지막 오피스텔
+    name: 영통역 아이파크
+    body_html: 삼성디지털시티, 삼성전자나노시티 등 3개의 삼성전자와<br />경희대국제캠퍼스, 영통역까지 거느린 고수익 투자명품 - <br />더이상 누릴 수 없는 영통의 마지막 프리미엄을 만나십시오.
+    class_html: 오피스텔도 아이파크 클래스!! <br /><span class="small">영통역</span> <span class="red">I</span>PARK
+  popup:
+    title: 분양업계 스페셜리스트 정종호 과장
+    body_html: 안녕하십니까?<br />친절 분양상담 / 정종호 과장입니다.<br />지금! 전화주세요 %{tel}
+  intro_page:
+    won: "%{amount}원"
+    headline_html: 1% 초저금리 시대<br /><span class="yellow">영통역 아이파크가 답이다.</span>
+    company: xxx xx 산업개발
+    fair_price: 합리적 분양가
+    yield: 11.57%의 투자 수익률
+    net_investment: 실투자금
+    annual_income: 연간 수익
+    example: 기본 예시
+    loan: 대출금 50%
+    deposit: 계약금 10%
+    vat_refund: 부가세 환급
+    loan_interest: 대출이자
+    birds_eye_view: 조감도
+    item: 구분
+    detail: 내용
+    site_location: 대지위치
+    site_area: 대지면적
+    building_area: 건축면적
+    gross_area: 연면적
+    above_ground_area: 지상층 연면적
+    underground_area: 지하층 연면적
+    coverage_ratio: 건폐율
+    coverage_ratio_value: '68.88%(법정 : 90%)'
+    floor_area_ratio: 용적률
+    floor_area_ratio_value: 773.32% (기준 700%, 상한 1,500%이하)
+    zoning: 지역/지구
+    zoning_value: 도시지역, 중심상업지역, 지구단위계획구역
+    usage: 용도
+    usage_summary_html: 지하 6층 ~ 지상 20층<br />업무시설 총 666세대 및 근린 생활 시설
+    floors_4_20: 지상 4층 ~ 지상 20층
+    floors_4_20_use: 업무시설(오피스텔)
+    floors_1_3: 지상 1층 ~ 지상 3층
+    floors_1_3_use: 근린생활시설
+    basement_5_1: 지하 5층 ~ 지하 1층
+    basement_5_1_use: 주차장
+    basement_6: 지하 6층
+    basement_6_use: 기전실
+    parking: 총 주자대수
+    parking_value: 720대
+    infrastructure: 주변인프라
+    rough_map: 약도
+    premium_kicker: 영통의 투자가치 NO. 1
+    premium_title: 3개 삼성전자의 넘치는 배후수요
+    premium_1: 영통역 중심상업지구 마지막 프리미엄을 누리는 핵심입지
+    premium_2: 도보 10분 이내 영통역, 홈플러스 등 최적의 주거환경
+    premium_3: 삼성디지털시티, 삼성전자나노시티의 10만 배후 수요
+    premium_4: 1만 5천여명의 학생과 직원이 상주하는 경희국제 캠퍼스
+    homeplus: 홈플러스
+    samsung: 삼성
+    floor_plan_title_html: 실수요자의 라이프 스타일을 생각한 <span class="red visible-xs-block">맞춤형 특화평면의 주거명품</span>
+    feature_1_html: 넓은 가로폭의 <span class="red">와이드 스튜디오 타입</span>
+    feature_2_html: 침실을 분리한 <span class="red">컴팩트 하우스 타입</span>
+    feature_3: 체감면적을 높여주는 넉넉한 수납공간
+    feature_4: 전기쿡답 및 고품격 빌트인 시스템
+    feature_5: 편리하고 안전한 100% 자주식 주차장
+    feature_6: 쾌적함을 위한 4층, 16층, 옥상 조경시설
+    terms_title: 영통역 아이파크만의 특별 계약조건
+    first_deposit: 계약금 1차
+    first_deposit_value: 500만원
+    interim: 중도금 50%
+    interim_value: 무이자
+    consult: 친절 상담  / %{name} 과장
+  location_page:
+    model_house: 모델하우스
+    model_house_address: 경기도 수원시 영통구 매영로 345번길 40
+    site: 현장
+    site_address: 경기도 수원시 영통구 반달로 95
+    map_title: "%{place} 위치 지도"
+    naver_map: 네이버 지도
+    kakao_map: 카카오맵
+    help_html: 방문이 어렵거나 현장에 도착하셨을 때<br /><strong>6팀 %{name} 과장</strong>에게 연락주시면 친절히 안내해 드립니다.
+  contact_form:
+    title: 분양 상담 문의
+    description: 문의 내용을 남겨주시면 담당자가 확인 후 연락드리겠습니다.
+    contact_info: 연락처 정보
+    privacy_title: 개인정보 수집 및 이용 안내
+    privacy_detail: 자세히 보기
+    privacy_items_html: "<strong>수집 항목</strong> 이름, 연락처, 문의 분류 (선택: 이메일, 문의 내용)"
+    privacy_purpose_html: "<strong>이용 목적</strong> 문의 확인 및 답변, 분양 상담과 방문 예약 안내"
+    privacy_period_html: "<strong>보유 기간</strong> 영통역 아이파크 분양 완료 시까지"
+    privacy_refusal: 동의하지 않으실 수 있으나, 이 경우 온라인 문의를 이용하실 수 없습니다.
+    privacy_agree: 개인정보 수집 및 이용에 동의합니다.
+    submit: 문의하기
+    need_consent_and_robot: 개인정보 수집 및 이용 동의에 체크하고 로봇 확인을 완료하면 문의하기 버튼이 활성화됩니다.
+    need_consent: 개인정보 수집 및 이용 동의에 체크하면 문의하기 버튼이 활성화됩니다.
+    need_robot: 로봇 확인을 완료하면 문의하기 버튼이 활성화됩니다.
+    robot_failed: 로봇 확인에 실패했습니다. 다시 시도해 주세요.
+    created: 문의가 등록되었습니다.
+  contact_complete:
+    title: 문의가 접수되었습니다
+    description_html: 등록해 주셔서 감사합니다.<br />담당자가 내용을 확인한 후 남겨주신 연락처로 연락드리겠습니다.
+    number: 접수 번호
+    received_at: 접수 일시
+    call_html: "<strong>빠른 상담이 필요하신가요?</strong><br />전화로 문의하시면 바로 안내해 드립니다."
+    directions: 오시는 길
+  history_form:
+    add: 새 연혁 추가
+    edit: 연혁 수정
+    hint: Esc 취소 · Ctrl+Enter 저장
+    submit_new: 추가
+    month_prompt: 필요하면 선택하세요
+    double_click: 더블클릭하면 수정할 수 있습니다
+  user_form:
+    edit_title: 회원정보 수정
+    basic_info: 기본 정보
+    password: 비밀번호
+    password_length: "%{count}자 이상"
+    change_password: 비밀번호 변경
+    change_password_help: 변경하지 않으려면 비워두세요.
+    current_password_help: 변경 내용을 저장하려면 현재 비밀번호를 입력해주세요.
+    picture: 프로필 사진
+    picture_help: jpg, png, gif · 5MB 이하
+    delete_picture: 현재 사진 삭제
+    save: 저장하기
+    leave_help: 탈퇴하면 작성한 모든 내용이 함께 삭제되며 되돌릴 수 없습니다.
+    customer_email_help: 고객이 알려주지 않았으면 비워두세요.
+  json_ld:
+    place: IPark 영통역 오피스텔 %{label}
+    street: 서울시 종로구 123
+    city: 서울
+    anonymous: 익명
+    profile_name: 정진규
+    profile_job: 은퇴자
+  privacy:
+    title: 개인정보처리방침
+    meta_description: "%{site} 개인정보처리방침 - 수집 항목, 이용 목적, 보유 기간 안내"
+    intro: "%{site}(이하 '분양팀')은 「개인정보 보호법」을 준수하며, 이 사이트에서 받는 개인정보를 아래와 같이 처리합니다."
+    s1_title: 1. 수집 항목, 이용 목적 및 보유 기간
+    col_type: 구분
+    col_items: 수집 항목
+    col_purpose: 이용 목적
+    col_period: 보유 기간
+    contact: 분양 상담 문의
+    contact_items_html: '필수: 이름, 연락처, 문의 분류<br />선택: 이메일, 문의 내용'
+    contact_purpose: 문의 확인 및 답변, 분양 상담과 방문 예약 안내
+    contact_period: 영통역 아이파크 분양 완료 시까지
+    member: 회원 가입
+    member_items_html: '필수: 이름(닉네임), 연락처, 이메일, 비밀번호<br />선택: 자기소개, 프로필 사진'
+    member_purpose: 회원 식별 및 로그인, 문의 내역 연결
+    member_period: 회원 탈퇴 시까지
+    auto: 자동 수집
+    auto_items: IP 주소, 접속 일시, 방문 기록, 쿠키
+    auto_purpose: 조회수 집계, 로그인 유지, 부정 이용 방지
+    auto_period: 이용 목적 달성 시까지
+    s1_note: 비밀번호는 원래 값을 알 수 없도록 암호화하여 저장합니다. 로그인한 상태에서 문의하시면 회원 정보의 이름과 연락처, 이메일을 이용합니다.
+    s2_title: 2. 동의를 거부할 권리
+    s2_body: 개인정보 수집 및 이용에 동의하지 않으실 수 있습니다. 다만 필수 항목은 답변에 꼭 필요하므로, 동의하지 않으시면 온라인 문의를 이용하실 수 없습니다. 이 경우 전화(%{tel})로 상담하실 수 있습니다. 선택 항목은 입력하지 않으셔도 문의하실 수 있습니다.
+    s3_title: 3. 외부 서비스 이용
+    s3_body: 사이트 운영을 위해 아래 외부 서비스를 이용하며, 이 과정에서 정보가 해외 서버에서 처리될 수 있습니다.
+    s3_cloudflare: 'Cloudflare (Turnstile): 문의와 회원 가입 시 자동 등록 방지를 위해 IP 주소와 브라우저 정보를 처리합니다.'
+    s3_google: 'Google (AdSense, 지도): 광고와 지도를 표시하면서 쿠키, IP 주소, 브라우저 정보를 처리합니다.'
+    s3_azure: 'Microsoft Azure: 회원이 올린 프로필 사진 파일을 보관합니다.'
+    s4_title: 4. 쿠키와 맞춤 광고
+    s4_body_html: 이 사이트는 로그인 유지와 방문 확인에 쿠키를 사용합니다. Google 등 광고 사업자는 쿠키를 이용해 이용자의 이전 방문 기록을 바탕으로 광고를 보여줄 수 있습니다. 맞춤 광고는 %{link}에서 끌 수 있고, 쿠키는 브라우저 설정에서 거부하거나 삭제할 수 있습니다. 쿠키를 거부하면 로그인이 필요한 기능을 이용하기 어려울 수 있습니다.
+    s4_link: Google 광고 설정
+    s5_title: 5. 개인정보의 파기
+    s5_body: 보유 기간이 끝나거나 이용 목적을 달성한 개인정보는 지체 없이 복구할 수 없는 방법으로 삭제합니다. 다른 법령에 따라 보관해야 하는 경우에는 해당 기간 동안만 보관합니다.
+    s6_title: 6. 이용자의 권리
+    s6_body: 언제든지 본인의 개인정보를 열람, 정정, 삭제하거나 처리 정지와 동의 철회를 요청하실 수 있습니다. 아래 연락처로 요청하시면 본인 확인 후 지체 없이 처리합니다. 회원은 회원정보 수정 화면에서 직접 고칠 수도 있습니다.
+    s7_title: 7. 개인정보 문의처
+    s7_body_html: '담당: 분양 6팀 개인정보 담당자<br />전화: %{tel}'
+    s7_report_html: 개인정보 침해에 대한 상담은 개인정보침해신고센터(국번 없이 118, %{link})에서도 받으실 수 있습니다.
+    effective_date: '시행일: 2026년 12월 19일'
+  errors:
+    messages:
+      required: 을(를) 선택해 주세요
+      present: 은(는) 비워 두어야 합니다
+      other_than: 은(는) %{count}이(가) 아니어야 합니다
+      in: 은(는) %{count} 범위 안에 있어야 합니다
+      model_invalid: 데이터 검증에 실패하였습니다. %{errors}
+      carrierwave_processing_error: 을(를) 처리하지 못했습니다
+      carrierwave_integrity_error: 은(는) 허용되지 않는 파일 형식입니다
+      carrierwave_download_error: 을(를) 내려받지 못했습니다
+      extension_allowlist_error: "%{extension} 파일은 올릴 수 없습니다. 허용 형식: %{allowed_types}"
+      extension_denylist_error: "%{extension} 파일은 올릴 수 없습니다. 금지 형식: %{prohibited_types}"
+      content_type_allowlist_error: "%{content_type} 파일은 올릴 수 없습니다. 허용 형식: %{allowed_types}"
+      content_type_denylist_error: "%{content_type} 파일은 올릴 수 없습니다"
+      mini_magick_processing_error: 이미지를 처리하지 못했습니다. 이미지 파일이 맞는지 확인해 주세요
+      rmagick_processing_error: 이미지를 처리하지 못했습니다. 이미지 파일이 맞는지 확인해 주세요
+      vips_processing_error: 이미지를 처리하지 못했습니다. 이미지 파일이 맞는지 확인해 주세요
+      min_size_error: 파일 크기는 %{min_size}보다 커야 합니다
+      max_size_error: 파일 크기는 %{max_size}보다 작아야 합니다
+  activerecord:
+    errors:
+      models:
+        contact:
+          attributes:
+            name:
+              blank: 이름을 입력해 주세요.
+            phone:
+              blank: 연락처를 입력해 주세요.
+            email:
+              invalid: 이메일 형식이 올바르지 않습니다.
+            contact_category:
+              required: 분류를 선택해 주세요.
+    models:
+      faq: FAQ
+      faq_category: FAQ 분류
+      blog_category: 블로그 분류
+      gallery_category: 사진첩 분류
+      contact_category: 문의 분류
+      portfolio: 포트폴리오
+      question: 질문
+      resource: 리소스
+    attributes:
+      user:
+        description: 소개
+        enable: 보임
+        user_picture: 프로필 사진
+      user/user_picture:
+        picture: 프로필 사진
+      user_picture:
+        picture: 프로필 사진
+      blog:
+        user: 작성자
+        blog_category: 분류
+      blog/blog_picture:
+        picture: 사진
+      blog_category:
+        enable: 보임
+        blogs_count: 글 수
+        updated_at: 수정일
+        created_at: 작성일
+      gallery:
+        gallery_category: 분류
+      contact:
+        contact_category: 분류
+        title: 제목
+        content: 내용

@@ -1,6 +1,6 @@
 class UserPictureUploader < CarrierWave::Uploader::Base
   # Include RMagick or MiniMagick support:
-  include CarrierWave::RMagick
+  include WebpConvertible
   #include CarrierWave::MiniMagick
 
   if Rails.env.production?
@@ -52,10 +52,6 @@ class UserPictureUploader < CarrierWave::Uploader::Base
 
   # Add a white list of extensions which are allowed to be uploaded.
   # For images you might use something like this:
-  def extension_white_list
-    %w(jpg jpeg gif png)
-  end
-
   def filename
     return unless original_filename
 
@@ -70,7 +66,7 @@ class UserPictureUploader < CarrierWave::Uploader::Base
                              .gsub(/[^a-zA-Z0-9_-]/, "_")
                              .downcase
 
-                         "#{normalized}_#{secure_token}#{ext}"
+                         "#{normalized}_#{secure_token}.webp"
                        end
   end
 

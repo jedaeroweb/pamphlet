@@ -1,0 +1,308 @@
+# 화면에 나오는 문구. 문구를 추가하거나 고칠 때는 pages.*.yml 네 파일을 함께 고친다
+zh-CN:
+  copyright: CopyLeft. 2020, jedaeroweb. All wrongs reserved.
+  close: 关闭
+  save: 保存
+  required: 必填
+  optional: 选填
+  none: 无
+  use: 启用
+  not_use: 停用
+  label_no: 序号
+  label_manage: 管理
+  badge_new: "N"
+  n_items: "%{count}个"
+  label_value: "%{label}：%{value}"
+  user_name: "%{name}"
+  page_number: "%{title}（第%{page}页）"
+  login_title: 管理员登录
+  login_first: 请先登录。
+  login_failed: 登录失败，请重试。
+  login_rate_limited: 登录尝试次数过多，请稍后再试。
+  request_rate_limited: 请求过多，请稍后再试。
+  remember_me_confirm: |-
+    登录状态将保持一个月，在公共电脑上请谨慎使用。
+      要记住登录信息吗？
+  admin_login_required: 需要管理员登录。
+  admin_profile_edit: 修改管理员信息
+  admin_profile_updated: 管理员信息已修改。
+  demo_account_protected: 演示账号无法修改或注销。
+  robot_blocked: 已被识别为机器人并拦截
+  email_not_entered: 未填写
+  detail_search: 高级搜索
+  n_users_signed: 人已签名。
+  write: 撰写
+  write_post: 发帖
+  edit_post: 修改帖子
+  activate: 启用
+  deactivate: 停用
+  new_faq: 新建FAQ
+  new_faq_category: 新建FAQ分类
+  new_blog_category: 新建博客分类
+  edit_blog_category: 修改博客分类
+  blog_category_list: 博客分类列表
+  there_are_n_blog_categories: 共有 <strong class="mark">%{count}个</strong> 博客分类
+  meta_description_popup: IPARK灵通站公寓式办公楼销售咨询
+  layout:
+    logo_html: <span class="red">I</span>PARK<span class="small">灵通站</span>
+    open_menu: 打开菜单
+    welcome_html: <span class="d-none d-xl-inline">欢迎您，</span><span id="username">%{name}</span>
+    change_theme: 切换外观
+    view_mode: 查看方式
+    view_list: 列表视图
+    view_tile: 平铺视图
+    post_nav: 上一篇 / 下一篇
+    rss: "%{site} RSS"
+  aside:
+    title: 销售咨询与预约
+    contact: 立即咨询
+  demo:
+    title: "免费楼盘销售及宣传册页面演示"
+    body_html: "本网站演示可用于楼盘销售或宣传册的页面，所展示的楼盘内容仅为示例。<br />您可以免费制作这样的页面：从 %{link} 下载后替换内容即可使用。"
+    login_help: "会员和管理员登录页面已填好体验账号，只需点击登录按钮即可。欢迎随意发布、修改和删除内容。"
+    hide_for_day: "一天内不再显示"
+    seo:
+      site_name: "Jedaeroweb 免费宣传册"
+      title: "免费制作楼盘销售网站和宣传册页面"
+      description: "免费制作楼盘销售页面和在线宣传册。介绍、交通指南、咨询、博客、相册、公告以及管理后台，均可在演示中亲自体验。"
+      page_description: "%{title}页面演示 - 免费制作楼盘销售页面和在线宣传册，管理后台也可亲自体验。"
+      keywords: "免费楼盘网站,楼盘销售页面制作,免费宣传册,在线宣传册,落地页制作,免费网站"
+  hero:
+    now: 先到先得，自选房号签约中
+    headline_html: 机会不再！<br />灵通最后的公寓式办公楼
+    name: 灵通站IPARK
+    body_html: 坐拥三星数字城、三星电子纳米城等三大三星电子园区，<br />以及庆熙大学国际校区和灵通站的高收益投资精品 - <br />敬请把握灵通最后的稀缺价值。
+    class_html: 公寓式办公楼也有IPARK品质！！<br /><span class="small">灵通站</span> <span class="red">I</span>PARK
+  popup:
+    title: 楼盘销售专家 郑课长
+    body_html: 您好！<br />我是为您提供贴心购房咨询的郑课长。<br />欢迎立即来电 %{tel}
+  intro_page:
+    won: "%{amount}韩元"
+    headline_html: 1%超低利率时代<br /><span class="yellow">灵通站IPARK就是答案。</span>
+    company: xxx xx 产业开发
+    fair_price: 合理的售价
+    yield: 11.57%的投资回报率
+    net_investment: 实际投资额
+    annual_income: 年收益
+    example: 基本示例
+    loan: 贷款 50%
+    deposit: 定金 10%
+    vat_refund: 增值税退税
+    loan_interest: 贷款利息
+    birds_eye_view: 鸟瞰图
+    item: 项目
+    detail: 内容
+    site_location: 地块位置
+    site_area: 用地面积
+    building_area: 建筑占地面积
+    gross_area: 总建筑面积
+    above_ground_area: 地上总建筑面积
+    underground_area: 地下总建筑面积
+    coverage_ratio: 建筑密度
+    coverage_ratio_value: 68.88%（法定：90%）
+    floor_area_ratio: 容积率
+    floor_area_ratio_value: 773.32%（标准700%，上限1,500%以下）
+    zoning: 区域/地区
+    zoning_value: 城市地区、中心商业地区、地区单位规划区
+    usage: 用途
+    usage_summary_html: 地下6层至地上20层<br />办公设施共666户及社区生活设施
+    floors_4_20: 地上4层至20层
+    floors_4_20_use: 办公设施（公寓式办公楼）
+    floors_1_3: 地上1层至3层
+    floors_1_3_use: 社区生活设施
+    basement_5_1: 地下5层至地下1层
+    basement_5_1_use: 停车场
+    basement_6: 地下6层
+    basement_6_use: 机电室
+    parking: 停车位总数
+    parking_value: 720个
+    infrastructure: 周边配套
+    rough_map: 位置示意图
+    premium_kicker: 灵通投资价值 NO. 1
+    premium_title: 三大三星电子园区带来的充沛需求
+    premium_1: 尽享灵通站中心商业区最后溢价的核心地段
+    premium_2: 步行10分钟内可达灵通站、Homeplus等，居住环境优越
+    premium_3: 三星数字城、三星电子纳米城带来的10万人需求
+    premium_4: 约1.5万名师生员工常驻的庆熙大学国际校区
+    homeplus: Homeplus
+    samsung: 三星
+    floor_plan_title_html: 贴合自住者生活方式的 <span class="red visible-xs-block">定制化户型居住精品</span>
+    feature_1_html: 宽面宽的<span class="red">宽敞开间户型</span>
+    feature_2_html: 卧室独立的<span class="red">紧凑住宅户型</span>
+    feature_3: 提升空间感的充足收纳
+    feature_4: 电灶及高品质嵌入式系统
+    feature_5: 便捷安全的100%自走式停车场
+    feature_6: 设于4层、16层和屋顶的舒适绿化景观
+    terms_title: 灵通站IPARK专属优惠签约条件
+    first_deposit: 首期定金
+    first_deposit_value: 500万韩元
+    interim: 中期款 50%
+    interim_value: 免息
+    consult: 贴心咨询 / %{name}课长
+  location_page:
+    model_house: 样板房
+    model_house_address: 京畿道水原市灵通区梅灵路345号街40号
+    site: 项目现场
+    site_address: 京畿道水原市灵通区半月路95号
+    map_title: "%{place}位置地图"
+    naver_map: Naver地图
+    kakao_map: Kakao地图
+    help_html: 如到访不便或已到达现场，<br />请联系<strong>6组 %{name}课长</strong>，我们将热情为您服务。
+  contact_form:
+    title: 销售咨询
+    description: 请留下您的咨询内容，负责人确认后将与您联系。
+    contact_info: 联系方式
+    privacy_title: 个人信息收集及使用说明
+    privacy_detail: 查看详情
+    privacy_items_html: "<strong>收集项目</strong> 姓名、联系电话、咨询分类（选填：电子邮箱、咨询内容）"
+    privacy_purpose_html: "<strong>使用目的</strong> 确认并答复咨询、提供销售咨询及参观预约服务"
+    privacy_period_html: "<strong>保存期限</strong> 至灵通站IPARK销售完成为止"
+    privacy_refusal: 您可以不同意，但将无法使用在线咨询。
+    privacy_agree: 我同意收集和使用个人信息。
+    submit: 提交咨询
+    need_consent_and_robot: 勾选同意收集和使用个人信息并完成人机验证后，即可点击提交按钮。
+    need_consent: 勾选同意收集和使用个人信息后，即可点击提交按钮。
+    need_robot: 完成人机验证后，即可点击提交按钮。
+    robot_failed: 人机验证失败，请重试。
+    created: 咨询已提交。
+  contact_complete:
+    title: 已收到您的咨询
+    description_html: 感谢您的咨询。<br />负责人确认内容后，将通过您留下的联系方式与您联系。
+    number: 受理编号
+    received_at: 受理时间
+    call_html: "<strong>需要快速咨询？</strong><br />欢迎来电，我们将立即为您解答。"
+    directions: 交通指南
+  history_form:
+    add: 新增履历
+    edit: 修改履历
+    hint: Esc 取消 · Ctrl+Enter 保存
+    submit_new: 添加
+    month_prompt: 如有需要请选择
+    double_click: 双击即可修改
+  user_form:
+    edit_title: 修改会员信息
+    basic_info: 基本信息
+    password: 密码
+    password_length: 至少%{count}个字符
+    change_password: 修改密码
+    change_password_help: 如不修改请留空。
+    current_password_help: 请输入当前密码以保存修改。
+    picture: 头像
+    picture_help: jpg、png、gif · 不超过5MB
+    delete_picture: 删除当前照片
+    save: 保存
+    leave_help: 注销后，您发布的所有内容都会被删除且无法恢复。
+    customer_email_help: 如客户未提供，请留空。
+  json_ld:
+    place: IPARK灵通站公寓式办公楼 %{label}
+    street: 首尔市钟路区123号
+    city: 首尔
+    anonymous: 匿名
+    profile_name: Jeong Jin-gyu
+    profile_job: 退休人员
+  privacy:
+    title: 隐私政策
+    meta_description: "%{site} 隐私政策 - 收集项目、使用目的及保存期限说明"
+    intro: "%{site}（以下简称“销售组”）遵守韩国《个人信息保护法》，并按以下方式处理本网站收集的个人信息。"
+    s1_title: 1. 收集项目、使用目的及保存期限
+    col_type: 类别
+    col_items: 收集项目
+    col_purpose: 使用目的
+    col_period: 保存期限
+    contact: 销售咨询
+    contact_items_html: 必填：姓名、联系电话、咨询分类<br />选填：电子邮箱、咨询内容
+    contact_purpose: 确认并答复咨询、提供销售咨询及参观预约服务
+    contact_period: 至灵通站IPARK销售完成为止
+    member: 会员注册
+    member_items_html: 必填：姓名（昵称）、联系电话、电子邮箱、密码<br />选填：自我介绍、头像
+    member_purpose: 识别会员及登录、关联咨询记录
+    member_period: 至会员注销为止
+    auto: 自动收集
+    auto_items: IP地址、访问时间、访问记录、Cookie
+    auto_purpose: 统计浏览量、保持登录状态、防止滥用
+    auto_period: 至使用目的达成为止
+    s1_note: 密码经加密保存，无法得知原始内容。如在登录状态下咨询，将使用会员信息中的姓名、联系电话和电子邮箱。
+    s2_title: 2. 拒绝同意的权利
+    s2_body: 您可以不同意收集和使用个人信息。但必填项目为答复所必需，如不同意，将无法使用在线咨询。此时您可以通过电话（%{tel}）咨询。选填项目不填写也可以咨询。
+    s3_title: 3. 使用外部服务
+    s3_body: 为运营本网站，我们使用以下外部服务，在此过程中信息可能会在韩国境外的服务器上处理。
+    s3_cloudflare: Cloudflare (Turnstile)：为防止自动提交咨询和注册，处理IP地址和浏览器信息。
+    s3_google: Google (AdSense、地图)：在显示广告和地图时处理Cookie、IP地址和浏览器信息。
+    s3_azure: Microsoft Azure：保存会员上传的头像文件。
+    s4_title: 4. Cookie与个性化广告
+    s4_body_html: 本网站使用Cookie来保持登录状态和确认访问。Google等广告商可能会利用Cookie，根据用户以往的访问记录展示广告。您可以在%{link}中关闭个性化广告，也可以在浏览器设置中拒绝或删除Cookie。如拒绝Cookie，可能难以使用需要登录的功能。
+    s4_link: Google广告设置
+    s5_title: 5. 个人信息的销毁
+    s5_body: 保存期限届满或使用目的已达成的个人信息，将立即以不可恢复的方式删除。如其他法律法规要求保存，则仅在相应期限内保存。
+    s6_title: 6. 用户的权利
+    s6_body: 您可以随时要求查阅、更正、删除本人的个人信息，或要求停止处理及撤回同意。通过以下联系方式提出要求后，我们将在确认本人身份后立即处理。会员也可以在会员信息修改页面自行修改。
+    s7_title: 7. 个人信息咨询联系方式
+    s7_body_html: 负责人：销售6组个人信息负责人<br />电话：%{tel}
+    s7_report_html: 有关个人信息侵害的咨询，也可联系韩国个人信息侵害举报中心（在韩国直拨118，%{link}）。
+    effective_date: 施行日期：2026年12月19日
+  errors:
+    messages:
+      required: 必须选择
+      present: 必须留空
+      other_than: 不能等于%{count}
+      in: 必须在%{count}范围内
+      model_invalid: 验证失败：%{errors}
+      carrierwave_processing_error: 处理失败
+      carrierwave_integrity_error: 文件类型不受支持
+      carrierwave_download_error: 下载失败
+      extension_allowlist_error: 不允许上传%{extension}文件，允许的类型：%{allowed_types}
+      extension_denylist_error: 不允许上传%{extension}文件，禁止的类型：%{prohibited_types}
+      content_type_allowlist_error: 不允许上传%{content_type}文件，允许的类型：%{allowed_types}
+      content_type_denylist_error: 不允许上传%{content_type}文件
+      mini_magick_processing_error: 图片处理失败，请确认是否为图片文件
+      rmagick_processing_error: 图片处理失败，请确认是否为图片文件
+      vips_processing_error: 图片处理失败，请确认是否为图片文件
+      min_size_error: 文件大小必须大于%{min_size}
+      max_size_error: 文件大小必须小于%{max_size}
+  activerecord:
+    errors:
+      models:
+        contact:
+          attributes:
+            name:
+              blank: 请输入姓名。
+            phone:
+              blank: 请输入联系电话。
+            email:
+              invalid: 电子邮箱格式不正确。
+            contact_category:
+              required: 请选择分类。
+    models:
+      faq: FAQ
+      faq_category: FAQ分类
+      blog_category: 博客分类
+      gallery_category: 相册分类
+      contact_category: 咨询分类
+      portfolio: 作品集
+      question: 问题
+      resource: 资源
+    attributes:
+      user:
+        description: 自我介绍
+        enable: 显示
+        user_picture: 头像
+      user/user_picture:
+        picture: 头像
+      user_picture:
+        picture: 头像
+      blog:
+        user: 作者
+        blog_category: 分类
+      blog/blog_picture:
+        picture: 照片
+      blog_category:
+        enable: 显示
+        blogs_count: 文章数
+        updated_at: 修改日期
+        created_at: 创建日期
+      gallery:
+        gallery_category: 分类
+      contact:
+        contact_category: 分类
+        title: 标题
+        content: 内容

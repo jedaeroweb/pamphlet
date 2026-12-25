@@ -16,7 +16,7 @@
   <div>
     <%= form.label :photo, class: 'form-label' %>
     <% if gallery.photo? %><%= image_tag gallery.photo.small_thumb.url, alt: '', class: 'board-form-thumb' %><% end %>
-    <%= form.file_field :photo, class: 'form-control', accept: 'image/jpeg,image/png,image/gif', required: !gallery.photo? %>
+    <%= form.file_field :photo, class: 'form-control', accept: 'image/jpeg,image/png,image/gif,image/webp', required: !gallery.photo? %>
     <%= form.hidden_field :photo_cache %>
   </div>
   <div>

@@ -17,7 +17,7 @@
     <div>
       <%= p.label :picture, class: 'form-label' %>
       <% if p.object.persisted? %><%= image_tag p.object.picture.small_thumb.url, alt: '', class: 'board-form-thumb' %><% end %>
-      <%= p.file_field :picture, class: 'form-control', accept: 'image/jpeg,image/png,image/gif' %>
+      <%= p.file_field :picture, class: 'form-control', accept: 'image/jpeg,image/png,image/gif,image/webp' %>
     </div>
   <% end %>
   <div>
