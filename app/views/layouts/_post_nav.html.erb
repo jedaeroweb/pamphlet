@@ -1,6 +1,6 @@
 <%# 상세 하단: 이전글/다음글 + 목록 (locals: prev_post, next_post, list_path, edit_path, delete_path) %>
 <% if prev_post || next_post %>
-<nav class="post-nav" aria-label="이전글 / 다음글">
+<nav class="post-nav" aria-label="<%= t('layout.post_nav') %>">
   <% if next_post %>
     <%= link_to next_post, class: 'post-nav-item' do %>
       <span class="post-nav-label"><span class="material-icons">expand_less</span><%= t('views.pagination.next') %></span>

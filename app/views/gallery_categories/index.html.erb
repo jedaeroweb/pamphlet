@@ -55,7 +55,7 @@
 	<div id="sl_bottom_menu">
 		<% if user_signed_in? %>
 		<% if current_user.admin? %>
-		<%= link_to 'FAQ 분류 생성',new_faq_category_path %> &nbsp; | &nbsp; <%= link_to 'FAQ 생성',new_faq_path(:faq_category_id=>@categoryId) %>
+		<%= link_to t(:new_faq_category),new_faq_category_path %> &nbsp; | &nbsp; <%= link_to t(:new_faq),new_faq_path(:faq_category_id=>@categoryId) %>
 		<% end %>
 		<% end %>
 	</div>

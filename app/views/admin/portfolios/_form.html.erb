@@ -1,7 +1,7 @@
 <%= form_for [:admin,@admin_portfolio],:html => {:multipart => true} do |f| %>
   <% if @admin_portfolio.errors.any? %>
     <div id="error_explanation">
-      <h2><%= pluralize(@admin_portfolio.errors.count, "error") %> 애러가 있어 입력되지 못했습니다.</h2>
+      <h2><%= t('errors.template.header', count: @admin_portfolio.errors.count, model: @admin_portfolio.class.model_name.human) %></h2>
       <ul>
       <% @admin_portfolio.errors.full_messages.each do |msg| %>
         <li><%= msg %></li>

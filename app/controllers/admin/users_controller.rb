@@ -1,5 +1,7 @@
 class Admin::UsersController < Admin::AdminController
   before_action :set_user, only: [:show, :edit, :update, :destroy]
+  # 체험용 회원 계정이 바뀌거나 지워지면 데모 로그인이 안 된다
+  before_action -> { protect_demo_account(@user) }, only: [:update, :destroy]
 
   # GET /Users
   # GET /Users.json

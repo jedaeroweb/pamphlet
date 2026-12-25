@@ -8,10 +8,10 @@
 		</colgroup>
 		<thead>
 			<tr>
-				<th><p class="sl_name">이름</p></th>
-				<th><p class="sl_title">제목</p></th>
-				<th class="sl_right"><p class="sl_count">조회</p></th>
-				<th class="sl_right"><p class="sl_registered_date">등록일</p></th>
+				<th><p class="sl_name"><%= t('activerecord.attributes.user.nickname') %></p></th>
+				<th><p class="sl_title"><%= t(:label_title) %></p></th>
+				<th class="sl_right"><p class="sl_count"><%= t(:label_count) %></p></th>
+				<th class="sl_right"><p class="sl_registered_date"><%= t(:label_joined_at) %></p></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -32,14 +32,14 @@
 			<% end %>			
 			<% else %>
 			<tr>
-				<td colspan="4"><p>글이 없습니다.</p></td>
+				<td colspan="4"><p><%= t(:no_data) %></p></td>
 			</tr>
 			<% end %>
 </table>
 		<div id="sl_bottom_menu">
 	<% if user_signed_in? %>
 	<% if current_user.admin? %>			
-<%= link_to '글쓰기', new_admin_intro_path %>
+<%= link_to t(:write_post), new_admin_intro_path %>
 	<% end %>
 	<% end %>
 </div>

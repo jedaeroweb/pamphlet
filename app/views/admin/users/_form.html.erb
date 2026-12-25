@@ -12,6 +12,6 @@
   <div>
     <%= form.label :email, t(:email), class: 'form-label' %>
     <%= form.email_field :email, value: (user.email unless user.dummy_email?), class: 'form-control', maxlength: 100, aria: { describedby: 'user_email_help' } %>
-    <div id="user_email_help" class="form-text">고객이 알려주지 않았으면 비워두세요.</div>
+    <div id="user_email_help" class="form-text"><%= t('user_form.customer_email_help') %></div>
   </div>
 <% end %>

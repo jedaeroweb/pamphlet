@@ -1,15 +1,8 @@
 class HistoriesController < ApplicationController
+  before_action :set_page_name
   before_action :require_admin_user!, except: [:index, :show]
   before_action :set_history, only: [:show, :edit, :update, :destroy]
   before_action -> { ensure_visible!(@history) }, only: [:show]
-
-  def initialize(*params)
-    super(*params)
-
-    @application_name=t(:application_name)
-    @controller_name= t(:history, scope: [:activerecord, :models])
-    @title=@controller_name
-  end
 
   # GET /histories
   # GET /histories.json
@@ -110,6 +103,13 @@ class HistoriesController < ApplicationController
   end
   
   private
+
+  def set_page_name
+    @application_name=t(:application_name)
+    @controller_name= t(:history, scope: [:activerecord, :models])
+    @title=@controller_name
+  end
+
   # Use callbacks to share common setup or constraints between actions.
   def set_history
     @history = History.find(params[:id])

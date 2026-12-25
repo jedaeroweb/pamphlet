@@ -26,7 +26,7 @@
     <%= form.rich_text_area :content, style: 'min-height:20em' %>
   </div>
   <div class="board-form-actions">
-    <%= link_to (blog.persisted? ? blog_path(blog) : blogs_path), class: 'btn btn-outline-secondary' do %><%= t(:cancel, default: '취소') %><% end %>
+    <%= link_to (blog.persisted? ? blog_path(blog) : blogs_path), class: 'btn btn-outline-secondary' do %><%= t(:cancel) %><% end %>
     <%= form.submit class: 'btn btn-primary' %>
   </div>
 <% end %>

@@ -1,16 +1,38 @@
 ja:
   authentication:
-    unauthenticated: 계속하려면 로그인하거나 회원가입 해야 합니다.
-    already_authenticated: 이미 로그인되어 있습니다.
-    signed_in: 성공적으로 로그인이 되었습니다.
-    signed_out: 정상적으로 로그아웃 되었습니다.
-    signed_up: 안녕하세요! 성공적으로 로그인되었습니다.
-    account_updated: 당신의 계정을 성공적으로 업데이트 하였습니다.
-    account_destroyed: 잘가세요! 계정이 성공적으로 제거 되었습니다. 다시 볼 수 있기를 바랍니다.
-    password_updated: 비밀번호를 변경했습니다. 로그인 되었습니다.
-    password_no_token: 페스워드 리셋 이메일을 거치지않고 이 페이지에 접근 할 수 없습니다. 페스워드 리셋 이메일에서 오셨다면, 주소가 온전한지 확인해 주세요.
-    password_sent: 정상적으로 등록된 이메일 주소인 경우, 몇 분 안에 비밀번호 복구 링크주소를 이메일로 받으시게 됩니다.
-    mail_subject: 비밀번호 재설정하는 방법
+    unauthenticated: "続行するにはログインまたは会員登録が必要です。"
+    already_authenticated: "すでにログインしています。"
+    signed_in: "ログインしました。"
+    signed_out: "ログアウトしました。"
+    already_signed_out: "ログアウトしました。"
+    signed_up: "ようこそ！ログインしました。"
+    account_updated: "アカウントを更新しました。"
+    account_destroyed: "ご利用ありがとうございました。アカウントを削除しました。またのご利用をお待ちしております。"
+    password_updated: "パスワードを変更し、ログインしました。"
+    password_no_token: "このページにはパスワード再設定メールからのみアクセスできます。メールから来た場合は、URLが完全か確認してください。"
+    password_sent: "登録済みのメールアドレスの場合、数分以内にパスワード再設定用のリンクが届きます。"
+    password_forgot: "パスワードをお忘れですか？"
+    password_change: "パスワードを変更"
+    password_new: "新しいパスワード"
+    password_confirm: "新しいパスワード（確認）"
+    password_request: "パスワード再設定の案内を送る"
+    mail_subject: "パスワード再設定のご案内"
+    mail_instruction: "パスワード変更用リンクのリクエストがありました。以下のリンクからパスワードを変更できます。"
+    mail_action: "パスワードを変更"
+    mail_ignore: "リクエストしていない場合は、このメールを無視してください。"
+  activerecord:
+    attributes:
+      user:
+        email: "メールアドレス"
+        password: "パスワード"
+        password_confirmation: "パスワード（確認）"
+        current_password: "現在のパスワード"
+        remember_me: "ログイン情報を記憶する"
+        created_at: "作成日"
+        updated_at: "更新日"
+    models:
+      admin: "管理者"
   errors:
     messages:
-      not_saved: "%{count}개의 오류로 %{resource}가 저장되는 것이 금지 되었습니다."
+      not_saved: "%{count}件のエラーのため、%{resource}を保存できませんでした。"
+      password_too_long: "が長すぎます（英数字72文字、日本語24文字以下）"

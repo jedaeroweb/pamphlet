@@ -4,7 +4,7 @@
       <span class="tile-icon"><span class="material-icons">campaign</span></span>
       <h3 class="tile-title">
         <%= notice.title %>
-        <% if notice.created_at > 7.days.ago %><span class="badge-new">N</span><% end %>
+        <% if notice.created_at > 7.days.ago %><span class="badge-new"><%= t(:badge_new) %></span><% end %>
       </h3>
       <% excerpt = notice.content.to_plain_text.squish %>
       <% if excerpt.present? %><p class="tile-desc"><%= excerpt.truncate(90) %></p><% end %>

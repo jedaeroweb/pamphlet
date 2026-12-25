@@ -1,3 +1,36 @@
-<p>
-  등록해 주셔서 감사합니다. 
-</p>
+<% breadcrumb :contacts %>
+<%# 주소의 번호만 바꾸면 누구나 열 수 있는 화면이므로 이름·연락처·문의 내용은 표시하지 않음 %>
+<section id="sl_contact_show" class="contact-card contact-complete">
+	<div class="contact-complete-head">
+		<span class="contact-complete-icon"><span class="material-icons" aria-hidden="true">check</span></span>
+		<h2><%= t('contact_complete.title') %></h2>
+		<p><%= t('contact_complete.description_html') %></p>
+	</div>
+
+	<div class="contact-card-body">
+		<dl class="contact-receipt">
+			<div>
+				<dt><%= t('contact_complete.number') %></dt>
+				<dd><%= @contact.id %></dd>
+			</div>
+			<div>
+				<dt><%= t('activerecord.attributes.contact.contact_category_id') %></dt>
+				<dd><%= @contact.contact_category.title %></dd>
+			</div>
+			<div>
+				<dt><%= t('contact_complete.received_at') %></dt>
+				<dd><%= tag.time @contact.created_at.strftime('%Y.%m.%d %H:%M'), datetime: @contact.created_at.iso8601 %></dd>
+			</div>
+		</dl>
+
+		<div class="contact-complete-call">
+			<p><%= t('contact_complete.call_html') %></p>
+			<a class="btn btn-outline-primary" href="tel:<%= t(:tel).to_s.delete('^0-9+') %>"><span class="material-icons" aria-hidden="true">call</span><%= t(:tel) %></a>
+		</div>
+	</div>
+
+	<div class="contact-card-footer contact-complete-actions">
+		<%= link_to t('contact_complete.directions'), locations_path, class: 'btn btn-lg btn-outline-secondary' %>
+		<%= link_to t(:link_home), root_path, class: 'btn btn-lg btn-primary' %>
+	</div>
+</section>

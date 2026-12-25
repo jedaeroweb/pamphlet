@@ -3,7 +3,7 @@
 <div class="user-danger">
 	<div>
 		<h4><%= t(:delete_user) %></h4>
-		<p>탈퇴하면 작성한 모든 내용이 함께 삭제되며 되돌릴 수 없습니다.</p>
+		<p><%= t('user_form.leave_help') %></p>
 	</div>
 	<%= button_to t(:delete_user), user_registration_path, method: :delete,
 	              class: 'btn btn-outline-danger', form: { data: { turbo_confirm: t(:delete_user_cascade_confirm) } } %>

@@ -8,9 +8,9 @@
 		</colgroup>
 		<thead>
 			<tr>
-				<th><p class="sl_title">사진</p></th>			
-				<th><p class="sl_name">제목</p></th>
-				<th colspan="2" class="sl_right"><p class="sl_registered_date">관리</p></th>
+				<th><p class="sl_title"><%= t(:image) %></p></th>			
+				<th><p class="sl_name"><%= t(:label_title) %></p></th>
+				<th colspan="2" class="sl_right"><p class="sl_registered_date"><%= t(:manage) %></p></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -21,7 +21,7 @@
 				<td><p class="sl_name"><%=resource.title %></p></td>
 				<td class="sl_right">
 					<p class="sl_registered_date">
-					<%=link_to '수정',edit_admin_resource_path(resource) %>
+					<%=link_to t(:link_edit),edit_admin_resource_path(resource) %>
 					</p>
 				</td>
 				<td>
@@ -33,9 +33,9 @@
 						<% end %>
     					<div class="action">
 							<% if(resource.enable) %>
-							<input type="submit" value="비활성하기" />
+							<input type="submit" value="<%= t(:deactivate) %>" />
 							<% else %>
-							<input type="submit" value="활성하기" />
+							<input type="submit" value="<%= t(:activate) %>" />
 							<% end %>
 						</div>
 					</form>
@@ -44,7 +44,7 @@
 			<% end %>			
 			<% else %>
 			<tr>
-				<td colspan="4"><p>글이 없습니다.</p></td>
+				<td colspan="4"><p><%= t(:no_data) %></p></td>
 			</tr>
 			<% end %>
 		</tbody>

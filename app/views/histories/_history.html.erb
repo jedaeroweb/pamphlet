@@ -2,10 +2,10 @@
 <% updated = local_assigns.fetch(:updated, false) %>
 <%= turbo_frame_tag history do %>
 	<article class="history-card<%= ' is-editable' if admin_signed_in? %><%= ' is-updated' if updated %>"
-	         <% if admin_signed_in? %>data-controller="history-edit" data-action="dblclick->history-edit#edit" title="더블클릭하면 수정할 수 있습니다"<% end %>>
+	         <% if admin_signed_in? %>data-controller="history-edit" data-action="dblclick->history-edit#edit" title="<%= t('history_form.double_click') %>"<% end %>>
 		<header class="history-card-header">
 			<% if history.month.present? %>
-				<span class="history-month"><%= history.month %><%= t(:month) %></span>
+				<span class="history-month"><%= t('date.abbr_month_names')[history.month] %></span>
 			<% end %>
 			<h4 class="history-title"><%= history.title %></h4>
 		</header>

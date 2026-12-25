@@ -1,8 +1,8 @@
 <div class="modal-dialog modal-lg modal-dialog-scrollable">
   <div class="modal-content">
     <div class="modal-header">
-      <h4 class="modal-title text-left" id="myModalLabel">개인정보처리방침</h4>
-      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      <h4 class="modal-title text-left" id="myModalLabel"><%= t('privacy.title') %></h4>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
     </div>
     <div class="modal-body">
       <%= render 'privacy_content' %>

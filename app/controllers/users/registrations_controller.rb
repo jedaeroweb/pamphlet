@@ -1,14 +1,10 @@
 class Users::RegistrationsController < ApplicationController
   layout :layout
+  before_action :set_page_name
   before_action :require_no_authentication, only: [:new, :create]
   before_action :authenticate_user!, only: [:edit, :update, :destroy]
   before_action :protect_demo_account, only: [:update, :destroy]
   before_action :set_user, only: [:edit, :update]
-
-  def initialize(*params)
-    super(*params)
-    @controller_name=t('activerecord.models.user')
-  end
 
   # GET /users/new
   def new
@@ -20,7 +16,7 @@ class Users::RegistrationsController < ApplicationController
     @user = User.new(sign_up_params)
 
     if Rails.env.production? && !verify_turnstile
-      @user.errors.add(:base, '로봇 차단됨')
+      @user.errors.add(:base, t(:robot_blocked))
       render :new
     elsif @user.save
       # 로그인이 필요한 화면에서 넘어와 가입했으면 그 화면으로 돌려보낸다
@@ -63,9 +59,13 @@ class Users::RegistrationsController < ApplicationController
 
   private
 
+  def set_page_name
+    @controller_name=t('activerecord.models.user')
+  end
+
   # 저장에 실패했을 때 헤더의 이름까지 입력값으로 바뀌지 않도록 current_user 와 따로 불러온다
   def set_user
-    @controller_name = '회원정보 수정'
+    @controller_name = t('user_form.edit_title')
     @user = User.find(current_user.id)
   end
 

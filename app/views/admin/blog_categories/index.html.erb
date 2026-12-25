@@ -47,7 +47,7 @@
             <% if blog_category.blogs_count.zero? %>
               <%= t(:none) %>
             <% else %>
-              <%= link_to blog_category.blogs_count.to_s + '개', admin_blogs_path(:blog_category_id => blog_category) %>
+              <%= link_to t(:n_items, count: blog_category.blogs_count), admin_blogs_path(:blog_category_id => blog_category) %>
             <% end %>
           </td>
           <td class="text-right"><%= I18n.l blog_category.created_at.to_date, :format => :long %></td>

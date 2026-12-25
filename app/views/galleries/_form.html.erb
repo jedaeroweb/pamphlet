@@ -25,7 +25,7 @@
     <%= f.text_field :location, class: 'form-control' %>
   </div>
   <div class="board-form-actions">
-    <%= link_to (@gallery.persisted? ? gallery_path(@gallery) : galleries_path(gallery_category_id: @gallery_category_id)), class: 'btn btn-outline-secondary' do %><%= t(:cancel, default: '취소') %><% end %>
+    <%= link_to (@gallery.persisted? ? gallery_path(@gallery) : galleries_path(gallery_category_id: @gallery_category_id)), class: 'btn btn-outline-secondary' do %><%= t(:cancel) %><% end %>
     <%= f.submit class: 'btn btn-primary' %>
   </div>
 <% end %>

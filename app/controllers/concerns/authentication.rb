@@ -48,6 +48,7 @@ module Authentication
   def start_new_session_for(user, remember: false)
     # 세션 고정 공격 방지
     reset_session
+    session[:locale] = I18n.locale.to_s if I18n.locale != I18n.default_locale
     Current.session = user.sessions.create!(ip_address: request.remote_ip, user_agent: request.user_agent)
     cookie = { value: Current.session.id, httponly: true, same_site: :lax }
     cookie[:expires] = REMEMBER_FOR.from_now if remember

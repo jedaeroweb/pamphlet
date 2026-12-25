@@ -1,17 +1,10 @@
 import { Controller } from "@hotwired/stimulus"
-import { Modal } from "bootstrap"
 import { Fancybox } from "@fancyapps/ui"
 
 export default class extends Controller {
-    static targets = ["modal", "galleryImage", "blogImage"]  // 타겟 정의 추가
+    static targets = ["galleryImage", "blogImage"]  // 타겟 정의 추가
 
     connect() {
-        // 페이지 로드 시 세션 스토리지 체크
-        if (!sessionStorage.getItem('modalShown')) {
-            this.showModal()
-            sessionStorage.setItem('modalShown', 'true')
-        }
-
         // 각 이미지 그룹 독립적으로 처리
         this.loadGalleryImages()
         this.loadBlogImages()
@@ -52,16 +45,6 @@ export default class extends Controller {
                 }
             })
         }
-    }
-
-    showModal() {
-        fetch('/home/demo')
-            .then(response => response.text())
-            .then(html => {
-                this.modalTarget.innerHTML = html
-                const myModal = new Modal(this.modalTarget)
-                myModal.show()
-            })
     }
 }
 

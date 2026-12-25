@@ -12,7 +12,7 @@
 				<% end %>
 			</div>
 			<div>
-				<h3><%= resource.nickname_was %>님</h3>
+				<h3><%= t(:user_name, name: resource.nickname_was) %></h3>
 				<p><%= resource.email_was %></p>
 			</div>
 		</div>
@@ -22,7 +22,7 @@
 
 			<%# 기본 정보 %>
 			<fieldset class="user-section">
-				<div class="user-section-title"><span class="material-icons">badge</span>기본 정보</div>
+				<div class="user-section-title"><span class="material-icons">badge</span><%= t('user_form.basic_info') %></div>
 				<div class="row g-3">
 					<div class="col-12 col-md-6">
 						<%= f.label :nickname, class: 'form-label' %>
@@ -37,7 +37,7 @@
 						<%= f.email_field :email, class: 'form-control form-control-lg', required: true, autocomplete: 'email' %>
 					</div>
 					<div class="col-12">
-						<%= f.label :description, class: 'form-label' do %>소개 <span class="optional">선택</span><% end %>
+						<%= f.label :description, class: 'form-label' do %><%= User.human_attribute_name(:description) %> <span class="optional"><%= t(:optional) %></span><% end %>
 						<%= f.text_field :description, class: 'form-control form-control-lg', maxlength: 150 %>
 					</div>
 				</div>
@@ -45,14 +45,14 @@
 
 			<%# 프로필 사진 %>
 			<fieldset class="user-section">
-				<div class="user-section-title"><span class="material-icons">photo_camera</span>프로필 사진 <span class="optional">선택</span></div>
+				<div class="user-section-title"><span class="material-icons">photo_camera</span><%= t('user_form.picture') %> <span class="optional"><%= t(:optional) %></span></div>
 				<%= f.fields_for :user_picture, picture do |pf| %>
 					<%= pf.file_field :picture, class: 'form-control', accept: 'image/jpeg,image/png,image/gif' %>
-					<div class="form-text">jpg, png, gif · 5MB 이하</div>
+					<div class="form-text"><%= t('user_form.picture_help') %></div>
 					<% if picture.persisted? %>
 						<div class="form-check mt-2">
 							<%= pf.check_box :_destroy, class: 'form-check-input' %>
-							<%= pf.label :_destroy, '현재 사진 삭제', class: 'form-check-label' %>
+							<%= pf.label :_destroy, t('user_form.delete_picture'), class: 'form-check-label' %>
 						</div>
 					<% end %>
 				<% end %>
@@ -60,16 +60,16 @@
 
 			<%# 비밀번호 변경 %>
 			<fieldset class="user-section">
-				<div class="user-section-title"><span class="material-icons">lock</span>비밀번호 변경 <span class="optional">선택</span></div>
-				<p class="user-section-help">변경하지 않으려면 비워두세요.</p>
+				<div class="user-section-title"><span class="material-icons">lock</span><%= t('user_form.change_password') %> <span class="optional"><%= t(:optional) %></span></div>
+				<p class="user-section-help"><%= t('user_form.change_password_help') %></p>
 				<div class="row g-3">
 					<div class="col-12 col-md-6">
-						<%= f.label :password, '새 비밀번호', class: 'form-label' %>
+						<%= f.label :password, t('authentication.password_new'), class: 'form-label' %>
 						<%= f.password_field :password, class: 'form-control form-control-lg', autocomplete: 'new-password' %>
-						<div class="form-text"><%= User::MINIMUM_PASSWORD_LENGTH %>자 이상</div>
+						<div class="form-text"><%= t('user_form.password_length', count: User::MINIMUM_PASSWORD_LENGTH) %></div>
 					</div>
 					<div class="col-12 col-md-6">
-						<%= f.label :password_confirmation, '새 비밀번호 확인', class: 'form-label' %>
+						<%= f.label :password_confirmation, t('authentication.password_confirm'), class: 'form-label' %>
 						<%= f.password_field :password_confirmation, class: 'form-control form-control-lg', autocomplete: 'new-password' %>
 					</div>
 				</div>
@@ -77,15 +77,15 @@
 
 			<%# 현재 비밀번호 확인 %>
 			<fieldset class="user-section user-confirm">
-				<%= f.label :current_password, class: 'form-label user-section-title' do %><span class="material-icons">verified_user</span>현재 비밀번호 <span class="required">필수</span><% end %>
-				<p class="user-section-help">변경 내용을 저장하려면 현재 비밀번호를 입력해주세요.</p>
+				<%= f.label :current_password, class: 'form-label user-section-title' do %><span class="material-icons">verified_user</span><%= User.human_attribute_name(:current_password) %> <span class="required"><%= t(:required) %></span><% end %>
+				<p class="user-section-help"><%= t('user_form.current_password_help') %></p>
 				<%= f.password_field :current_password, class: 'form-control form-control-lg', required: true, autocomplete: 'current-password' %>
 			</fieldset>
 		</div>
 
 		<div class="user-card-footer">
 			<%= link_to t(:link_back), back_path, class: 'btn btn-outline-secondary btn-lg' %>
-			<%= f.submit '저장하기', class: 'btn btn-primary btn-lg' %>
+			<%= f.submit t('user_form.save'), class: 'btn btn-primary btn-lg' %>
 		</div>
 	</div>
 <% end %>

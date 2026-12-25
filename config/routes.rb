@@ -1,7 +1,6 @@
 Rails.application.routes.draw do
   # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html
   root 'home#index'
-  get 'home/demo', to: 'home#demo'
   get '/privacy', to: 'home#privacy'
   get 'feed',:to=>'home#feed'
   get 'sitemap.xml', to: 'sitemap#index', defaults: { format: 'xml' }, as: :sitemap

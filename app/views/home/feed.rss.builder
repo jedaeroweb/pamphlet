@@ -1,9 +1,9 @@
 xml.instruct! :xml, version: '1.0'
 xml.rss version: '2.0', 'xmlns:atom': 'http://www.w3.org/2005/Atom', 'xmlns:dc': 'http://purl.org/dc/elements/1.1/' do
   xml.channel do
-    xml.title t(:application_name)
+    xml.title seo_site_name
     xml.link root_url
-    xml.description @meta_description
+    xml.description demo? ? t('demo.seo.description') : @meta_description
     xml.language I18n.locale.to_s
     xml.tag! 'atom:link', href: feed_url(format: :rss), rel: 'self', type: 'application/rss+xml'
 

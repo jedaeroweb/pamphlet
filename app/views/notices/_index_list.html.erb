@@ -3,7 +3,7 @@
     <table class="table board-table">
       <thead>
       <tr>
-        <th class="col-no d-none d-sm-table-cell">No</th>
+        <th class="col-no d-none d-sm-table-cell"><%= t(:label_no) %></th>
         <th><%= t(:title, scope: [:activerecord, :attributes, :notice]) %></th>
         <th class="d-none d-md-table-cell"><%= t(:user_id, scope: [:activerecord, :attributes, :notice]) %></th>
         <th class="text-end d-none d-md-table-cell"><%= t(:label_count) %></th>
@@ -17,7 +17,7 @@
             <td class="col-no d-none d-sm-table-cell"><%= @notice_count - (@notices.offset_value + index) %></td>
             <td class="col-title">
               <%= link_to notice.title, notice, class: 'list-title' %>
-              <% if notice.created_at > 7.days.ago %><span class="badge-new">N</span><% end %>
+              <% if notice.created_at > 7.days.ago %><span class="badge-new"><%= t(:badge_new) %></span><% end %>
             </td>
             <td class="col-user d-none d-md-table-cell"><%= display_user_photo(notice.user) %><span><%= notice.user.nickname.truncate_bytes(16) %></span></td>
             <td class="text-end col-num d-none d-md-table-cell"><%= notice.impressionist_count(:filter => :ip_address) %></td>

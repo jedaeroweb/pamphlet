@@ -1,18 +1,20 @@
 <% breadcrumb :locations %>
 <%
+  # 지도 검색은 번역한 주소로는 찾지 못할 수 있어 한국어 주소(query)를 쓴다
   places = [
-    { icon: 'storefront', label: '모델하우스', address: '경기도 수원시 영통구 매영로 345번길 40' },
-    { icon: 'apartment',  label: '현장',       address: '경기도 수원시 영통구 반달로 95' }
+    { icon: 'storefront', label: t('location_page.model_house'), address: t('location_page.model_house_address'), query: t('location_page.model_house_address', locale: :ko) },
+    { icon: 'apartment',  label: t('location_page.site'), address: t('location_page.site_address'), query: t('location_page.site_address', locale: :ko) }
   ]
 %>
-<% content_for :json_ld, json_ld_script(json_ld_for_places(places)) %>
+<%# 데모의 주소는 예시이므로 실제 장소로 검색엔진에 알리지 않는다 %>
+<% content_for :json_ld, json_ld_script(json_ld_for_places(places)) unless demo? %>
 <section id="sl_location_index" class="location-index">
 	<h2 class="visually-hidden"><%= t(:location, scope: [:activerecord, :models]) %></h2>
 
 	<article class="location-map-card">
 		<%# 구글 지도 embed (API 키 불필요) — 대표 위치(모델하우스) 주소로 표시 %>
-		<iframe src="https://www.google.com/maps?q=<%= ERB::Util.url_encode(places.first[:address]) %>&hl=ko&z=16&output=embed"
-		        title="<%= places.first[:label] %> 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+		<iframe src="https://www.google.com/maps?q=<%= ERB::Util.url_encode(places.first[:query]) %>&hl=<%= I18n.locale %>&z=16&output=embed"
+		        title="<%= t('location_page.map_title', place: places.first[:label]) %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 	</article>
 
 	<div class="location-places">
@@ -23,8 +25,8 @@
 					<h3><%= place[:label] %></h3>
 					<address><%= place[:address] %></address>
 					<div class="location-links">
-						<%= link_to "https://map.naver.com/p/search/#{ERB::Util.url_encode(place[:address])}", target: '_blank', rel: 'noopener' do %><span class="material-icons">map</span>네이버 지도<% end %>
-						<%= link_to "https://map.kakao.com/link/search/#{ERB::Util.url_encode(place[:address])}", target: '_blank', rel: 'noopener' do %><span class="material-icons">near_me</span>카카오맵<% end %>
+						<%= link_to "https://map.naver.com/p/search/#{ERB::Util.url_encode(place[:query])}", target: '_blank', rel: 'noopener' do %><span class="material-icons">map</span><%= t('location_page.naver_map') %><% end %>
+						<%= link_to "https://map.kakao.com/link/search/#{ERB::Util.url_encode(place[:query])}", target: '_blank', rel: 'noopener' do %><span class="material-icons">near_me</span><%= t('location_page.kakao_map') %><% end %>
 					</div>
 				</div>
 			</article>
@@ -34,7 +36,7 @@
 	<article class="location-contact">
 		<div class="location-contact-text">
 			<span class="material-icons">support_agent</span>
-			<p>방문이 어렵거나 현장에 도착하셨을 때<br /><strong>6팀 <%= t(:name) %> 과장</strong>에게 연락주시면 친절히 안내해 드립니다.</p>
+			<p><%= t('location_page.help_html', name: t(:name)) %></p>
 		</div>
 		<a class="btn btn-primary location-call" href="tel:<%= t(:tel).to_s.delete('^0-9+') %>"><span class="material-icons">call</span><%= t(:tel) %></a>
 	</article>

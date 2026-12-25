@@ -27,7 +27,7 @@ module ApplicationHelper
   end
 
   def link_to_home
-    link_to('홈', root_path, :title => '홈으로')
+    link_to(t(:home), root_path, :title => t(:link_home))
   end
 
   def sl_get_thumb(url, type = 'origin')
@@ -79,7 +79,7 @@ module ApplicationHelper
   # 이메일을 입력하지 않은 고객에게 자동으로 만들어 준 주소는 보여주지 않는다 (User.dummy_email)
   def customer_email_link(user)
     if user.dummy_email?
-      tag.span('입력 안 함', class: 'contact-detail-empty')
+      tag.span(t(:email_not_entered), class: 'contact-detail-empty')
     else
       mail_to user.email
     end

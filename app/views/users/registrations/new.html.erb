@@ -15,7 +15,7 @@
 
 			<%# 기본 정보 %>
 			<fieldset class="user-section">
-				<div class="user-section-title"><span class="material-icons">badge</span>기본 정보</div>
+				<div class="user-section-title"><span class="material-icons">badge</span><%= t('user_form.basic_info') %></div>
 				<div class="row g-3">
 					<div class="col-12 col-md-6">
 						<%= f.label :nickname, class: 'form-label' %>
@@ -34,12 +34,12 @@
 
 			<%# 비밀번호 %>
 			<fieldset class="user-section">
-				<div class="user-section-title"><span class="material-icons">lock</span>비밀번호</div>
+				<div class="user-section-title"><span class="material-icons">lock</span><%= t('user_form.password') %></div>
 				<div class="row g-3">
 					<div class="col-12 col-md-6">
 						<%= f.label :password, class: 'form-label' %>
 						<%= f.password_field :password, class: 'form-control form-control-lg', required: true, autocomplete: 'new-password' %>
-						<div class="form-text"><%= User::MINIMUM_PASSWORD_LENGTH %>자 이상</div>
+						<div class="form-text"><%= t('user_form.password_length', count: User::MINIMUM_PASSWORD_LENGTH) %></div>
 					</div>
 					<div class="col-12 col-md-6">
 						<%= f.label :password_confirmation, class: 'form-label' %>
@@ -50,10 +50,10 @@
 
 			<%# 프로필 사진 %>
 			<fieldset class="user-section">
-				<div class="user-section-title"><span class="material-icons">photo_camera</span>프로필 사진 <span class="optional">선택</span></div>
+				<div class="user-section-title"><span class="material-icons">photo_camera</span><%= t('user_form.picture') %> <span class="optional"><%= t(:optional) %></span></div>
 				<%= f.fields_for :user_picture, picture do |pf| %>
 					<%= pf.file_field :picture, class: 'form-control', accept: 'image/jpeg,image/png,image/gif' %>
-					<div class="form-text">jpg, png, gif · 5MB 이하</div>
+					<div class="form-text"><%= t('user_form.picture_help') %></div>
 				<% end %>
 			</fieldset>
 

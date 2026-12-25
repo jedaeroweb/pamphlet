@@ -11,7 +11,7 @@ class Admins::RegistrationsController < ApplicationController
   # PATCH/PUT /admins
   def update
     if @user.update_with_password(user_params)
-      redirect_to edit_admin_registration_path, notice: '관리자 정보가 수정되었습니다.', status: :see_other
+      redirect_to edit_admin_registration_path, notice: t(:admin_profile_updated), status: :see_other
     else
       render :edit, status: :unprocessable_content
     end

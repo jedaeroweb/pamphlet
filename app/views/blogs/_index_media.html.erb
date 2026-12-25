@@ -11,7 +11,7 @@
     <div class="tile-body">
       <h3 class="tile-title">
         <%= blog.title %>
-        <% if blog.created_at > 7.days.ago %><span class="badge-new">N</span><% end %>
+        <% if blog.created_at > 7.days.ago %><span class="badge-new"><%= t(:badge_new) %></span><% end %>
       </h3>
       <% if blog.description.present? %><p class="tile-desc"><%= blog.description %></p><% end %>
       <div class="tile-meta">

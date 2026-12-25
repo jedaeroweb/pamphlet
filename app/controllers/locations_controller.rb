@@ -1,10 +1,5 @@
 class LocationsController < ApplicationController
-  def initialize(*params)
-    super(*params)
-
-    @controller_name = t(:location, scope: [:activerecord, :models])
-    @title = @controller_name
-  end
+  before_action :set_page_name
 
   # GET /intro
   # GET /intro.json  
@@ -14,5 +9,12 @@ class LocationsController < ApplicationController
       format.html # index.html.erb
       format.json { render :json => @user }
     end
+  end
+
+  private
+
+  def set_page_name
+    @controller_name = t(:location, scope: [:activerecord, :models])
+    @title = @controller_name
   end
 end

@@ -1,7 +1,7 @@
 <%= form_for @history do |f| %>
 	<% if @history.errors.any? %>
 	<div id="error_explanation">
-		<h2><%= pluralize(@history.errors.count, "error") %> prohibited this history from being saved:</h2>
+		<h2><%= t('errors.template.header', count: @history.errors.count, model: @history.class.model_name.human) %></h2>
 		<ul>
 			<% @history.errors.full_messages.each do |msg| %>
 			<li><%= msg %></li>
@@ -15,7 +15,7 @@
 	</div>
 	<div class="form-group">
 		<%= f.label :month, class: 'form-label fs-5' %><br />
-		<%= f.select :month, options_for_select([["필요하면 선택하세요", ""]] + (1..12).map { |m| [m, m] }, f.object.month), {}, class: 'form-control form-control-lg' %>
+		<%= f.select :month, options_for_select([[t('history_form.month_prompt'), ""]] + (1..12).map { |m| [m, m] }, f.object.month), {}, class: 'form-control form-control-lg' %>
 	</div>
 	<div class="form-group">
 		<%= f.label :title, class: 'form-label fs-5' %><br />

@@ -1,17 +1,11 @@
 class BlogsController < ApplicationController
+  before_action :set_page_name
   impressionist :actions => [:show]
   prepend_before_action :ensure_session_for_impressionist, only: [:show]
   before_action :require_admin_user!, except: [:index, :show]
   before_action :set_blog, only: [:show, :edit, :update, :destroy ]
   before_action -> { ensure_visible!(@blog) }, only: [:show]
 
-  def initialize(*params)
-    super(*params)
-
-    @application_name=t(:application_name)
-    @controller_name= t(:blog, scope: [:activerecord, :models])
-    @title=@controller_name
-  end
   # GET /blogs
   # GET /blogs.json
   def index
@@ -52,7 +46,6 @@ class BlogsController < ApplicationController
 
     @blog_count = Blog.where(condition).count
     @blogs = Blog.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
-
 
     respond_to do |format|
       format.html # _slide.html.erb
@@ -134,6 +127,13 @@ class BlogsController < ApplicationController
   end
 
   private
+
+  def set_page_name
+    @application_name=t(:application_name)
+    @controller_name= t(:blog, scope: [:activerecord, :models])
+    @title=@controller_name
+  end
+
   # Use callbacks to share common setup or constraints between actions.
   def set_blog
     @blog = Blog.find(params[:id])

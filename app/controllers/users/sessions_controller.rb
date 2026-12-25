@@ -2,7 +2,7 @@ class Users::SessionsController < ApplicationController
   layout 'login'
   before_action :require_no_authentication, only: [:new, :create]
   rate_limit to: 10, within: 3.minutes, only: :create,
-             with: -> { redirect_to login_path, alert: '로그인 시도가 너무 많습니다. 잠시 후 다시 시도해주세요.' }
+             with: -> { redirect_to login_path, alert: t(:login_rate_limited) }
 
   def new
     @user = User.new
@@ -16,7 +16,7 @@ class Users::SessionsController < ApplicationController
       start_new_session_for(user, remember: login[:remember_me] == '1')
       redirect_to after_sign_in_path, notice: t('authentication.signed_in')
     else
-      redirect_to login_path, alert: '로그인 실패했습니다. 다시 시도해주세요.'
+      redirect_to login_path, alert: t(:login_failed)
     end
   end
 

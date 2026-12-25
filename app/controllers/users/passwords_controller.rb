@@ -3,7 +3,7 @@ class Users::PasswordsController < ApplicationController
   before_action :require_no_authentication
   before_action :set_user_by_token, only: [:edit, :update]
   rate_limit to: 10, within: 3.minutes, only: :create,
-             with: -> { redirect_to login_path, alert: '요청이 너무 많습니다. 잠시 후 다시 시도해주세요.' }
+             with: -> { redirect_to login_path, alert: t(:request_rate_limited) }
   helper_method :reset_path
 
   def new

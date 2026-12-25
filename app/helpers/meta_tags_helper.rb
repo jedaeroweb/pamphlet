@@ -5,17 +5,26 @@ module MetaTagsHelper
   # 액션에서 정한 @title / @meta_description / @meta_image / @og_type 을 반영한다.
   def apply_default_meta_tags
     title       = @title.presence || t(:default_title)
+    description = @meta_description
+    keywords    = @meta_keywords
+    # 데모 사이트는 예시 분양 내용이 아니라 '무료로 이런 페이지를 만들 수 있다'는 내용으로 검색·공유되게 한다
+    if demo?
+      home        = controller_name == 'home' && action_name == 'index'
+      description = home ? t('demo.seo.description') : t('demo.seo.page_description', title: title)
+      title       = t('demo.seo.title') if home
+      keywords    = t('demo.seo.keywords')
+    end
     # 목록 2페이지부터는 제목이 1페이지와 겹치지 않게
-    title       = "#{title} (#{params[:page].to_i}페이지)" if params[:page].to_i > 1
-    description = meta_description_text(@meta_description)
+    title       = t(:page_number, title: title, page: params[:page].to_i) if params[:page].to_i > 1
+    description = meta_description_text(description)
     canonical   = canonical_url_for_current_page
     image       = absolute_url(@meta_image.presence || image_url('intro1.jpg'))
 
     set_meta_tags(
-      site: t(:application_name),
+      site: seo_site_name,
       title: title,
       description: description,
-      keywords: @meta_keywords,
+      keywords: keywords,
       separator: t(:title_separator),
       reverse: true,
       canonical: canonical,
@@ -28,7 +37,7 @@ module MetaTagsHelper
         url: canonical,
         image: image,
         type: @og_type.presence || 'website',
-        site_name: t(:application_name),
+        site_name: seo_site_name,
         locale: { 'ko' => 'ko_KR', 'en' => 'en_US', 'ja' => 'ja_JP', 'zh-CN' => 'zh_CN' }.fetch(I18n.locale.to_s, I18n.locale.to_s)
       },
       twitter: {
@@ -38,6 +47,11 @@ module MetaTagsHelper
         image: image
       }
     )
+  end
+
+  # 검색·공유에 나오는 사이트 이름
+  def seo_site_name
+    demo? ? t('demo.seo.site_name') : t(:application_name)
   end
 
   # 공유 미리보기·구조화 데이터의 이미지는 https:// 부터 시작하는 주소여야 한다.

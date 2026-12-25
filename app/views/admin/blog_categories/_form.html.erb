@@ -2,7 +2,7 @@
   <% if blog_category.errors.any? %>
     <div id="error_explanation" class="alert alert-danger">
       <a href="#" class="close" data-dismiss="alert">&times;</a>
-      <h2><%= pluralize(blog_category.errors.count, "개의 문제") %>로 진행할 수 없습니다.</h2>
+      <h2><%= t('errors.template.header', count: blog_category.errors.count, model: blog_category.class.model_name.human) %></h2>
       <ul>
         <% blog_category.errors.full_messages.each do |msg| %>
           <li>

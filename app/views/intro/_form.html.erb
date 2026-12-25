@@ -1,7 +1,7 @@
 <%= form_for @intro do |f| %>
 	<% if @intro.errors.any? %>
 	<div id="error_explanation">
-		<h2><%= pluralize(@intro.errors.count, "error") %> prohibited this notice from being saved:</h2>
+		<h2><%= t('errors.template.header', count: @intro.errors.count, model: @intro.class.model_name.human) %></h2>
 		<ul>
 			<% @intro.errors.full_messages.each do |msg| %>
 			<li><%= msg %></li>

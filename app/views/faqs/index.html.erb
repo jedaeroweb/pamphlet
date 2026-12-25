@@ -60,13 +60,13 @@
 	</article>
 	<div id="sl_index_bottom_menu">
 		<% if can? :create, FaqCategory %>
-		<%= link_to 'FAQ 분류 생성',new_faq_category_path,:rel=>"nofollow" %>
+		<%= link_to t(:new_faq_category),new_faq_category_path,:rel=>"nofollow" %>
 		<% end %> 
 		<% if can? :create, Faq %>
 		<% if can? :create, FaqCategory %>		
 				&nbsp; | &nbsp;
 		<% end %>
-		<%= link_to 'FAQ 생성',new_faq_path(:faq_category_id=>@categoryId),:rel=>"nofollow" %>		
+		<%= link_to t(:new_faq),new_faq_path(:faq_category_id=>@categoryId),:rel=>"nofollow" %>		
 		<% end %>
 		<%= paginate @faqs %>
 	</div>

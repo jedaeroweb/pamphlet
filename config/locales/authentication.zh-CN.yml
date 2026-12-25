@@ -1,16 +1,38 @@
 zh-CN:
   authentication:
-    unauthenticated: 계속하려면 로그인하거나 회원가입 해야 합니다.
-    already_authenticated: 이미 로그인되어 있습니다.
-    signed_in: 성공적으로 로그인이 되었습니다.
-    signed_out: 정상적으로 로그아웃 되었습니다.
-    signed_up: 안녕하세요! 성공적으로 로그인되었습니다.
-    account_updated: 당신의 계정을 성공적으로 업데이트 하였습니다.
-    account_destroyed: 잘가세요! 계정이 성공적으로 제거 되었습니다. 다시 볼 수 있기를 바랍니다.
-    password_updated: 비밀번호를 변경했습니다. 로그인 되었습니다.
-    password_no_token: 페스워드 리셋 이메일을 거치지않고 이 페이지에 접근 할 수 없습니다. 페스워드 리셋 이메일에서 오셨다면, 주소가 온전한지 확인해 주세요.
-    password_sent: 정상적으로 등록된 이메일 주소인 경우, 몇 분 안에 비밀번호 복구 링크주소를 이메일로 받으시게 됩니다.
-    mail_subject: 비밀번호 재설정하는 방법
+    unauthenticated: "请先登录或注册后再继续。"
+    already_authenticated: "您已登录。"
+    signed_in: "登录成功。"
+    signed_out: "已退出登录。"
+    already_signed_out: "已退出登录。"
+    signed_up: "欢迎！您已成功登录。"
+    account_updated: "您的账号已更新。"
+    account_destroyed: "再见！您的账号已删除，期待再次与您相见。"
+    password_updated: "密码已修改，您已登录。"
+    password_no_token: "只能通过密码重置邮件访问此页面。如果您来自该邮件，请确认网址是否完整。"
+    password_sent: "如果您的邮箱已注册，几分钟内将收到密码重置链接。"
+    password_forgot: "忘记密码？"
+    password_change: "修改密码"
+    password_new: "新密码"
+    password_confirm: "确认新密码"
+    password_request: "发送密码重置说明"
+    mail_subject: "密码重置说明"
+    mail_instruction: "有人申请了修改您密码的链接，您可以通过以下链接修改密码。"
+    mail_action: "修改密码"
+    mail_ignore: "如果您没有申请，请忽略此邮件。"
+  activerecord:
+    attributes:
+      user:
+        email: "电子邮箱"
+        password: "密码"
+        password_confirmation: "确认密码"
+        current_password: "当前密码"
+        remember_me: "记住登录信息"
+        created_at: "创建日期"
+        updated_at: "修改日期"
+    models:
+      admin: "管理员"
   errors:
     messages:
-      not_saved: "%{count}개의 오류로 %{resource}가 저장되는 것이 금지 되었습니다."
+      not_saved: "因%{count}个错误，%{resource}未能保存。"
+      password_too_long: "过长（字母和数字最多72个，汉字最多24个）"

@@ -49,7 +49,7 @@ class SeoTest < ActionDispatch::IntegrationTest
   end
 
   test "canonical 은 카테고리만 남기고 나머지 파라미터는 버린다" do
-    get blogs_path(blog_category_id: @category.id, list_type: "list", locale: "en")
+    get blogs_path(blog_category_id: @category.id, list_type: "list")
     assert_equal blogs_url(blog_category_id: @category.id), canonical
     get blogs_path(blog_category_id: 0)
     assert_equal blogs_url, canonical
@@ -57,6 +57,11 @@ class SeoTest < ActionDispatch::IntegrationTest
     assert_equal galleries_url, canonical
     get galleries_path(gallery_category_id: @second_album.id)
     assert_equal galleries_url(gallery_category_id: @second_album.id), canonical
+  end
+
+  test "번역된 화면의 canonical 에는 언어가 붙는다" do
+    get blogs_path(blog_category_id: @category.id, list_type: "list", locale: "en")
+    assert_equal blogs_url(blog_category_id: @category.id, locale: "en"), canonical
   end
 
   test "대표 이미지와 구조화 데이터 이미지는 절대 주소이고, 제목에 script 태그가 있어도 깨지지 않는다" do

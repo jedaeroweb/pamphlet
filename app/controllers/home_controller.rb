@@ -9,19 +9,14 @@ class HomeController < ApplicationController
     @blogs = Blog.where(condition).page(0).per(6).order('id desc')
   end
 
-  def demo
-    noindex_fragment
-    render layout: false  # 레이아웃 없이 내용만 렌더링
-  end
-
   # 푸터 링크로 열면 일반 화면, 문의 폼의 '자세히 보기'(?popup=true)로 열면 모달 조각
   def privacy
     if params[:popup].present?
       noindex_fragment
       render partial: 'privacy_modal'
     else
-      @controller_name = @title = '개인정보처리방침'
-      @meta_description = "#{t(:application_name)} 개인정보처리방침 - 수집 항목, 이용 목적, 보유 기간 안내"
+      @controller_name = @title = t('privacy.title')
+      @meta_description = t('privacy.meta_description', site: t(:application_name))
     end
   end
 

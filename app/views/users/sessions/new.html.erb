@@ -21,6 +21,7 @@
 						<div class="col-sm-offset-2 col-sm-10">
 							<%= f.check_box :remember_me, data: {
 								controller: "login",
+								login_confirm_value: t(:remember_me_confirm),
 								action: "change->login#handleRememberMe"
 							}
 							%>

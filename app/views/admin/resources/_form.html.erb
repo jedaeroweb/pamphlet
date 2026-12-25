@@ -1,7 +1,7 @@
 <%= form_for [:admin, @admin_resource],:html=>{:class=>'slboard_form'} do |f| %>
   <% if @admin_resource.errors.any? %>
   <div id="error_explanation">
-    <h2><%= pluralize(@admin_resource.errors.count, "error") %> prohibited this notice from being saved:</h2>
+    <h2><%= t('errors.template.header', count: @admin_resource.errors.count, model: @admin_resource.class.model_name.human) %></h2>
     <ul>
       <% @admin_resource.errors.full_messages.each do |msg| %>
       <li><%= msg %></li>

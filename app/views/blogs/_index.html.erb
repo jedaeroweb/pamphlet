@@ -10,7 +10,7 @@
           <li>
             <%= link_to blog do %>
               <span class="title"><%= blog.title %></span>
-              <% if blog.created_at > 7.days.ago %><span class="badge-new">N</span><% end %>
+              <% if blog.created_at > 7.days.ago %><span class="badge-new"><%= t(:badge_new) %></span><% end %>
               <time datetime="<%= blog.created_at.to_date.iso8601 %>"><%= blog.created_at.strftime('%Y.%m.%d') %></time>
             <% end %>
           </li>

@@ -13,7 +13,7 @@
     <%= form.label :enable, class: 'form-check-label' %>
   </div>
   <div class="board-form-actions">
-    <%= link_to (notice.persisted? ? notice_path(notice) : notices_path), class: 'btn btn-outline-secondary' do %><%= t(:cancel, default: '취소') %><% end %>
+    <%= link_to (notice.persisted? ? notice_path(notice) : notices_path), class: 'btn btn-outline-secondary' do %><%= t(:cancel) %><% end %>
     <%= form.submit class: 'btn btn-primary' %>
   </div>
 <% end %>

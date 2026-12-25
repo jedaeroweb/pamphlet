@@ -55,5 +55,5 @@ crumb :notice do |notice|
 end
 
 crumb :privacy do
-   link '개인정보처리방침', privacy_path
+   link t('privacy.title'), privacy_path
 end

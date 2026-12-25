@@ -12,8 +12,8 @@
 			<% @faq_categories.each do |faq_category| %>
 			<tr>
 				<td><%= faq_category.title %></td>
-				<td><%= link_to '수정', edit_faq_category_path(faq_category) %></td>
-				<td><%= link_to '삭제', faq_category, method: :delete, data: { confirm: '정말로 삭제합니까?' } %></td>
+				<td><%= link_to t(:link_edit), edit_faq_category_path(faq_category) %></td>
+				<td><%= link_to t(:link_delete), faq_category, method: :delete, data: { confirm: t(:delete_confirm) } %></td>
 			</tr>
 			<% end %>
 			<% else %>
@@ -26,7 +26,7 @@
 	<div id="sl_bottom_menu">
 		<% if user_signed_in? %>
 		<% if current_user.admin? %>
-		<%= link_to 'FAQ 분류 생성',new_faq_category_path %> &nbsp; | &nbsp; <%= link_to 'FAQ',faqs_path %>
+		<%= link_to t(:new_faq_category),new_faq_category_path %> &nbsp; | &nbsp; <%= link_to t('activerecord.models.faq'),faqs_path %>
 		<% end %>
 		<% end %>
 	<div class="flickr_pagination"><%= paginate @faq_categories %></div>	

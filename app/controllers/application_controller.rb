@@ -55,10 +55,21 @@ class ApplicationController < ActionController::Base
 
   def authenticate_admin!(_opts = {})
     return if admin_signed_in?
-    redirect_to new_admin_session_path, alert: '관리자 로그인이 필요합니다.'
+    redirect_to new_admin_session_path, alert: t(:admin_login_required)
   end
 
   protected
+
+  # 다른 before_action 과 화면보다 먼저 언어를 정하고, 요청이 끝나면 되돌린다.
+  # ?locale= 로 고른 언어는 세션에 기억한다 (선택창은 없음)
+  private def process_action(*)
+    session[:locale] = params[:locale] if site_locale?(params[:locale])
+    I18n.with_locale(site_locale?(session[:locale]) ? session[:locale] : I18n.default_locale) { super }
+  end
+
+  def site_locale?(value)
+    I18n.available_locales.map(&:to_s).include?(value.to_s)
+  end
 
   # impressionist 는 세션 id 로 조회수를 세는데, 세션 쿠키가 없는 첫 방문(검색엔진에서 바로 상세로 들어온 경우 등)이면
   # 세션이 아직 로드되지 않아 id 가 nil 이라 500 이 난다. 조회수 기록 전에 세션을 만들어 둔다.
@@ -72,9 +83,9 @@ class ApplicationController < ActionController::Base
   end
 
   # 여러 사람이 함께 쓰는 데모 계정은 수정하거나 탈퇴할 수 없다
-  def protect_demo_account
-    return unless current_user.demo?
-    redirect_to({ action: :edit }, alert: '데모 계정은 수정하거나 탈퇴할 수 없습니다.', status: :see_other)
+  def protect_demo_account(user = current_user)
+    return unless user.demo?
+    redirect_to({ action: :edit }, alert: t(:demo_account_protected), status: :see_other)
   end
 
   def require_admin_user!
@@ -133,7 +144,7 @@ class ApplicationController < ActionController::Base
   end
 
   # canonical에는 locale(비기본 언어만) + page(2 이상만) + 컨트롤러가 정한 @canonical_params(카테고리)만 허용
-  # locale 은 주소의 ?locale= 값이 아니라 실제로 표시되는 언어 기준 (번역이 없는 동안은 같은 내용이므로 원본 주소로 모음)
+  # locale 은 주소의 ?locale= 값이 아니라 실제로 표시되는 언어 기준
   # 나머지 sort/filter/q 등은 제거
   def canonical_url_for_current_page
     allowed = (@canonical_params || {}).dup

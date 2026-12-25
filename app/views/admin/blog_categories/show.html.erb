@@ -9,7 +9,7 @@
         <div class="card-body">
           <dl>
             <dt><%= t(:blogs_count, scope: [:activerecord, :attributes, :blog_category]) %></dt>
-            <dd><%=  @blog_category.blogs_count.to_s + '개' %></dd>
+            <dd><%=  t(:n_items, count: @blog_category.blogs_count) %></dd>
             <dt><%= t(:created_at, scope: [:activerecord, :attributes, :blog_category]) %></dt>
             <dd><%= I18n.l @blog_category.created_at.to_date, :format => :long %></dd>
             <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :blog_category]) %></dt>

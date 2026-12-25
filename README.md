@@ -75,7 +75,12 @@ bin/dev
 ### 데모 모드
 
 `.env`에 `DEMO=true`를 넣고([`.env.example`](.env.example) 참고) 서버를 재시작하면 회원(`/users/login`)과 관리자(`/admins/login`) 로그인 폼이 채워져 로그인 버튼만 누르면 됩니다.
-기본값은 샘플 계정이며 `DEMO_USER_LOGIN`, `DEMO_USER_PASSWORD`, `DEMO_ADMIN_LOGIN`, `DEMO_ADMIN_PASSWORD`로 바꿀 수 있습니다.
+기본값은 샘플 계정이며 `DEMO_USER_LOGIN`, `DEMO_USER_PASSWORD`, `DEMO_ADMIN_LOGIN`, `DEMO_ADMIN_PASSWORD`로 바꿀 수 있습니다. 글 등록·수정·삭제는 모두 되고, 로그인이 막히지 않도록 체험용 계정 자체만 수정·탈퇴·삭제할 수 없습니다.
+
+데모 모드에서는 다음도 달라집니다.
+
+- 처음 연 화면에 안내 팝업이 뜹니다. "하루 동안 보지 않기"를 체크하고 닫으면 24시간 동안 뜨지 않습니다.
+- 검색·공유 정보(제목, 설명, 키워드, RSS)가 분양 내용 대신 "무료로 분양·팜플렛 페이지를 만들 수 있다"는 안내로 나옵니다. 문구는 `config/locales/pages.*.yml`의 `demo`에 있습니다.
 
 > ⚠️ 비밀번호가 누구에게나 보이므로 실제 회원 정보가 있는 서버에서는 켜지 마세요.
 
@@ -105,7 +110,7 @@ bin/dev
 | 환경 변수 | 용도 |
 | --- | --- |
 | `SECRET_KEY_BASE` | Rails 비밀 키 |
-| `DEMO` | `true`이면 로그인 폼을 채웁니다 ([데모 모드](#데모-모드)) |
+| `DEMO` | `true`이면 로그인 폼을 채우고 안내 팝업과 데모용 검색 정보를 씁니다 ([데모 모드](#데모-모드)) |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | 문의 폼 스팸 방지. 없으면 운영 환경에서 문의가 접수되지 않습니다 |
 | `FOG_PROVIDER`, `FOG_DIRECTORY`, `AZURE_STORAGE_ACCOUNT_NAME`, `AZURE_STORAGE_ACCESS_KEY` | 업로드 이미지와 에셋을 저장할 Azure Blob Storage |
 

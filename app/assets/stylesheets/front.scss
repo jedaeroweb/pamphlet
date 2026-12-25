@@ -376,6 +376,51 @@ footer {clear:both;border-top:1px solid var(--bs-border-color);color:var(--muted
   .contact-card-footer .btn {width:100%}
 }
 
+/* 항목별 입력 오류 */
+.contact-form .field-error {margin-top:0.4rem;font-size:0.9rem;color:var(--bs-form-invalid-color)}
+.contact-form .form-control.is-invalid {border-color:var(--bs-form-invalid-border-color)}
+.contact-form .form-control.is-invalid:focus {box-shadow:0 0 0 0.2rem rgba(var(--bs-danger-rgb),0.15)}
+
+/* 문의하기 버튼: 필수 확인 전에는 회색 + 자물쇠, 마우스를 올리면 X */
+.contact-submit {display:inline-block;border-radius:var(--bs-border-radius-lg)}
+.contact-submit:focus-visible {outline:2px solid var(--bs-link-color);outline-offset:2px}
+.contact-submit .btn {display:inline-flex;align-items:center;justify-content:center;gap:0.4rem}
+.contact-submit .material-icons {display:none;font-size:1.25rem}
+.contact-submit:has(.btn:disabled) {cursor:not-allowed}
+.contact-submit .btn:disabled {--bs-btn-disabled-bg:var(--bs-secondary-bg);--bs-btn-disabled-border-color:var(--bs-border-color);--bs-btn-disabled-color:var(--muted-color);--bs-btn-disabled-opacity:1;border-style:dashed}
+.contact-submit .btn:disabled .icon-lock {display:inline-block}
+.contact-submit:hover .btn:disabled .icon-lock {display:none}
+.contact-submit:hover .btn:disabled .icon-close {display:inline-block;color:var(--bs-form-invalid-color)}
+@media (max-width: 575.98px) {.contact-submit {display:block}}
+
+/* 문의 접수 완료 (contacts/show) */
+.contact-complete {margin-bottom:2rem}
+.contact-complete-head {padding:2.75rem 1.75rem 2.25rem;border-bottom:1px solid var(--bs-border-color);text-align:center}
+.contact-complete-icon {display:inline-flex;align-items:center;justify-content:center;width:4.5rem;height:4.5rem;margin-bottom:1.25rem;border-radius:50%;background:rgba(var(--bs-link-color-rgb),0.12);color:var(--bs-link-color)}
+.contact-complete-icon .material-icons {font-size:2.5rem}
+.contact-complete-head h2 {margin:0 0 0.6rem;font-size:1.6rem;font-weight:bold}
+.contact-complete-head p {margin:0;color:var(--muted-color);line-height:1.7;word-break:keep-all}
+.contact-receipt {margin:0 0 1.75rem}
+.contact-receipt > div {display:flex;justify-content:space-between;gap:1rem;padding:0.8rem 0;border-bottom:1px solid var(--bs-border-color)}
+.contact-receipt > div:first-child {padding-top:0}
+.contact-receipt dt {flex:none;font-weight:normal;color:var(--muted-color)}
+.contact-receipt dd {margin:0;font-weight:bold;text-align:right;font-variant-numeric:tabular-nums}
+.contact-complete-call {display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem}
+.contact-complete-call p {margin:0;color:var(--muted-color);line-height:1.7;word-break:keep-all}
+.contact-complete-call strong {color:var(--bs-body-color)}
+.contact-complete .btn-outline-primary {--bs-btn-color:var(--bs-link-color);--bs-btn-border-color:var(--bs-link-color);--bs-btn-hover-bg:var(--bs-link-color);--bs-btn-hover-border-color:var(--bs-link-color);--bs-btn-hover-color:var(--surface);--bs-btn-active-bg:var(--bs-link-color);--bs-btn-active-border-color:var(--bs-link-color);--bs-btn-active-color:var(--surface)}
+.contact-complete-call .btn {display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;flex:none;font-weight:bold}
+.contact-complete-call .material-icons {font-size:1.25rem}
+.contact-complete-actions {display:flex;justify-content:flex-end;gap:0.5rem}
+.contact-complete-actions .btn {min-width:9rem}
+
+@media (max-width: 575.98px) {
+  .contact-complete-head {padding:2rem 1.1rem 1.75rem}
+  .contact-complete-head h2 {font-size:1.35rem}
+  .contact-complete-call {flex-direction:column;align-items:stretch}
+  .contact-complete-actions .btn {flex:1;width:auto;min-width:0}
+}
+
 @include meta.load-css("user_form");
 
 /* gallery */
@@ -917,3 +962,33 @@ aside .aside-inner {display:grid;gap:1.25rem;grid-template-columns:1fr;margin-bo
   #sl_intro_index article.b_red div.left div {background:var(--surface)}
   #sl_intro_index article.b_red div.left div p {color:var(--accent)}
 }
+
+/* 데모 안내 팝업 (DEMO=true) */
+.demo-popup {
+  .modal-content {border:0;border-top:6px solid var(--bs-primary);border-radius:var(--bs-border-radius-xl);box-shadow:0 1.5rem 4rem rgba(0,0,0,0.45);overflow:hidden}
+  .modal-header {padding:2rem 2.5rem 1.25rem;border-bottom:0;align-items:flex-start}
+  .modal-title {display:flex;align-items:center;gap:0.75rem;font-size:1.75rem;font-weight:700;line-height:1.35;word-break:keep-all}
+  .modal-title .material-icons {font-size:2.25rem;color:var(--bs-link-color)}
+  .modal-body {padding:0.5rem 2.5rem 2rem;font-size:1.2rem;line-height:1.8;word-break:keep-all}
+  .modal-body a {font-weight:700;text-decoration:underline}
+  .demo-popup-login {display:flex;gap:0.75rem;margin:1.5rem 0 0;padding:1.25rem 1.5rem;border-radius:var(--bs-border-radius-lg);background:var(--bs-tertiary-bg);font-size:1.1rem;line-height:1.7}
+  .demo-popup-login .material-icons {color:var(--bs-link-color);line-height:1.7rem}
+  .modal-footer {padding:1.25rem 2.5rem;gap:1rem}
+  .modal-footer > * {margin:0}
+  .form-check {display:flex;align-items:center;gap:0.6rem;padding-left:0;font-size:1.1rem}
+  .form-check-input {flex-shrink:0;float:none;width:1.4em;height:1.4em;margin:0;border-color:var(--bs-secondary-color);cursor:pointer}
+  .form-check-label {cursor:pointer}
+  .btn-lg {min-width:9rem}
+}
+@media (max-width: 575.98px) {
+  .demo-popup {
+    .modal-header {padding:1.5rem 1.5rem 1rem}
+    .modal-title {font-size:1.35rem}
+    .modal-title .material-icons {font-size:1.75rem}
+    .modal-body {padding:0.25rem 1.5rem 1.5rem;font-size:1.05rem}
+    .demo-popup-login {padding:1rem;font-size:1rem}
+    .modal-footer {padding:1rem 1.5rem}
+    .btn-lg {width:100%}
+  }
+}
+[data-bs-theme=dark] .demo-popup .modal-header {background-color:var(--bs-secondary-bg)}

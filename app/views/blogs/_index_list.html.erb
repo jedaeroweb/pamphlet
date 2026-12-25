@@ -26,7 +26,7 @@
             <td class="col-title">
               <% if blog.blog_category %><span class="list-category"><%= blog.blog_category.title %></span><% end %>
               <%= link_to blog.title, blog, class: 'list-title' %>
-              <% if blog.created_at > 7.days.ago %><span class="badge-new">N</span><% end %>
+              <% if blog.created_at > 7.days.ago %><span class="badge-new"><%= t(:badge_new) %></span><% end %>
             </td>
             <td class="col-user d-none d-md-table-cell"><%= display_user_photo(blog.user) %><span><%= blog.user.nickname.truncate_bytes(16) %></span></td>
             <td class="text-end col-num d-none d-md-table-cell"><%= blog.impressionist_count(:filter => :ip_address) %></td>

@@ -4,10 +4,10 @@
 		<%# 로고 + 메뉴: 큰 화면에서는 본문 container 폭 안에 배치 %>
 		<div class="header-main">
 		<%# 로고는 홈에서만 h1 — 하위 페이지는 페이지 제목(page_header)이 h1 %>
-		<%= content_tag(current_page?(root_path) ? :h1 : :div, class: 'logo') do %><%=link_to raw('<span class="red">I</span>PARK<span class="small">영통역</span>'),root_path %><% end %>
+		<%= content_tag(current_page?(root_path(locale: nil)) ? :h1 : :div, class: 'logo') do %><%=link_to t('layout.logo_html'),root_path %><% end %>
 
 		<%# 작은 화면: 메뉴 열기 버튼 %>
-		<button class="menu-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="메뉴 열기">
+		<button class="menu-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="<%= t('layout.open_menu') %>">
 			<span class="material-icons">menu</span>
 		</button>
 
@@ -21,9 +21,9 @@
 						<%=t('activerecord.models.intro') %>
 					<% end %>
 					<ul class="dropdown-menu">
-						<li<% if current_page?(intro_index_path) %> class="active"<% end %>><%=link_to t('activerecord.models.intro'), intro_index_path, class: 'dropdown-item' %></li>
-						<li<% if current_page?(locations_path) %> class="active"<% end %>><%=link_to t('activerecord.models.location'), locations_path, class: 'dropdown-item' %></li>
-						<li<% if current_page?(histories_path) %> class="active"<% end %>><%=link_to t('activerecord.models.history'), histories_path, class: 'dropdown-item' %></li>
+						<li<% if current_page?(intro_index_path(locale: nil)) %> class="active"<% end %>><%=link_to t('activerecord.models.intro'), intro_index_path, class: 'dropdown-item' %></li>
+						<li<% if current_page?(locations_path(locale: nil)) %> class="active"<% end %>><%=link_to t('activerecord.models.location'), locations_path, class: 'dropdown-item' %></li>
+						<li<% if current_page?(histories_path(locale: nil)) %> class="active"<% end %>><%=link_to t('activerecord.models.history'), histories_path, class: 'dropdown-item' %></li>
 					</ul>
 				</li>
 				<li<% if params[:controller]=='contacts' %> class="active"<% end %>>
@@ -42,7 +42,7 @@
 				<%# 작은 화면: 로그인 링크를 메뉴 안에 표시 %>
 				<% if user_signed_in? %>
 					<li class="member d-lg-none">
-						<%= link_to edit_user_registration_path, class: 'main-menu' do %><%= current_user.nickname %>님<% end %>
+						<%= link_to edit_user_registration_path, class: 'main-menu' do %><%= t(:user_name, name: current_user.nickname) %><% end %>
 					</li>
 					<li class="d-lg-none"><%= link_to t(:logout), destroy_user_session_path, { method: 'delete', class: 'main-menu' } %></li>
 				<% else %>
@@ -58,7 +58,7 @@
 				<% if user_signed_in? %>
 					<li>
 						<%= link_to edit_user_registration_path do %>
-							<span id="username"><%= current_user.nickname %></span>님<span class="d-none d-xl-inline"> 환영합니다</span>
+							<%= t('layout.welcome_html', name: current_user.nickname) %>
 						<% end %>
 					</li>
 					<li>

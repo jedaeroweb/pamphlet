@@ -9,7 +9,7 @@
     <ul id="top-menu">
       <% if admin_signed_in? %>
         <li id="admin-info">
-          <%= link_to edit_admin_registration_path, title: '관리자 정보 수정' do %>
+          <%= link_to edit_admin_registration_path, title: t(:admin_profile_edit) do %>
             <% if current_admin.user_picture.present? %>
               <%= image_tag(current_admin.user_picture.picture.small_thumb.url, { :height => 50, :width => 50, :alt => '' }) %>
             <% end %>

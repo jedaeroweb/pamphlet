@@ -2,7 +2,7 @@
   <% if contact.errors.any? %>
     <div id="error_explanation" class="alert alert-danger">
       <a href="#" class="close" data-dismiss="alert">&times;</a>
-      <h2><%= pluralize(contact.errors.count, "개의 문제") %>로 진행할 수 없습니다.</h2>
+      <h2><%= t('errors.template.header', count: contact.errors.count, model: contact.class.model_name.human) %></h2>
       <ul>
         <% contact.errors.full_messages.each do |msg| %>
           <li>

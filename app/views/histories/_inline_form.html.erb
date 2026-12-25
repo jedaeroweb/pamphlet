@@ -3,11 +3,11 @@
               data: { controller: 'history-edit', action: 'keydown.esc->history-edit#cancel' } do |f| %>
 	<div class="history-edit-head">
 		<% if history.new_record? %>
-			<span class="material-icons">add_circle</span>새 연혁 추가
+			<span class="material-icons">add_circle</span><%= t('history_form.add') %>
 		<% else %>
-			<span class="material-icons">edit_note</span>연혁 수정
+			<span class="material-icons">edit_note</span><%= t('history_form.edit') %>
 		<% end %>
-		<span class="history-edit-hint">Esc 취소 · Ctrl+Enter 저장</span>
+		<span class="history-edit-hint"><%= t('history_form.hint') %></span>
 	</div>
 
 	<% if history.errors.any? %>
@@ -25,7 +25,7 @@
 		</div>
 		<div class="col-6 col-sm-3">
 			<%= f.label :month, class: 'form-label' %>
-			<%= f.select :month, (1..12).map { |m| ["#{m}#{t(:month)}", m] }, { include_blank: '없음' }, class: 'form-select' %>
+			<%= f.select :month, (1..12).map { |m| [t('date.abbr_month_names')[m], m] }, { include_blank: t(:none) }, class: 'form-select' %>
 		</div>
 		<div class="col-12 col-sm-6">
 			<%= f.label :title, class: 'form-label' %>
@@ -40,7 +40,7 @@
 	</div>
 
 	<div class="history-edit-actions">
-		<%= link_to t('helpers.cancel', default: '취소'), (history.new_record? ? histories_path : history_path(history)), class: 'btn btn-sm btn-outline-secondary', data: { history_edit_target: 'cancelLink' } %>
-		<%= f.button class: 'btn btn-sm btn-primary' do %><span class="material-icons">check</span><%= history.new_record? ? '추가' : '저장' %><% end %>
+		<%= link_to t(:cancel), (history.new_record? ? histories_path : history_path(history)), class: 'btn btn-sm btn-outline-secondary', data: { history_edit_target: 'cancelLink' } %>
+		<%= f.button class: 'btn btn-sm btn-primary' do %><span class="material-icons">check</span><%= history.new_record? ? t('history_form.submit_new') : t(:save) %><% end %>
 	</div>
 <% end %>

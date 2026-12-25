@@ -1,46 +1,12 @@
-<%
-  l_class='dropdown-item d-flex align-items-center'
-
-  ko_class=l_class+' ko'
-  en_class=l_class+' en'
-  zh_cn_class=l_class+' zh-CN'
-
-  case session[:locale].to_s
-  when 'en'
-    en_class+=' active'
-  when 'zh-CN'
-    zh_cn_class+=' active'
-  else
-    ko_class+=' active'
-  end
-
-  puts session[:locale]
-%>
 <footer>
   <div class="container">
     <ul class="row justify-content-center">
       <li class="col-6 text-center text-xl-start">
         <address class="col-12 text-center">
           <a href="https://www.jedaeroweb.co.kr" target="_blank"><%=t(:jedaeroweb) %></a>
-          &nbsp;&nbsp; CopyLeft. 2020, jedaeroweb. All wrongs reserved.
+          &nbsp;&nbsp; <%= t(:copyright) %>
         </address>
       </li>
-      <!--  <li class="col-6 col-lg-4 dropdown">
-        <%= link_to '#', { class: 'dropdown-toggle',role:"button",'data-bs-toggle': "dropdown",'aria-expanded':"false"} do %>
-          <%=t(:language) %>
-        <% end %>
-        <ul class="dropdown-menu dropdown-menu-end">
-          <li>
-            <%=link_to '🇰🇷 한국어', url_for(:locale => 'ko'),:class=>ko_class,:'aria-pressed'=>"true" %>
-          </li>
-          <li>
-            <%=link_to '🇺🇸 english', url_for( :locale => 'en'),:class=>en_class,:'aria-pressed'=>"false" %>
-          </li>
-          <li>
-            <%=link_to '🇨🇳 汉语', url_for( :locale => 'zh-CN'),:class=>zh_cn_class,:'aria-pressed'=>"false" %>
-          </li>
-        </ul>
-      </li> -->
       <li id="theme-selector" class="col-6 text-center text-xl-start">
         <%= link_to '#', { class: 'dropdown-toggle d-flex align-items-center gap-2',
                            role: "button",

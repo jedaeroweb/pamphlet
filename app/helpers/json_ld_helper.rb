@@ -30,8 +30,8 @@ module JsonLdHelper
                "image": options[:image] || image_url("store.jpg"),
                "address": {
                  "@type": "PostalAddress",
-                 "streetAddress": options[:street] || "서울시 종로구 123",
-                 "addressLocality": options[:city] || "서울",
+                 "streetAddress": options[:street] || t('json_ld.street'),
+                 "addressLocality": options[:city] || t('json_ld.city'),
                  "postalCode": options[:zip] || "03000",
                  "addressCountry": "KR"
                },
@@ -44,8 +44,8 @@ module JsonLdHelper
                "@context": "https://schema.org",
                "@type": "WebSite",
                "url": root_url,
-               "name": options[:name] || t(:application_name),
-               "description":  t(:meta_description_home),
+               "name": options[:name] || seo_site_name,
+               "description":  demo? ? t('demo.seo.description') : t(:meta_description_home),
                "inLanguage": I18n.locale.to_s,
                "publisher": json_ld_publisher
              }
@@ -67,10 +67,10 @@ module JsonLdHelper
       "image": absolute_url(post.blog_picture&.picture&.large_thumb&.url || image_url('intro1.jpg')),
       "author": {
         "@type": "Person",
-        "name": post.user&.nickname || "익명"
+        "name": post.user&.nickname || t('json_ld.anonymous')
       },
       "publisher": json_ld_publisher,
-      "genre": post.blog_category.title || "블로그",
+      "genre": post.blog_category.title || t('activerecord.models.blog'),
       "datePublished": post.created_at.iso8601,
       "dateModified": post.updated_at.iso8601
     }
@@ -116,10 +116,10 @@ module JsonLdHelper
       "@type": "ProfilePage",
       "mainEntity": {
         "@type": "Person",
-        "name": "정진규",
+        "name": t('json_ld.profile_name'),
         "url": t(:site_full_url),
         "image": asset_url('intro.jpg'),
-        "jobTitle": "은퇴자",
+        "jobTitle": t('json_ld.profile_job'),
         "birthDate": "1953-11-02"
       }
     }
@@ -154,7 +154,7 @@ module JsonLdHelper
       "dateModified": notice.updated_at.iso8601,
       "author": {
         "@type": "Person",
-        "name": notice.user.nickname || "관리자"
+        "name": notice.user.nickname || t('activerecord.models.admin')
       },
       "publisher": json_ld_publisher,
       "url": notice_url(notice),
@@ -182,7 +182,7 @@ module JsonLdHelper
   def json_ld_publisher
     {
       "@type": "Organization",
-      "name": t(:application_name),
+      "name": seo_site_name,
       "url": root_url,
       "logo": {
         "@type": "ImageObject",
@@ -198,7 +198,7 @@ module JsonLdHelper
       "@graph": places.map { |place|
         {
           "@type": "Place",
-          "name": "IPark 영통역 오피스텔 #{place[:label]}",
+          "name": t('json_ld.place', label: place[:label]),
           "address": {
             "@type": "PostalAddress",
             "streetAddress": place[:address],

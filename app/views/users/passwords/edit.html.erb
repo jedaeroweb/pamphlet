@@ -8,7 +8,7 @@
 				<div class="card-body p-4">
 					<%= f.label :password, t('authentication.password_new'), class: 'form-label' %>
 					<%= f.password_field :password, autofocus: true, class: 'form-control form-control-lg', required: true, autocomplete: 'new-password' %>
-					<div class="form-text mb-3"><%= User::MINIMUM_PASSWORD_LENGTH %>자 이상</div>
+					<div class="form-text mb-3"><%= t('user_form.password_length', count: User::MINIMUM_PASSWORD_LENGTH) %></div>
 					<%= f.label :password_confirmation, t('authentication.password_confirm'), class: 'form-label' %>
 					<%= f.password_field :password_confirmation, class: 'form-control form-control-lg', required: true, autocomplete: 'new-password' %>
 				</div>

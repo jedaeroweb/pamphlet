@@ -61,6 +61,49 @@ class DemoLoginTest < ActionDispatch::IntegrationTest
     assert_equal "관리자", @admin.reload.nickname
   end
 
+  test "관리자 화면에서도 체험용 회원 계정은 지키고 다른 회원은 지울 수 있다" do
+    ENV["DEMO"] = "true"
+    other = User.create!(email: "other@example.com", nickname: "다른회원", phone: "010-3333-3333", password: "a12345")
+    sign_in_as @admin
+    assert_no_difference("User.count") { delete admin_user_path(@member) }
+    patch admin_user_path(@member), params: { user: { email: "x@example.com" } }
+    assert_equal "user@jedaeroweb.co.kr", @member.reload.email
+    assert_difference("User.count", -1) { delete admin_user_path(other) }
+  end
+
+  test "데모일 때만 안내 팝업이 있다" do
+    get root_path
+    assert_select "#demo-popup", false
+    ENV["DEMO"] = "true"
+    get root_path
+    assert_select "#demo-popup input[type=checkbox]"
+  end
+
+  test "데모의 검색·공유 정보는 분양 내용이 아니라 무료 제작 안내다" do
+    ENV["DEMO"] = "true"
+    I18n.available_locales.each do |locale|
+      site = I18n.t("demo.seo.site_name", locale: locale)
+      [root_path(locale: locale), locations_path(locale: locale), new_contact_path(locale: locale), intro_index_path(locale: locale)].each do |path|
+        get path
+        head = css_select("head").to_s
+        assert_includes css_select("title").text, site
+        assert_equal site, css_select("meta[property='og:site_name']").first["content"]
+        assert_no_match(/영통|Yeongtong|霊通|灵通/, head, path)
+      end
+      get root_path(locale: locale)
+      assert_includes css_select("title").text, I18n.t("demo.seo.title", locale: locale)
+      assert_equal I18n.t("demo.seo.description", locale: locale), css_select("meta[name=description]").first["content"]
+    end
+    get feed_path(format: :rss, locale: "ko")
+    assert_includes response.body, I18n.t("demo.seo.site_name")
+  end
+
+  test "데모가 아니면 검색·공유 정보는 원래 분양 내용이다" do
+    get root_path
+    assert_includes css_select("title").text, I18n.t(:meta_title_home)
+    assert_equal I18n.t(:meta_description_home), css_select("meta[name=description]").first["content"]
+  end
+
   test "데모 모드가 아니면 같은 계정도 수정할 수 있다" do
     sign_in_as @member
     patch user_registration_path, params: { user: { nickname: "변경", current_password: "a12345" } }
