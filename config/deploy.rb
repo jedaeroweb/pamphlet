@@ -16,7 +16,7 @@ set :ssh_options, verify_host_key: :never
 set :bundle_path, '/usr/local/bundle'
 
 # set :default_env, { path: "/opt/ruby/bin:$PATH" }
-set :keep_releases, 5
+set :keep_releases, 1
 
 namespace :rbenv do
   desc "Run rbenv rehash"
