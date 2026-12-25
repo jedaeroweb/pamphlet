@@ -1,16 +1,13 @@
 require "test_helper"
 
 class DemoLoginTest < ActionDispatch::IntegrationTest
-  KEYS = %w[DEMO DEMO_USER_LOGIN DEMO_USER_PASSWORD DEMO_ADMIN_LOGIN DEMO_ADMIN_PASSWORD].freeze
-
   setup do
-    @env = ENV.to_h.slice(*KEYS)
-    KEYS.each { |key| ENV.delete(key) }
-    @admin = User.create!(email: "admin@jedaeroweb.co.kr", nickname: "관리자", phone: "010-1111-1111", password: "a12345", admin: true)
-    @member = User.create!(email: "user@jedaeroweb.co.kr", nickname: "회원", phone: "010-2222-2222", password: "a12345")
+    @env = ENV.delete("DEMO")
+    @admin = User.create!(id: 1, email: "user1@jedaeroweb.co.kr", nickname: "관리자", phone: "010-1111-1111", password: "a12345", admin: true)
+    @member = User.create!(id: 2, email: "user2@jedaeroweb.co.kr", nickname: "회원", phone: "010-2222-2222", password: "a12345")
   end
 
-  teardown { KEYS.each { |key| ENV[key] = @env[key] } }
+  teardown { ENV["DEMO"] = @env }
 
   test "DEMO 가 없거나 false 이면 로그인 폼이 비어 있다" do
     [nil, "", "false"].each do |value|
@@ -20,11 +17,18 @@ class DemoLoginTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "데모 계정을 환경변수로 바꿀 수 있다" do
-    ENV.update("DEMO" => "true", "DEMO_USER_LOGIN" => "a@example.com", "DEMO_USER_PASSWORD" => "pw-a",
-               "DEMO_ADMIN_LOGIN" => "b@example.com", "DEMO_ADMIN_PASSWORD" => "pw-b")
-    assert_equal ["a@example.com", "pw-a"], form_values(new_user_session_path)
-    assert_equal ["b@example.com", "pw-b"], form_values(new_admin_session_path)
+  test "회원·관리자 로그인 폼 모두 1번 유저가 채워진다" do
+    ENV["DEMO"] = "true"
+    @admin.update!(email: "changed@example.com")
+    assert_equal ["changed@example.com", "a12345"], form_values(new_user_session_path)
+    assert_equal ["changed@example.com", "a12345"], form_values(new_admin_session_path)
+  end
+
+  test "1번 유저가 관리자가 아니면 로그인 폼을 채우지 않는다" do
+    ENV["DEMO"] = "true"
+    @admin.update!(admin: false)
+    assert_equal [nil, nil], form_values(new_user_session_path)
+    assert_equal [nil, nil], form_values(new_admin_session_path)
   end
 
   test "채워진 회원 폼을 그대로 보내면 로그인된다" do
@@ -49,26 +53,21 @@ class DemoLoginTest < ActionDispatch::IntegrationTest
     ENV["DEMO"] = "true"
     changes = { user: { nickname: "변경", current_password: "a12345" } }
 
-    sign_in_as @member
+    sign_in_as @admin
     patch user_registration_path, params: changes
     assert_redirected_to edit_user_registration_path
     assert_no_difference("User.count") { delete user_registration_path }
-    assert_equal "회원", @member.reload.nickname
-
-    sign_in_as @admin
     patch admin_registration_path, params: changes
     assert_redirected_to edit_admin_registration_path
     assert_equal "관리자", @admin.reload.nickname
   end
 
-  test "관리자 화면에서도 체험용 회원 계정은 지키고 다른 회원은 지울 수 있다" do
+  test "관리자 화면에서 1번 유저는 지울 수 없고 다른 회원은 지울 수 있다" do
     ENV["DEMO"] = "true"
-    other = User.create!(email: "other@example.com", nickname: "다른회원", phone: "010-3333-3333", password: "a12345")
     sign_in_as @admin
-    assert_no_difference("User.count") { delete admin_user_path(@member) }
-    patch admin_user_path(@member), params: { user: { email: "x@example.com" } }
-    assert_equal "user@jedaeroweb.co.kr", @member.reload.email
-    assert_difference("User.count", -1) { delete admin_user_path(other) }
+    assert_no_difference("User.count") { delete admin_user_path(@admin) }
+    assert_response :not_found
+    assert_difference("User.count", -1) { delete admin_user_path(@member) }
   end
 
   test "데모일 때만 안내 팝업이 있다" do
@@ -105,9 +104,9 @@ class DemoLoginTest < ActionDispatch::IntegrationTest
   end
 
   test "데모 모드가 아니면 같은 계정도 수정할 수 있다" do
-    sign_in_as @member
+    sign_in_as @admin
     patch user_registration_path, params: { user: { nickname: "변경", current_password: "a12345" } }
-    assert_equal "변경", @member.reload.nickname
+    assert_equal "변경", @admin.reload.nickname
   end
 
   private

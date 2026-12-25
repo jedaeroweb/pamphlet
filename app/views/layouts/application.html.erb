@@ -13,6 +13,7 @@
 	<meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
 	<link rel="alternate" type="application/rss+xml" title="<%= t('layout.rss', site: seo_site_name) %>" href="<%= feed_url(format: :rss) %>">
 	<%= stylesheet_link_tag "front", "data-turbo-track": "reload" %>
+	<%= yield :editor_styles %>
 	<link rel="icon" href="/favicon.ico" sizes="48x48">
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">

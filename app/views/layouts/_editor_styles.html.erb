@@ -1,0 +1,5 @@
+<%# 에디터(Trix)가 있는 사용자 화면에서만 레이아웃 head 에 넣는 CSS %>
+<% content_for :editor_styles do %>
+	<%= stylesheet_link_tag "trix" %>
+	<%= stylesheet_link_tag "actiontext" %>
+<% end %>

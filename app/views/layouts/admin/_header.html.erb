@@ -8,6 +8,11 @@
     <% end %>
     <ul id="top-menu">
       <% if admin_signed_in? %>
+        <li id="go-site">
+          <%= link_to root_path, title: t('layout.go_site'), 'aria-label': t('layout.go_site') do %>
+            <i class="material-icons" aria-hidden="true">home</i><span><%= t('layout.go_site') %></span>
+          <% end %>
+        </li>
         <li id="admin-info">
           <%= link_to edit_admin_registration_path, title: t(:admin_profile_edit) do %>
             <% if current_admin.user_picture.present? %>

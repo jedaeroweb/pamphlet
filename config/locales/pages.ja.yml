@@ -47,6 +47,8 @@ ja:
     logo_html: <span class="red">I</span>PARK<span class="small">霊通駅</span>
     open_menu: メニューを開く
     welcome_html: <span id="username">%{name}</span>様<span class="d-none d-xl-inline">、ようこそ</span>
+    go_admin: 管理画面
+    go_site: サイトを表示
     change_theme: テーマを変更
     view_mode: 表示形式
     view_list: リスト表示

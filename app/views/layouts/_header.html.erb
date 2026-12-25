@@ -41,7 +41,12 @@
 
 				<%# 작은 화면: 로그인 링크를 메뉴 안에 표시 %>
 				<% if user_signed_in? %>
-					<li class="member d-lg-none">
+					<% if admin_signed_in? %>
+						<li class="member d-lg-none">
+							<%= link_to admin_root_path, class: 'main-menu admin-link' do %><span class="material-icons" aria-hidden="true">admin_panel_settings</span><%= t('layout.go_admin') %><% end %>
+						</li>
+					<% end %>
+					<li class="<%= 'member ' unless admin_signed_in? %>d-lg-none">
 						<%= link_to edit_user_registration_path, class: 'main-menu' do %><%= t(:user_name, name: current_user.nickname) %><% end %>
 					</li>
 					<li class="d-lg-none"><%= link_to t(:logout), destroy_user_session_path, { method: 'delete', class: 'main-menu' } %></li>
@@ -56,6 +61,12 @@
 		<div id="top-menu" class="d-none d-lg-flex">
 			<ul>
 				<% if user_signed_in? %>
+					<% if admin_signed_in? %>
+						<li>
+							<%= link_to admin_root_path, class: 'admin-link', title: t('layout.go_admin'), 'aria-label': t('layout.go_admin'),
+							            data: { controller: 'tooltip', bs_placement: 'bottom' } do %><span class="material-icons" aria-hidden="true">admin_panel_settings</span><% end %>
+						</li>
+					<% end %>
 					<li>
 						<%= link_to edit_user_registration_path do %>
 							<%= t('layout.welcome_html', name: current_user.nickname) %>

@@ -47,6 +47,8 @@ ko:
     logo_html: <span class="red">I</span>PARK<span class="small">영통역</span>
     open_menu: 메뉴 열기
     welcome_html: <span id="username">%{name}</span>님<span class="d-none d-xl-inline"> 환영합니다</span>
+    go_admin: 관리자 화면
+    go_site: 사용자 화면
     change_theme: 모양 변경
     view_mode: 보기 방식
     view_list: 리스트형

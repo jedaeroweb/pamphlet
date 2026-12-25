@@ -47,6 +47,8 @@ en:
     logo_html: <span class="red">I</span>PARK<span class="small">Yeongtong</span>
     open_menu: Open menu
     welcome_html: <span class="d-none d-xl-inline">Welcome, </span><span id="username">%{name}</span>
+    go_admin: Admin
+    go_site: View site
     change_theme: Change theme
     view_mode: View mode
     view_list: List view

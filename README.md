@@ -13,7 +13,7 @@
 
 ### 👉 [데모 보기](https://pamphlet.jedaeroweb.co.kr) · [관리자 데모](https://pamphlet.jedaeroweb.co.kr/admin) · [이 템플릿으로 시작하기](https://github.com/jedaeroweb/pamphlet/generate)
 
-관리자 데모 계정: `admin@jedaeroweb.co.kr` / `a12345`
+관리자 데모 계정: `user1@jedaeroweb.co.kr` / `a12345`
 
 [![Pamphlet 홈페이지 템플릿 첫 화면](docs/images/home.png)](https://pamphlet.jedaeroweb.co.kr)
 
@@ -66,7 +66,7 @@ bin/dev
 ```
 
 - 사이트: http://localhost:3000
-- 관리자: http://localhost:3000/admin (`admin@jedaeroweb.co.kr` / `a12345`)
+- 관리자: http://localhost:3000/admin (`user1@jedaeroweb.co.kr` / `a12345`)
 
 `bin/dev`는 웹 서버와 CSS 빌드를 함께 실행합니다. `bin/rails server`만 쓰려면 먼저 `yarn build:css`를 실행하세요.
 
@@ -75,7 +75,7 @@ bin/dev
 ### 데모 모드
 
 `.env`에 `DEMO=true`를 넣고([`.env.example`](.env.example) 참고) 서버를 재시작하면 회원(`/users/login`)과 관리자(`/admins/login`) 로그인 폼이 채워져 로그인 버튼만 누르면 됩니다.
-기본값은 샘플 계정이며 `DEMO_USER_LOGIN`, `DEMO_USER_PASSWORD`, `DEMO_ADMIN_LOGIN`, `DEMO_ADMIN_PASSWORD`로 바꿀 수 있습니다. 글 등록·수정·삭제는 모두 되고, 로그인이 막히지 않도록 체험용 계정 자체만 수정·탈퇴·삭제할 수 없습니다.
+두 곳 모두 `db/seeds.rb`의 1번 유저(`admin=true`, 비밀번호 `a12345`)를 씁니다. 글 등록·수정·삭제는 모두 되고, 로그인이 막히지 않도록 체험용 계정 자체만 수정·탈퇴·삭제할 수 없습니다.
 
 데모 모드에서는 다음도 달라집니다.
 

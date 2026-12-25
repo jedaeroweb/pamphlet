@@ -83,8 +83,8 @@ class ApplicationController < ActionController::Base
   end
 
   # 여러 사람이 함께 쓰는 데모 계정은 수정하거나 탈퇴할 수 없다
-  def protect_demo_account(user = current_user)
-    return unless user.demo?
+  def protect_demo_account
+    return unless current_user.demo?
     redirect_to({ action: :edit }, alert: t(:demo_account_protected), status: :see_other)
   end
 

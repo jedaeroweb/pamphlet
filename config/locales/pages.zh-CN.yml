@@ -47,6 +47,8 @@ zh-CN:
     logo_html: <span class="red">I</span>PARK<span class="small">灵通站</span>
     open_menu: 打开菜单
     welcome_html: <span class="d-none d-xl-inline">欢迎您，</span><span id="username">%{name}</span>
+    go_admin: 管理后台
+    go_site: 查看网站
     change_theme: 切换外观
     view_mode: 查看方式
     view_list: 列表视图

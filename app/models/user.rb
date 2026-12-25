@@ -57,7 +57,7 @@ class User < ApplicationRecord
 
   # 비밀번호가 로그인 폼에 공개된 계정 (DEMO=true 일 때만)
   def demo?
-    email.present? && [DemoHelper.demo_account(:user, :login), DemoHelper.demo_account(:admin, :login)].include?(email)
+    persisted? && self == DemoHelper.demo_user
   end
 
   private

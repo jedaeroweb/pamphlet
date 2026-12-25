@@ -67,4 +67,21 @@ class AdminLoginTest < ActionDispatch::IntegrationTest
     get admin_root_path
     assert_redirected_to new_admin_session_path
   end
+
+  test "관리자는 헤더 링크로 사용자 화면과 관리자 화면을 오간다" do
+    admin_login @admin
+    get root_path
+    assert_select "#top-menu a[href='#{admin_root_path}'] .material-icons"
+    assert_select "#main-nav a[href='#{admin_root_path}'] .material-icons"
+    get admin_blogs_path
+    assert_select "#top-menu a[href='#{root_path}'] .material-icons"
+  end
+
+  test "일반 회원과 비회원에게는 관리자 화면 링크가 없다" do
+    get root_path
+    assert_select "#site-header a[href='#{admin_root_path}']", false
+    admin_login @member
+    get root_path
+    assert_select "#site-header a[href='#{admin_root_path}']", false
+  end
 end
