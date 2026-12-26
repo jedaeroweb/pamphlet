@@ -349,19 +349,28 @@ ul.pagination li.active a {border-color:var(--bs-primary);background:var(--bs-pr
 	#top-menu {position:static;display:flex;justify-content:flex-end}
 }
 
+/* 내용이 짧아도 푸터를 화면 아래에 둔다.
+   AdSense 가 광고를 감싼 요소마다 height:auto, min-height:0 을 !important 로 넣으므로,
+   화면 높이는 광고를 감싸지 않는 왼쪽 메뉴가 잡고 본문 칸은 그 높이에 맞춰 늘어난다 */
+@media (min-width: 768px) {
+	#main-menu {min-height:100vh}
+	.admin-body {display:flex;flex-direction:column}
+	.admin-body > #mom {flex:1 0 auto;float:none;width:auto}
+	.admin-body > header,.admin-body > footer {flex:none}
+}
+
 @media all and (min-width: 992px) {
 	html,body {font-size:18px}
 	header {position: relative}
 	#main-menu h1 {margin-top:20px}
 	#main-menu nav {margin-top:50px}
-	#main-menu {min-height:100%}
 	#main-menu li a {border-top-left-radius:20px;border-bottom-left-radius:20px}
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
 	header {height:5em}
-	#mom {padding-top:0;padding-bottom:0;margin-top:-5em;margin-bottom:-3em;min-height:100vh}
-	#main {padding-top:5em;padding-bottom:3em}
+	#mom {padding-top:0;padding-bottom:0;margin-top:-5em}
+	#main {padding-top:5em}
 	.sub_main {margin-top:1em;margin-bottom:1em}
 	#top-menu nav ul li.nav-item {display:block;width:20%;margin:0;padding:0}
 	#top-menu { height: 92px;}
@@ -379,8 +388,8 @@ ul.pagination li.active a {border-color:var(--bs-primary);background:var(--bs-pr
 
 @media (min-width: 992px) and (max-width: 1199px) {
 	header {height:5em}
-	#mom {padding-top:0;padding-bottom:0;margin-top:-5em;margin-bottom:-3em;min-height:100vh}
-	#main {padding-top:5em;padding-bottom:3em}
+	#mom {padding-top:0;padding-bottom:0;margin-top:-5em}
+	#main {padding-top:5em}
 	.sub_main {margin-top:1em;margin-bottom:1em}
 	#top-menu nav ul li.nav-item {display:block;width:20%;margin:0;padding:0}
 	#top-menu { height: 92px;}
@@ -407,8 +416,8 @@ ul.pagination li.active a {border-color:var(--bs-primary);background:var(--bs-pr
 		box-shadow: 0 1px 1px rgba(0, 0, 0, 0.14);
 	}
 
-	#mom {padding-top:0;padding-bottom:0;margin-top:-5em;margin-bottom:-3.5em;min-height:100vh}
-	#main {padding-top:5em;padding-bottom:4em}
+	#mom {padding-top:0;padding-bottom:0;margin-top:-5em}
+	#main {padding-top:5em}
 	.sub_main {margin-top:1em;margin-bottom:1em}
 	.top-menu { height: 46px;}
 	.container {width:1150px;}
