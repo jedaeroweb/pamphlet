@@ -1,0 +1,84 @@
+<%
+  contacts = @dashboard.contacts
+  customers = @dashboard.customers
+  tiles = [
+    ['support_agent', Contact.model_name.human, contacts.count, t('dashboard.recent', count: @dashboard.recent_count(contacts)), admin_contacts_path],
+    ['group', User.model_name.human, customers.count, t('dashboard.recent', count: @dashboard.recent_count(customers)), admin_users_path],
+    ['visibility', t('dashboard.views_today'), @dashboard.daily_views.values.last, t('dashboard.yesterday', count: @dashboard.daily_views.values[-2]), nil],
+    ['article', t('dashboard.visible_posts'), @dashboard.contents.sum(&:visible), t('dashboard.hidden', count: @dashboard.contents.sum(&:hidden)), nil]
+  ]
+%>
+<section id="admin-dashboard" class="dashboard">
+  <h2 class="dash-title"><%= t('dashboard.title') %></h2>
+
+  <div class="dash-tiles">
+    <% tiles.each do |icon, label, value, note, path| %>
+      <%= content_tag(path ? :a : :div, class: 'dash-card dash-tile', href: path) do %>
+        <span class="dash-tile-label"><span class="material-icons" aria-hidden="true"><%= icon %></span><%= label %></span>
+        <strong class="dash-tile-value"><%= number_with_delimiter(value) %></strong>
+        <span class="dash-note"><%= note %></span>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="dash-grid">
+    <%= render 'chart', title: t('dashboard.daily_views'), note: t('dashboard.daily_views_note', days: Dashboard::DAYS), data: @dashboard.daily_views %>
+    <%= render 'chart', title: t('dashboard.daily_contacts'), note: t('dashboard.daily_contacts_note', days: Dashboard::DAYS), data: @dashboard.daily_contacts %>
+
+    <article class="dash-card dash-recent">
+      <header class="dash-head">
+        <h3><%= t('dashboard.recent_contacts') %></h3>
+        <%= link_to t(:link_more), admin_contacts_path %>
+      </header>
+      <% recent = @dashboard.recent_contacts.to_a %>
+      <% if recent.any? %>
+        <ul class="dash-list">
+          <% recent.each do |contact| %>
+            <li>
+              <%= link_to admin_contact_path(contact) do %>
+                <span class="contact-detail-category"><%= contact.contact_category.title %></span>
+                <span class="text"><%= contact.user.nickname %></span>
+                <time datetime="<%= contact.created_at.iso8601 %>"><%= contact.created_at.strftime('%m.%d %H:%M') %></time>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="dash-empty"><%= t(:no_data) %></p>
+      <% end %>
+    </article>
+
+    <article class="dash-card dash-popular">
+      <header class="dash-head"><h3><%= t('dashboard.popular_posts') %></h3><span class="dash-note"><%= t(:label_count) %></span></header>
+      <% popular = @dashboard.popular_posts %>
+      <% if popular.any? %>
+        <ol class="dash-list">
+          <% popular.each do |post, count| %>
+            <li>
+              <%= link_to [:admin, post] do %>
+                <span class="contact-detail-category"><%= post.model_name.human %></span>
+                <span class="text"><%= post.title %></span>
+                <span class="num"><%= number_with_delimiter(count) %></span>
+              <% end %>
+            </li>
+          <% end %>
+        </ol>
+      <% else %>
+        <p class="dash-empty"><%= t(:no_data) %></p>
+      <% end %>
+    </article>
+
+    <article class="dash-card dash-contents">
+      <header class="dash-head"><h3><%= t('dashboard.contents') %></h3></header>
+      <ul class="dash-content-list">
+        <% @dashboard.contents.each do |content| %>
+          <li>
+            <%= link_to content.model.model_name.human, [:admin, content.model], class: 'name' %>
+            <span class="dash-note"><%= t('dashboard.visible', count: content.visible) %> · <%= t('dashboard.hidden', count: content.hidden) %></span>
+            <%= link_to [:new, :admin, content.model.model_name.singular_route_key.to_sym], class: 'btn btn-sm btn-outline-secondary', 'aria-label': "#{content.model.model_name.human} #{t(:add)}" do %><span class="material-icons" aria-hidden="true">add</span><%= t(:add) %><% end %>
+          </li>
+        <% end %>
+      </ul>
+    </article>
+  </div>
+</section>

@@ -1,40 +1,14 @@
 <footer class="row">
   <div class="col-12 text-center">
-    <ul class="row justify-content-center">
-      <li class="col-6 text-center text-xl-start">
-        <address class="col-12 text-center">
+    <ul class="footer-inner">
+      <li>
+        <%= render 'layouts/theme_toggle' %>
+      </li>
+      <li>
+        <address>
             <a href="https://www.jedaeroweb.co.kr" target="_blank"><%=t(:jedaeroweb) %></a>
             &nbsp;&nbsp; <%= t(:copyright) %>
         </address>
-      </li>
-      <li id="theme-selector" class="col-6 text-center text-xl-start">
-        <%= link_to '#', { class: 'dropdown-toggle d-flex align-items-center gap-2',
-                           role: "button",
-                           'data-bs-toggle': "dropdown",
-                           'aria-expanded': "false" } do %>
-          <span><%=t(:theme) %></span>
-          <span class="current-theme-icon"></span>
-        <% end %>
-        <ul class="dropdown-menu">
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light">
-              <span class="icon">☀️</span>
-              <%=t(:light) %>
-            </button>
-          </li>
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark">
-              <span class="icon">🌙</span>
-              <%=t(:dark) %>
-            </button>
-          </li>
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto">
-              <span class="icon">🌓</span>
-              <%=t(:auto) %>
-            </button>
-          </li>
-        </ul>
       </li>
 
     </ul>

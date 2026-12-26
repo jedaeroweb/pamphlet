@@ -58,6 +58,24 @@ zh-CN:
   aside:
     title: 销售咨询与预约
     contact: 立即咨询
+  dashboard:
+    title: "仪表板"
+    recent: "最近7天 %{count}条"
+    views_today: "今日浏览量"
+    yesterday: "昨日 %{count}次"
+    visible_posts: "公开的文章"
+    visible: "公开 %{count}条"
+    hidden: "隐藏 %{count}条"
+    daily_views: "每日浏览量"
+    daily_views_note: "最近%{days}天，含重复浏览"
+    daily_contacts: "每日咨询"
+    daily_contacts_note: "最近%{days}天"
+    recent_contacts: "最近咨询"
+    popular_posts: "热门文章"
+    contents: "内容概况"
+    as_table: "以表格查看"
+    date: "日期"
+    count: "数量"
   demo:
     title: "免费楼盘销售及宣传册页面演示"
     body_html: "本网站演示可用于楼盘销售或宣传册的页面，所展示的楼盘内容仅为示例。<br />您可以免费制作这样的页面：从 %{link} 下载后替换内容即可使用。"

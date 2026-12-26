@@ -58,6 +58,24 @@ ja:
   aside:
     title: 分譲相談・ご予約
     contact: お問い合わせする
+  dashboard:
+    title: "ダッシュボード"
+    recent: "直近7日間 %{count}件"
+    views_today: "今日の閲覧数"
+    yesterday: "昨日 %{count}回"
+    visible_posts: "公開中の投稿"
+    visible: "公開 %{count}件"
+    hidden: "非表示 %{count}件"
+    daily_views: "日別閲覧数"
+    daily_views_note: "直近%{days}日間、重複を含む"
+    daily_contacts: "日別お問い合わせ"
+    daily_contacts_note: "直近%{days}日間"
+    recent_contacts: "最近のお問い合わせ"
+    popular_posts: "人気の投稿"
+    contents: "コンテンツの状況"
+    as_table: "表で見る"
+    date: "日付"
+    count: "件数"
   demo:
     title: "無料の分譲・パンフレットページのデモです"
     body_html: "このサイトは、分譲案内やパンフレットとして使えるページのデモです。表示されている分譲内容は一例です。<br />このようなページを無料で作れます。%{link}からダウンロードし、内容を差し替えてお使いください。"

@@ -1,0 +1,8 @@
+/* 광고 자리 (layouts/_ad). front/admin 이 함께 불러온다 */
+#sl_ad {clear:both;margin-bottom:1.5rem}
+.adsbygoogle {width:100%}
+/* 넓은 화면에서 광고가 본문을 많이 밀어내지 않게 한다 */
+@media (min-width: 1200px) { .adsbygoogle {height:100px} }
+@media (min-width: 1500px) { .adsbygoogle {height:140px} }
+/* 개발 환경의 광고 자리 표시. 높이는 폭의 10% + 글자 한 줄 (테두리 포함) */
+.ad-placeholder {padding:calc(5% - 1px) 0;border:1px dashed var(--bs-border-color);border-radius:0.5rem;color:var(--muted-color,var(--bs-secondary-color));text-align:center}

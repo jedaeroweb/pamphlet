@@ -2,6 +2,7 @@
 <html lang="<%= I18n.locale %>">
 <head>
   <meta charset="utf-8">
+  <%= render 'layouts/theme_init' %>
   <title><%= t(:service_name) %></title>
   <meta name="description" content="<%= t(:service_name) %>">
   <meta name="author" content="Sleeping-Lion">
@@ -22,6 +23,8 @@
       <div id="mom" class="row">
         <div id="main" class="col-12">
           <div class="sub-main p-3 p-lg-4 p-xl-5">
+            <%# 데모에서만 메뉴별 첫 화면(목록)에 광고를 보여준다. 상세·작성·수정 화면에는 넣지 않는다 %>
+            <%= render 'layouts/ad' if demo? && action_name == 'index' %>
             <%= render :partial => 'layouts/notice', :locals => { :notice => notice, :alert => alert } %>
             <%= yield %>
           </div>

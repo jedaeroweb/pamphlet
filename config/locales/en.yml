@@ -41,11 +41,6 @@ en:
   display: "Visible"
   hidden: "Hidden"
 
-  theme: "Theme"
-  light: "Light"
-  dark: "Dark"
-  auto: "Auto"
-
   site_url: 'pamphlet.jedaeroweb.co.kr'
   site_full_url: 'https://pamphlet.jedaeroweb.co.kr'
   email_webmaster: 'admin@jedaeroweb.co.kr'

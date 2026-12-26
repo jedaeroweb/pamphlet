@@ -1,0 +1,56 @@
+/* 관리자 첫 화면 (admin/home) */
+.dashboard {--dash-surface:#fff;--dash-bar:#0d6efd;max-width:1320px;margin:0 auto}
+[data-bs-theme="dark"] .dashboard {--dash-surface:var(--bs-secondary-bg);--dash-bar:#5b9bf8}
+.dash-title {margin:0 0 1rem;font-size:1.4rem;font-weight:700}
+.dash-card {min-width:0;padding:1.25rem;border:1px solid var(--bs-border-color);border-radius:0.75rem;background:var(--dash-surface);color:var(--bs-body-color)}
+.dash-note {color:var(--bs-secondary-color);font-size:0.85rem}
+.dash-empty {margin:0;padding:2rem 0;color:var(--bs-secondary-color);text-align:center}
+
+.dash-tiles {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1rem}
+.dash-tile {display:flex;flex-direction:column;gap:0.25rem}
+.dashboard a.dash-tile {color:var(--bs-body-color);text-decoration:none}
+.dashboard a.dash-tile:hover {border-color:var(--dash-bar)}
+.dash-tile-label {display:flex;align-items:center;gap:0.4rem;font-size:0.95rem}
+.dash-tile-label .material-icons {color:var(--bs-secondary-color);font-size:1.25rem}
+.dash-tile-value {font-size:2rem;line-height:1.2}
+
+.dash-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.dash-contents {grid-column:1 / -1}
+.dash-head {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.25rem 1rem;height:auto;min-height:0;margin-bottom:0.75rem;background:none}
+.dash-head h3 {margin:0;font-size:1.05rem;font-weight:700}
+.dash-head a {font-size:0.85rem}
+
+/* 막대그래프: 가장 높은 날만 값을 적고 나머지는 마우스를 올리면 나온다 */
+.dash-plot {display:flex;height:11rem;padding-top:1.5rem}
+.dash-col {position:relative;display:flex;flex:1 1 0;flex-direction:column;min-width:0}
+.dash-bar-area {display:flex;flex:1 1 auto;align-items:flex-end;justify-content:center;min-height:0;padding:0 1px;border-bottom:1px solid var(--bs-border-color)}
+.dash-bar {position:relative;width:100%;max-width:1.35rem;border-radius:4px 4px 0 0;background:var(--dash-bar)}
+.dash-bar b {position:absolute;bottom:100%;left:50%;color:var(--bs-body-color);font-size:0.8rem;transform:translateX(-50%)}
+.dash-day {height:1.4rem;padding-top:0.3rem;overflow:visible;color:var(--bs-secondary-color);font-size:0.72rem;line-height:1;text-align:center;white-space:nowrap}
+.dash-day {display:flex;justify-content:center}
+.dash-col:hover .dash-bar-area {background:var(--bs-tertiary-bg)}
+.dash-col:hover::after {content:attr(data-tip);position:absolute;z-index:1;top:-1.5rem;left:50%;padding:0.2rem 0.5rem;border-radius:0.35rem;background:var(--bs-emphasis-color);color:var(--bs-body-bg);font-size:0.8rem;white-space:nowrap;transform:translateX(-50%);pointer-events:none}
+.dash-col:first-child:hover::after {left:0;transform:none}
+.dash-col:last-child:hover::after {right:0;left:auto;transform:none}
+.dash-table {margin-top:0.5rem;font-size:0.85rem}
+.dash-table summary {color:var(--bs-secondary-color);cursor:pointer}
+.dash-table table {margin:0.5rem 0 0}
+.dash-table td {text-align:right}
+.dash-table th:last-child {text-align:right}
+
+.dash-list,.dash-content-list {margin:0;padding:0;list-style:none}
+.dash-list li + li {border-top:1px solid var(--bs-border-color)}
+.dash-list a {display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0}
+.dash-list .text {flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-list time,.dash-list .num {flex:0 0 auto;color:var(--bs-secondary-color);font-size:0.9rem;font-variant-numeric:tabular-nums}
+
+.dash-content-list {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.dash-content-list li {display:flex;flex-direction:column;align-items:flex-start;gap:0.35rem}
+.dash-content-list .name {font-weight:700}
+.dash-content-list .btn {display:inline-flex;align-items:center;gap:0.2rem;margin-top:0.25rem}
+.dash-content-list .material-icons {font-size:1.1rem}
+
+@media (max-width: 991.98px) {
+  .dash-tiles,.dash-content-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dash-grid {grid-template-columns:minmax(0,1fr)}
+}

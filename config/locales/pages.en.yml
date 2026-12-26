@@ -58,6 +58,24 @@ en:
   aside:
     title: Consultation & booking
     contact: Send an inquiry
+  dashboard:
+    title: "Dashboard"
+    recent: "%{count} in the last 7 days"
+    views_today: "Views today"
+    yesterday: "%{count} yesterday"
+    visible_posts: "Visible posts"
+    visible: "%{count} visible"
+    hidden: "%{count} hidden"
+    daily_views: "Daily views"
+    daily_views_note: "Last %{days} days, repeat views included"
+    daily_contacts: "Daily inquiries"
+    daily_contacts_note: "Last %{days} days"
+    recent_contacts: "Recent inquiries"
+    popular_posts: "Popular posts"
+    contents: "Content"
+    as_table: "View as table"
+    date: "Date"
+    count: "Count"
   demo:
     title: "Free property sales & pamphlet page demo"
     body_html: "This is a demo of a page you can use for property sales or as an online pamphlet. The property shown is only an example.<br />You can make a page like this for free: download it from %{link} and replace the content with your own."

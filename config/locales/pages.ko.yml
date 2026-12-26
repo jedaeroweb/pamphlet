@@ -58,6 +58,24 @@ ko:
   aside:
     title: 분양 상담, 예약
     contact: 문의하기
+  dashboard:
+    title: "대시보드"
+    recent: "최근 7일 %{count}건"
+    views_today: "오늘 조회수"
+    yesterday: "어제 %{count}회"
+    visible_posts: "공개 중인 글"
+    visible: "공개 %{count}개"
+    hidden: "숨김 %{count}개"
+    daily_views: "일별 조회수"
+    daily_views_note: "최근 %{days}일, 중복 조회 포함"
+    daily_contacts: "일별 문의"
+    daily_contacts_note: "최근 %{days}일"
+    recent_contacts: "최근 문의"
+    popular_posts: "인기 글"
+    contents: "콘텐츠 현황"
+    as_table: "표로 보기"
+    date: "날짜"
+    count: "건수"
   demo:
     title: "무료 분양·팜플렛 페이지 데모입니다"
     body_html: "이 사이트는 분양 안내나 팜플렛으로 쓸 수 있는 페이지를 보여주는 데모입니다. 화면에 나오는 분양 내용은 예시입니다.<br />이런 페이지를 무료로 만들 수 있습니다. %{link}에서 다운로드 받아 내용만 바꿔서 쓰세요."

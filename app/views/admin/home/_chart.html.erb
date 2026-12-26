@@ -1,0 +1,34 @@
+<%# 하루에 막대 하나인 그래프. locals: title, note, data({ 날짜 => 건수 })
+    막대는 마우스를 올리면 값이 나오고, 같은 값을 표로도 볼 수 있다 %>
+<% max = data.values.max %>
+<article class="dash-card dash-chart">
+  <header class="dash-head">
+    <h3><%= title %></h3>
+    <span class="dash-note"><%= note %></span>
+  </header>
+  <% if max.zero? %>
+    <p class="dash-empty"><%= t(:no_data) %></p>
+  <% else %>
+    <% peak = data.key(max) %>
+    <div class="dash-plot" aria-hidden="true">
+      <% data.each_with_index do |(date, count), index| %>
+        <div class="dash-col<%= ' is-peak' if date == peak %>" data-tip="<%= date.strftime('%m.%d') %> · <%= number_with_delimiter(count) %>">
+          <span class="dash-bar-area"><span class="dash-bar" style="height:<%= (count * 100.0 / max).round(1) %>%"><% if date == peak %><b><%= number_with_delimiter(count) %></b><% end %></span></span>
+          <span class="dash-day"><%= date.strftime('%m.%d') if ((data.size - 1 - index) % 3).zero? %></span>
+        </div>
+      <% end %>
+    </div>
+    <details class="dash-table">
+      <summary><%= t('dashboard.as_table') %></summary>
+      <table class="table table-sm">
+        <caption class="visually-hidden"><%= title %></caption>
+        <thead><tr><th scope="col"><%= t('dashboard.date') %></th><th scope="col"><%= t('dashboard.count') %></th></tr></thead>
+        <tbody>
+          <% data.reverse_each do |date, count| %>
+            <tr><th scope="row"><%= date.strftime('%Y-%m-%d') %></th><td><%= number_with_delimiter(count) %></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    </details>
+  <% end %>
+</article>
