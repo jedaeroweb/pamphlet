@@ -541,6 +541,11 @@ a.post-kicker:hover {background:rgba(var(--bs-link-color-rgb),0.18);color:var(--
 .post-body {padding:2.25rem;font-size:1.05rem;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
 .post-body p {margin:0 0 1.1em}
 .post-body p:last-child {margin-bottom:0}
+.post-body .trix-content > :is(div,ul,ol,blockquote,pre) {margin:0 0 1.1em}
+.post-body .trix-content > :last-child {margin-bottom:0}
+.post-body h2 {margin:2em 0 0.6em;font-size:1.3rem;font-weight:bold;line-height:1.45}
+.post-body li + li {margin-top:0.35em}
+.post-body blockquote {padding:0.9rem 1.1rem;border-left:4px solid var(--bs-link-color);border-radius:0.25rem;background:var(--bs-tertiary-bg)}
 .post-body img {max-width:100%;height:auto;border-radius:0.5rem}
 .post-body a {text-decoration:underline;text-underline-offset:0.2em}
 .post-tags {display:flex;flex-wrap:wrap;gap:0.4rem;padding:0 2.25rem 2rem}

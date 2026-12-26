@@ -10,7 +10,10 @@ module MetaTagsHelper
     # 데모 사이트는 예시 분양 내용이 아니라 '무료로 이런 페이지를 만들 수 있다'는 내용으로 검색·공유되게 한다
     if demo?
       home        = controller_name == 'home' && action_name == 'index'
-      description = home ? t('demo.seo.description') : t('demo.seo.page_description', title: title)
+      # 블로그·공지사항 글은 글마다 쓴 내용을 그대로 살린다
+      unless %w[blogs notices].include?(controller_name) && action_name == 'show' && description.present?
+        description = home ? t('demo.seo.description') : t('demo.seo.page_description', title: title)
+      end
       title       = t('demo.seo.title') if home
       keywords    = t('demo.seo.keywords')
     end

@@ -26,11 +26,13 @@ BlogCategory.create!(id: 6, title: 'G Type')
 BlogCategory.create!(id: 7, title: '영통역')
 BlogCategory.create!(id: 8, title: '반달공원')
 
-Blog.create!(id: 1, user_id: 1, blog_category_id: 1, title: '잠자는-사자의 집이 다시 개장했습니다', description: '설명 읗믄ㅇ힘낭흐민ㅇㅎ ', content: '그동안 수많은 방문자에 비해서 준비되지 못하였는데 이제 보다 업그레이드된 모습으로 다시 찾아뵙게되었습니다.
-    잠자는-사자와 소통하는 공간으로 계속 많은 이용바랍니다.')
+# 데모 소개 글 3개 (내용은 db/seeds/promo_blogs.rb)
+require Rails.root.join('db/seeds/promo_blogs')
+PromoBlogs.upsert!
 
-Notice.create!(id: 1, user_id: 1, title: '방문을 환경합니다.',content: '고객등록을 해주시면 자세한 상담이 가능합니다.
-마지막 남은 이번 기회 절대 놓치지 않도록 고객등록 하고 상담받으세요~')
+# 데모 공지사항 3개 (내용은 db/seeds/promo_notices.rb)
+require Rails.root.join('db/seeds/promo_notices')
+PromoNotices.upsert!
 
 History.create!(id: 1, user_id: 1, title: '영업시작' , year: 2014, month: 4, content: 'asdgsadgasdgasdg' )
  

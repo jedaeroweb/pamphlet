@@ -12,7 +12,7 @@
         <span class="post-meta-item"><span class="material-icons">visibility</span><%= t(:label_count) %> <%= @blog.impressionist_count(filter: :ip_address) %></span>
       </div>
     </header>
-    <div class="post-body" itemprop="text"><%= simple_format sanitize(@blog.content.to_s.gsub(/\n/, '<br />'), tags: %w(br img a)) %></div>
+    <div class="post-body" itemprop="text"><%= post_body(@blog) %></div>
     <% if @blog.tag_list.present? %>
       <footer class="post-tags">
         <% @blog.tag_list.each do |tag| %><span class="post-tag">#<%= tag %></span><% end %>
